@@ -10,7 +10,7 @@ Metal-based SwiftUI ports of Paper Shaders for iOS and macOS.
 
 Foil Shaders provides SwiftUI views backed by Metal fragment shaders. Each shader can be created from a Paper-derived preset, from a typed `*Params` value, or from the flat SwiftUI initializer generated for that component.
 
-The documentation includes rendered previews from the parity golden suite, practical value ranges mined from the Paper-derived presets, and units verified against the Metal sources. Numeric shader values are generally passed through to Metal; the documented ranges are the tested ranges used by presets unless a row notes shader-side clamping.
+Foil 0.8.0 tracks all 30 shaders in Paper Shaders 0.0.84. The previews use the WebGL reference images from the parity suite. Parameter tables combine Paper’s documented ranges with values exercised by the presets.
 
 ## Topics
 
@@ -43,6 +43,7 @@ The documentation includes rendered previews from the parity golden suite, pract
 - <doc:StaticMeshGradientShader>
 - <doc:StaticRadialGradientShader>
 - <doc:PaperTextureShader>
+- <doc:LensDistortionShader>
 - <doc:FlutedGlassShader>
 - <doc:WaterShader>
 - <doc:ImageDitheringShader>
@@ -75,6 +76,7 @@ The documentation includes rendered previews from the parity golden suite, pract
 - ``StaticMeshGradient``
 - ``StaticRadialGradient``
 - ``PaperTexture``
+- ``LensDistortion``
 - ``FlutedGlass``
 - ``Water``
 - ``ImageDithering``
@@ -107,6 +109,7 @@ The documentation includes rendered previews from the parity golden suite, pract
 - ``StaticMeshGradientParams``
 - ``StaticRadialGradientParams``
 - ``PaperTextureParams``
+- ``LensDistortionParams``
 - ``FlutedGlassParams``
 - ``WaterParams``
 - ``ImageDitheringParams``

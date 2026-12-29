@@ -59,6 +59,16 @@ export function framesFor(spec) {
 
 export const specs = [
   {
+    key: "lens-distortion",
+    componentName: "LensDistortion",
+    arrayName: "lensDistortionPresets",
+    presetType: "LensDistortionPreset",
+    paramsType: "LensDistortionParams",
+    isStatic: true,
+    usesImage: true,
+    fields: ["spread", "bias", "angle", "perspective", "count", "dispersion", "dispersionShift", "dispersionColor", "focusCenter", "focusEdges", "swirl", "noise", "noiseFrequency", "noiseOffset", "lensBulge", "lensCircle", "grainMixer", "grainOverlay", "imageX", "imageY"],
+  },
+  {
     key: "mesh-gradient",
     componentName: "MeshGradient",
     viewName: "AnimatedMeshGradient",
@@ -306,21 +316,7 @@ export const specs = [
     paramsType: "PaperTextureParams",
     isStatic: true,
     usesImage: true,
-    fields: [
-      "colorFront",
-      "colorBack",
-      "contrast",
-      "roughness",
-      "fiber",
-      "fiberSize",
-      "crumples",
-      "foldCount",
-      "folds",
-      "fade",
-      "crumpleSize",
-      "drops",
-      "seed",
-    ],
+    fields: ["colorBack", "colorPaper", "colorShadow", "blending", "distortion", { swift: "clip", swiftType: "Bool" }, "angle", "seed", "roughness", "roughnessSize", "roughnessRows", "fiber", "fiberSize", "folds", "foldSizeX", "foldSizeY", "foldOffsetX", "foldOffsetY", "wrinkles", "wrinkleSize", "crumples", "crumpleCount", "drops"],
   },
   {
     key: "fluted-glass",

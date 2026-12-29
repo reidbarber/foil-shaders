@@ -735,3 +735,26 @@ public struct GemSmoke: SwiftUI.View {
   }
   public var body: some SwiftUI.View { shaderBody(configuration) }
 }
+
+/// A chromatic aberration and lens warp image filter.
+public struct LensDistortion: SwiftUI.View {
+  public var configuration: ShaderConfiguration
+  public nonisolated static let presets = lensDistortionPresets
+  public init(_ preset: LensDistortionPreset = LensDistortionPreset.default) {
+    self.init(
+      params: preset.params, sizing: preset.sizing, motion: preset.motion,
+      renderOptions: preset.renderOptions, image: preset.image)
+  }
+  public init(
+    params: LensDistortionParams,
+    sizing: ShaderSizingParams = LensDistortionPreset.default.sizing,
+    motion: ShaderMotionParams = LensDistortionPreset.default.motion,
+    renderOptions: ShaderRenderOptions = LensDistortionPreset.default.renderOptions,
+    image: ShaderImage? = LensDistortionPreset.default.image
+  ) {
+    configuration = ShaderConfiguration(
+      parameters: .lensDistortion(params), sizing: sizing, motion: motion,
+      renderOptions: renderOptions, image: image)
+  }
+  public var body: some SwiftUI.View { shaderBody(configuration) }
+}

@@ -24,7 +24,7 @@ import simd
 ///
 /// Component values use the `0...1` range. String literals and string parsing accept
 /// CSS-style hex, `rgb()`/`rgba()`, and `hsl()`/`hsla()` values and normalize them to
-/// the same component range. Invalid string literals fall back to ``black``; use
+/// the same component range. Invalid string literals fall back to neutral gray; use
 /// `ShaderColor(value)` with a `String`-typed value when you need to detect parse
 /// failures.
 public struct ShaderColor: Equatable, Hashable, Sendable, Codable, ExpressibleByStringLiteral {
@@ -84,7 +84,7 @@ public struct ShaderColor: Equatable, Hashable, Sendable, Codable, ExpressibleBy
 
   /// Creates a color from a CSS-style color string literal.
   ///
-  /// Invalid strings fall back to ``black`` because string-literal initialization cannot
+  /// Invalid strings fall back to neutral gray because string-literal initialization cannot
   /// fail. Use `ShaderColor(value)` with a `String`-typed value when parsing user input
   /// or other values that need validation.
   public init(stringLiteral value: String) {
@@ -93,10 +93,10 @@ public struct ShaderColor: Equatable, Hashable, Sendable, Codable, ExpressibleBy
     } else {
       #if DEBUG
         shaderColorDiagnosticsLogger.warning(
-          "Invalid ShaderColor string literal \(value, privacy: .public); using .black. Use ShaderColor(_:) to validate input."
+          "Invalid ShaderColor string literal \(value, privacy: .public); using neutral gray. Use ShaderColor(_:) to validate input."
         )
       #endif
-      self = .black
+      self = ShaderColor(red: 0.5, green: 0.5, blue: 0.5)
     }
   }
 
@@ -1018,6 +1018,7 @@ public enum ShaderParameters: Equatable, Hashable, Sendable, Codable {
   case heatmap(HeatmapParams)
   case liquidMetal(LiquidMetalParams)
   case paperTexture(PaperTextureParams)
+  case lensDistortion(LensDistortionParams)
   case water(WaterParams)
   case flutedGlass(FlutedGlassParams)
   case gemSmoke(GemSmokeParams)
@@ -1054,6 +1055,7 @@ public enum ShaderParameters: Equatable, Hashable, Sendable, Codable {
     case heatmap
     case liquidMetal
     case paperTexture
+    case lensDistortion
     case water
     case flutedGlass
     case gemSmoke
@@ -1119,6 +1121,8 @@ public enum ShaderParameters: Equatable, Hashable, Sendable, Codable {
       try encode(.liquidMetal, params, to: &container)
     case .paperTexture(let params):
       try encode(.paperTexture, params, to: &container)
+    case .lensDistortion(let params):
+      try encode(.lensDistortion, params, to: &container)
     case .water(let params):
       try encode(.water, params, to: &container)
     case .flutedGlass(let params):
@@ -1156,6 +1160,7 @@ public enum ShaderParameters: Equatable, Hashable, Sendable, Codable {
     case .heatmap: .heatmap
     case .liquidMetal: .liquidMetal
     case .paperTexture: .paperTexture
+    case .lensDistortion: .lensDistortion
     case .water: .water
     case .flutedGlass: .flutedGlass
     case .gemSmoke: .gemSmoke
@@ -1247,6 +1252,9 @@ public enum ShaderParameters: Equatable, Hashable, Sendable, Codable {
     case .paperTexture:
       return try decodeStable(
         PaperTextureParams.self, from: container, wrap: ShaderParameters.paperTexture)
+    case .lensDistortion:
+      return try decodeStable(
+        LensDistortionParams.self, from: container, wrap: ShaderParameters.lensDistortion)
     case .water:
       return try decodeStable(WaterParams.self, from: container, wrap: ShaderParameters.water)
     case .flutedGlass:
@@ -1333,6 +1341,8 @@ extension ShaderParameters {
       LiquidMetalPreset.default.configurationDefaults
     case .paperTexture:
       PaperTexturePreset.default.configurationDefaults
+    case .lensDistortion:
+      LensDistortionPreset.default.configurationDefaults
     case .water:
       WaterPreset.default.configurationDefaults
     case .flutedGlass:

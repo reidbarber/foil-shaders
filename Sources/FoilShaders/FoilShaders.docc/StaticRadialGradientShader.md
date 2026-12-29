@@ -20,7 +20,7 @@ StaticRadialGradient(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `3...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
@@ -28,12 +28,12 @@ StaticRadialGradient(.default)
 | `focalDistance` | `0...0.99` | Normalized distance from the center. |
 | `focalAngle` | `0` | Angle in degrees. |
 | `falloff` | `0...0.9` | Normalized falloff width. |
-| `mixing` | `0...1` | Normalized color mixing curve amount. |
+| `mixing` | ≥ 0 (try `0...1`) | Values above 1 widen color transitions while preserving the outer edge. |
 | `distortion` | `0...1` | Unitless distortion amount. |
 | `distortionShift` | `0` | Normalized distortion phase shift. |
 | `distortionFreq` | `12` | Distortion frequency multiplier. |
 | `grainMixer` | `0...1` | Normalized grain mix amount. |
-| `grainOverlay` | `0...0.5` | Normalized grain overlay opacity. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
 
 See <doc:ParameterRanges#Static-Radial-Gradient> for the full shared context around sizing, motion, and render options.
 

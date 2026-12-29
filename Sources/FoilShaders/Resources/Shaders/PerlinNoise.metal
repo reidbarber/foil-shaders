@@ -89,12 +89,10 @@ static inline float p_noise(float3 position, int octaveCount, float persistence,
     float value = 0.0;
     float amplitude = 1.0;
     float frequency = 10.0;
-    float maxValue = 0.0;
     octaveCount = clamp(octaveCount, 1, 8);
     for (int i = 0; i < octaveCount; i++) {
         float seed = float(i) * 0.7319;
         value += perlinNoise(position * frequency, seed) * amplitude;
-        maxValue += amplitude;
         amplitude *= persistence;
         frequency *= lacunarity;
     }
@@ -104,9 +102,6 @@ static inline float p_noise(float3 position, int octaveCount, float persistence,
 static inline float get_max_amp(float persistence, float octaveCount) {
     persistence = clamp(persistence * 0.999, 0.0, 0.999);
     octaveCount = clamp(octaveCount, 1.0, 8.0);
-    if (abs(persistence - 1.0) < 0.001) {
-        return octaveCount;
-    }
     return (1.0 - pow(persistence, octaveCount)) / max(1e-4, (1.0 - persistence));
 }
 
@@ -119,7 +114,7 @@ fragment float4 perlin_noise_fragment(VertexOutput in [[stage_in]],
     float noise = p_noise(p, int(octCount), uniforms.u_persistence, uniforms.u_lacunarity);
     float max_amp = get_max_amp(uniforms.u_persistence, octCount);
     float noise_normalized = clamp((noise + max_amp) / max(1e-4, (2.0 * max_amp)) + (uniforms.u_proportion - 0.5), 0.0, 1.0);
-    float sharpness = clamp(uniforms.u_softness, 0.0, 1.0);
+    float sharpness = max(uniforms.u_softness, 0.0);
     float smooth_w = 0.5 * max(fwidth(noise_normalized), 0.001);
     float res = smoothstep(0.5 - 0.5 * sharpness - smooth_w,
                            0.5 + 0.5 * sharpness + smooth_w,

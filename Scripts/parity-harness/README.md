@@ -45,7 +45,7 @@ swift test --filter FoilShadersParityTests
 to regenerate a subset; the manifest is merged in place.
 
 Regeneration is deterministic to within a handful of pixels: across repeated
-runs, ~206 of 208 goldens are byte-identical and the rest differ on <10
+runs, most goldens are byte-identical and the rest differ on <10
 isolated pixels by ≤11/255 (SwiftShader threading) — well inside the suite's
 tolerances, so a regeneration never flips test results by itself.
 
@@ -59,4 +59,12 @@ Regenerate goldens whenever:
 
 - `harness-entry.jsx` — browser-side renderer (`window.renderCase`)
 - `generate-goldens.mjs` — Node driver, writes goldens + manifest + `_selftest.png`
-- `make-fixture.mjs` — deterministic 320×240 fixture image for image-based shaders
+- `make-fixture.mjs` — deterministic 320×240 opaque and translucent fixture images for image-based shaders
+
+The current reference is Paper Shaders 0.0.84 at
+`0b37965274993bdc37217cdb70bbbed6360a3b40`. The 250 renders include 212
+preset/frame combinations and 38 regression cases. These cover signed and
+extended controls, glass masks, procedural paper, lens distortion, and
+translucent input for seven image shaders. The manifest records the base
+preset, parameter overrides, and optional alternate image fixture so the
+Metal comparison uses the same inputs.

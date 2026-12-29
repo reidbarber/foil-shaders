@@ -20,14 +20,14 @@ DotOrbit(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `1...5` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `stepsPerColor` | `2...4` | Number of quantization steps per color stop. |
-| `size` | `0.3...1` | Shader-specific size control; see the range for practical values. |
-| `sizeRange` | `0...0.7` | Normalized random size variation. |
-| `spreading` | `0.3...1` | Normalized dot spread; the shader clamps this to `0...1`. |
+| `size` | ≥ 0 (try `0...1`) | Shader-specific size control; see the range for practical values. |
+| `sizeRange` | ≥ 0 (try `0...1`) | Random variation in dot size. |
+| `spreading` | `-2...2` | Negative values reverse the displacement of the dots. |
 
 See <doc:ParameterRanges#Dot-Orbit> for the full shared context around sizing, motion, and render options.
 

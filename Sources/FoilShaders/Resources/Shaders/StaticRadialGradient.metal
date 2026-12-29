@@ -39,6 +39,15 @@ static inline float noise(float2 n, float2 seedOffset) {
     return valueNoise(n + seedOffset);
 }
 
+static inline float blendCurve(float mLinear, float width, float aa, float quadBlend) {
+    float t = clamp((mLinear - (0.5 - width - aa)) / max(2.0 * width + 2.0 * aa, 1e-6), 0.0, 1.0);
+    float p = 2.0 - quadBlend;
+    float m = t < 0.5
+        ? 0.5 * pow(2.0 * t, p)
+        : 1.0 - 0.5 * pow(2.0 * (1.0 - t), p);
+    return mix(m, m * m, 0.5 * quadBlend);
+}
+
 fragment float4 static_radial_gradient_fragment(VertexOutput in [[stage_in]],
                                                constant StaticRadialGradientUniforms &uniforms [[buffer(0)]]) {
     float2 uv = 2.0 * in.objectUV;
@@ -103,27 +112,26 @@ fragment float4 static_radial_gradient_fragment(VertexOutput in [[stage_in]],
         * pow(abs(sin(PI * clamp(length(f_to_uv) - 0.2 + uniforms.u_distortionShift, 0.0, 1.0))), 4.0)
         * (sin(uniforms.u_distortionFreq * angle) + cos(floor(0.65 * uniforms.u_distortionFreq) * angle));
 
-    float grain = noise(grainUV, float2(0.0));
-    float mixerGrain = 0.4 * uniforms.u_grainMixer * (grain - 0.5);
+    float mixerGrain = 0.0;
+    if (uniforms.u_grainMixer > 0.0) {
+        mixerGrain = 0.4 * uniforms.u_grainMixer * (noise(grainUV, float2(0.0)) - 0.5);
+    }
 
     float mixer = shape * uniforms.u_colorsCount + mixerGrain;
     float4 gradient = uniforms.u_colors[0];
     gradient.rgb *= gradient.a;
 
+    float quadBlend = clamp((uniforms.u_mixing - 0.5) * 2.0, 0.0, 1.0);
+    float edgeWidth = clamp(uniforms.u_mixing, 0.0, 0.5);
+    float colorWidth = edgeWidth + max(uniforms.u_mixing - 1.0, 0.0);
     float outerShape = 0.0;
     for (int i = 1; i < kStaticRadialGradientMaxColorCount + 1; i++) {
         if (i > int(uniforms.u_colorsCount)) break;
         float mLinear = clamp(mixer - float(i - 1), 0.0, 1.0);
 
         float aa = fwidth(mLinear);
-        float width = min(uniforms.u_mixing, 0.5);
-        float t = clamp((mLinear - (0.5 - width - aa)) / (2.0 * width + 2.0 * aa), 0.0, 1.0);
-        float p = mix(2.0, 1.0, clamp((uniforms.u_mixing - 0.5) * 2.0, 0.0, 1.0));
-        float m = t < 0.5 ? 0.5 * pow(2.0 * t, p) : 1.0 - 0.5 * pow(2.0 * (1.0 - t), p);
-        float quadBlend = clamp((uniforms.u_mixing - 0.5) * 2.0, 0.0, 1.0);
-        m = mix(m, m * m, 0.5 * quadBlend);
-
-        if (i == 1) outerShape = m;
+        float m = blendCurve(mLinear, colorWidth, aa, quadBlend);
+        if (i == 1) outerShape = blendCurve(mLinear, edgeWidth, aa, quadBlend);
 
         float4 c = uniforms.u_colors[i - 1];
         c.rgb *= c.a;
@@ -137,17 +145,19 @@ fragment float4 static_radial_gradient_fragment(VertexOutput in [[stage_in]],
     color = color + bgColor * (1.0 - opacity);
     opacity = opacity + uniforms.u_colorBack.a * (1.0 - opacity);
 
-    float grainOverlay = valueNoise(rotate(grainUV, 1.0) + float2(3.0));
-    grainOverlay = mix(grainOverlay, valueNoise(rotate(grainUV, 2.0) + float2(-1.0)), 0.5);
-    grainOverlay = pow(grainOverlay, 1.3);
+    if (uniforms.u_grainOverlay > 0.0) {
+        float grainOverlay = valueNoise(rotate(grainUV, 1.0) + float2(3.0));
+        grainOverlay = mix(grainOverlay, valueNoise(rotate(grainUV, 2.0) + float2(-1.0)), 0.5);
+        grainOverlay = pow(grainOverlay, 1.3);
 
-    float grainOverlayV = grainOverlay * 2.0 - 1.0;
-    float3 grainOverlayColor = float3(step(0.0, grainOverlayV));
-    float grainOverlayStrength = uniforms.u_grainOverlay * abs(grainOverlayV);
-    grainOverlayStrength = pow(grainOverlayStrength, 0.8);
-    color = mix(color, grainOverlayColor, 0.35 * grainOverlayStrength);
+        float grainOverlayV = grainOverlay * 2.0 - 1.0;
+        float3 grainOverlayColor = float3(step(0.0, grainOverlayV));
+        float grainOverlayStrength = overlayAmount(uniforms.u_grainOverlay) * abs(grainOverlayV);
+        grainOverlayStrength = pow(grainOverlayStrength, 0.8);
+        color = mix(color, grainOverlayColor, min(1.0, 0.35 * grainOverlayStrength));
 
-    opacity += 0.5 * grainOverlayStrength;
+        opacity += 0.5 * grainOverlayStrength;
+    }
     opacity = clamp(opacity, 0.0, 1.0);
 
     return float4(color, opacity);

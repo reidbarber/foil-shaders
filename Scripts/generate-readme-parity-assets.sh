@@ -41,7 +41,7 @@ done
 
 if [[ ! -d "${PAPER_REPO}/packages/shaders/src" ]]; then
   echo "error: Paper Shaders repo not found at ${PAPER_REPO}" >&2
-  echo "Set PAPER_SHADERS_REPO to regenerate the Cardboard Paper-side README asset." >&2
+  echo "Set PAPER_SHADERS_REPO to regenerate the Creased Paper-side README asset." >&2
   exit 1
 fi
 
@@ -54,16 +54,16 @@ node Scripts/parity-harness/generate-goldens.mjs \
   --fixture "$FIXTURE_PATH" \
   --out "$PAPER_TMP_DIR"
 
-cp "${PAPER_TMP_DIR}/paper-texture/Cardboard-f0.png" "${OUT_DIR}/paper-paper-texture-cardboard.png"
+cp "${PAPER_TMP_DIR}/paper-texture/Creased-f0.png" "${OUT_DIR}/paper-paper-texture-creased.png"
 
 swift run FoilShadersExport \
   --shader paper-texture \
-  --preset Cardboard \
+  --preset Creased \
   --frame 0 \
   --width 320 \
   --height 240 \
   --image "$FIXTURE_PATH" \
-  --output "${OUT_DIR}/foil-paper-texture-cardboard.png"
+  --output "${OUT_DIR}/foil-paper-texture-creased.png"
 
 swift run FoilShadersExport \
   --shader mesh-gradient \

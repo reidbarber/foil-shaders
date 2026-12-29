@@ -20,19 +20,19 @@ HalftoneDots(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
-| `size` | `0.5...0.8` | Shader-specific size control; see the range for practical values. |
+| `size` | ≥ 0 (try `0...1`) | Shader-specific size control; see the range for practical values. |
 | `grid` | ``HalftoneDotsGrid``: `.square`, `.hex`. | Halftone dot grid selector. |
 | `radius` | `1...2` | Normalized radius. |
 | `contrast` | `0.01...1` | Contrast multiplier or amount. |
 | `originalColors` | `Bool` | `true` keeps source image colors. |
 | `inverted` | `Bool` | `true` inverts the source image luminance. |
-| `grainMixer` | `0...0.2` | Normalized grain mix amount. |
-| `grainOverlay` | `0...0.3` | Normalized grain overlay opacity. |
-| `grainSize` | `0.5` | Normalized grain scale. |
+| `grainMixer` | ≥ 0 (try `0...1`) | Values above 1 increase the area covered by grain. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
+| `grainSize` | ≥ 0 (try `0...1`) | Normalized grain scale. |
 | `type` | ``HalftoneDotsType``: `.classic`, `.gooey`, `.holes`, `.soft`. | Style or matrix selector. |
 
 See <doc:ParameterRanges#Halftone-Dots> for the full shared context around sizing, motion, and render options.

@@ -41,9 +41,11 @@ enum ParityTolerances {
     // visually aligned after the Blob shape fix (observed mean 6.1, 43% bad;
     // the previous structural Blob bug was mean ~34 and still fails this cap).
     "grain-gradient": ParityTolerance(maxBadPixelFraction: 0.5, maxMeanChannelDelta: 7.0),
-    // Fiber speckle decorrelates on isolated pixels (observed 2.4%; the
-    // Default preset is a known structural gap, tracked separately).
-    "paper-texture": ParityTolerance(maxBadPixelFraction: 0.04),
+    // 0.0.81's rebuilt roughness/fiber and distorted image edges differ by a
+    // few counts across Metal/SwiftShader (observed <=9.11% bad, mean <=0.56
+    // over presets plus procedural/clipping/maximum-crumple regression cases).
+    // Visually checked expected/actual images; retain a sub-byte mean cap.
+    "paper-texture": ParityTolerance(maxBadPixelFraction: 0.12, maxMeanChannelDelta: 0.8),
     // Smoke-mask and swirl edges are high contrast and move by tiny amounts
     // across implementations after the port was aligned (observed 9.1%,
     // mean delta < 0.5).
@@ -60,6 +62,10 @@ enum ParityTolerances {
   /// Per-preset overrides keyed by "<shader>/<preset name>"; these win over
   /// shader-level overrides.
   static let caseOverrides: [String: ParityTolerance] = [
+    // Grain perturbs a small number of high-contrast sampling edges. Observed
+    // <=0.73% bad and mean <=0.104; other Lens Distortion cases stay strict.
+    "lens-distortion/Fisheye": ParityTolerance(maxBadPixelFraction: 0.01, maxMeanChannelDelta: 0.2),
+    "lens-distortion/Duotone": ParityTolerance(maxBadPixelFraction: 0.01, maxMeanChannelDelta: 0.2),
     // Cross Section has hard color-step contours; the step boundary pixels
     // flip on precision noise (observed 0.71%).
     "static-radial-gradient/Cross Section": ParityTolerance(maxBadPixelFraction: 0.015),
@@ -81,17 +87,6 @@ enum ParityTolerances {
     // aligned, but the noise phase decorrelates per pixel (observed mean 14.8,
     // pre-fix Sepia means were ~28 and ~19).
     "heatmap/Sepia": ParityTolerance(maxBadPixelFraction: 0.98, maxMeanChannelDelta: 16.0),
-    // Gooey dots and grain are visually aligned, but fwidth and hash noise
-    // decorrelate across renderers (observed mean 6.0, 46.1% bad).
-    "halftone-dots/Default": ParityTolerance(
-      maxBadPixelFraction: 0.60, maxMeanChannelDelta: 7.0),
-    // Classic plate dots are aligned; dense antialiased dot edges differ under
-    // Metal vs SwiftShader derivative evaluation (observed mean 3.0, 52.8% bad).
-    "halftone-dots/Mosaic": ParityTolerance(
-      maxBadPixelFraction: 0.65, maxMeanChannelDelta: 4.5),
-    // Hole dots are aligned with residual edge-only flips (observed mean 0.94,
-    // 25.1% bad).
-    "halftone-dots/Round and square": ParityTolerance(maxBadPixelFraction: 0.40),
   ]
 
   static func tolerance(for parityCase: ParityCase) -> ParityTolerance {

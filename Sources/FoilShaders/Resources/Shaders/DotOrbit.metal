@@ -33,7 +33,7 @@ static inline float3 voronoiShape(float2 uv, float time,
                            texture2d<float> noiseTexture) {
     float2 i_uv = floor(uv);
     float2 f_uv = fract(uv);
-    float spreading = 0.25 * clamp(uniforms.u_spreading, 0.0, 1.0);
+    float spreading = 0.25 * uniforms.u_spreading;
     float minDist = 1.0;
     float2 randomizer = float2(0.0);
     for (int y = -1; y <= 1; y++) {
@@ -61,7 +61,7 @@ fragment float4 dot_orbit_fragment(VertexOutput in [[stage_in]],
     float2 shape_uv = in.patternUV * 1.5;
     float t = uniforms.u_time - 10.0;
     float3 voronoi = voronoiShape(shape_uv, t, uniforms, noiseTexture) + 1e-4;
-    float radius = 0.25 * clamp(uniforms.u_size, 0.0, 1.0) - 0.5 * clamp(uniforms.u_sizeRange, 0.0, 1.0) * voronoi.z;
+    float radius = 0.25 * uniforms.u_size - 0.5 * uniforms.u_sizeRange * voronoi.z;
     float dist = voronoi.x;
     float edgeWidth = fwidth(dist);
     float dots = 1.0 - smoothstep(radius - edgeWidth, radius + edgeWidth, dist);

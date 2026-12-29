@@ -155,6 +155,9 @@ fragment float4 pulsing_border_fragment(VertexOutput in [[stage_in]],
     float3 addColor = float3(0.0);
     float addAlpha = 0.0;
 
+    float spotShrink = clamp(1.0 + uniforms.u_spotSize, 0.0, 1.0);
+    float spotGrow = max(uniforms.u_spotSize, 0.0);
+    spotGrow = 0.6 * spotGrow * spotGrow;
     float bloom = 4.0 * uniforms.u_bloom;
     float intensity = 1.0 + (1.0 + 4.0 * uniforms.u_softness) * uniforms.u_intensity;
     float angle = atan2(borderUV.y, borderUV.x) / TWO_PI;
@@ -178,9 +181,10 @@ fragment float4 pulsing_border_fragment(VertexOutput in [[stage_in]],
             float p = clamp(2.0 * uniforms.u_pulse - randVal.x, 0.0, 1.0);
             mask = mix(mask, pulse, p);
             float atg1 = fract(angle + time);
-            float spotSize = 0.05 + 0.6 * pow(uniforms.u_spotSize, 2.0) + 0.05 * randVal.x;
-            spotSize = mix(spotSize, 0.1, p);
+            float spotSize = (0.05 + 0.05 * randVal.x) * spotShrink + spotGrow;
+            spotSize = max(mix(spotSize, 0.1, p), 1e-3);
             float sector = sst(0.5 - spotSize, 0.5, atg1) * (1.0 - sst(0.5, 0.5 + spotSize, atg1));
+            sector *= spotShrink;
             sector *= mask;
             sector *= border;
             sector *= intensity;

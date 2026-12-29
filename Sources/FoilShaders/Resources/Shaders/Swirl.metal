@@ -29,20 +29,30 @@ fragment float4 swirl_fragment(VertexOutput in [[stage_in]],
     float angle = ceil(uniforms.u_bandCount) * atan2(shape_uv.y, shape_uv.x) + t;
     float angle_norm = angle / TWO_PI;
 
-    float twist = 3.0 * clamp(uniforms.u_twist, 0.0, 1.0);
-    float offset = pow(l, -twist) + angle_norm;
+    float twist = 3.0 * max(uniforms.u_twist, 0.0);
+    float twistPow = min(pow(l, -twist), 1e4);
+    float offset = twistPow + angle_norm;
+    float offsetAA = fwidth(twistPow) + min(fwidth(angle_norm), fwidth(fract(angle_norm + 0.5)));
 
     float shape = fract(offset);
     shape = 1.0 - abs(2.0 * shape - 1.0);
-    shape += uniforms.u_noise * snoise(15.0 * pow(uniforms.u_noiseFrequency, 2.0) * shape_uv);
+    if (uniforms.u_noise > 0.0) {
+        shape += uniforms.u_noise * snoise(15.0 * pow(uniforms.u_noiseFrequency, 2.0) * shape_uv);
+    }
 
-    float mid = smoothstep(0.2, 0.2 + 0.8 * uniforms.u_center, pow(l, twist));
+    float midPow = pow(l, twist);
+    float mid = smoothstep(0.2, 0.2 + max(0.8 * uniforms.u_center, fwidth(midPow)), midPow);
     shape = mix(0.0, shape, mid);
+    shape = max(shape, 0.0);
+    float shapeAA = max(2.0 * offsetAA * mid, fwidth(shape));
 
     float proportion = clamp(uniforms.u_proportion, 0.0, 1.0);
     float exponent = mix(0.25, 1.0, proportion * 2.0);
     exponent = mix(exponent, 10.0, max(0.0, proportion * 2.0 - 1.0));
-    shape = pow(shape, exponent);
+    float lift = clamp(-uniforms.u_proportion, 0.0, 1.0);
+    float shapeScale = (1.0 - lift) * clamp(2.0 - uniforms.u_proportion, 0.0, 1.0);
+    float aa = clamp(uniforms.u_colorsCount * exponent * pow(max(shape, 1e-3), exponent - 1.0) * shapeAA * shapeScale, 1e-4, 1.0);
+    shape = lift + shapeScale * pow(shape, exponent);
 
     float mixer = shape * uniforms.u_colorsCount;
     float4 gradient = uniforms.u_colors[0];
@@ -52,7 +62,6 @@ fragment float4 swirl_fragment(VertexOutput in [[stage_in]],
     for (int i = 1; i < kSwirlMaxColorCount + 1; i++) {
         if (i > int(uniforms.u_colorsCount)) break;
         float m = clamp(mixer - float(i - 1), 0.0, 1.0);
-        float aa = fwidth(m);
         m = smoothstep(0.5 - 0.5 * uniforms.u_softness - aa, 0.5 + 0.5 * uniforms.u_softness + aa, m);
         if (i == 1) outerShape = m;
         float4 c = uniforms.u_colors[i - 1];
@@ -60,8 +69,8 @@ fragment float4 swirl_fragment(VertexOutput in [[stage_in]],
         gradient = mix(gradient, c, m);
     }
 
-    float midAA = 0.1 * fwidth(pow(l, -twist));
-    float outerMid = smoothstep(0.2, 0.2 + midAA, pow(l, twist));
+    float midAA = 0.1 * fwidth(twistPow);
+    float outerMid = smoothstep(0.2, 0.2 + midAA, midPow);
     outerShape = mix(0.0, outerShape, outerMid);
 
     float3 color = gradient.rgb * outerShape;

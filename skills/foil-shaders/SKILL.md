@@ -3,7 +3,7 @@ name: foil-shaders
 description: >-
   How to use the FoilShaders Swift package — Metal-backed SwiftUI shader views
   (mesh gradients, dithering, voronoi, warp, waves, liquid metal, halftone,
-  and ~29 more) for iOS and macOS. Use this whenever a task involves adding an
+  lens distortion, and more) for iOS and macOS. Use this whenever a task involves adding an
   animated or generative background, gradient, or texture to a SwiftUI app and
   FoilShaders is (or could be) the tool — including phrases like "animated
   gradient background," "mesh gradient," "shader view," "moving background,"
@@ -15,7 +15,7 @@ description: >-
 
 # Foil Shaders
 
-FoilShaders is a Swift package of ~29 Metal-backed SwiftUI views that render
+FoilShaders is a Swift package of 30 Metal-backed SwiftUI views that render
 animated and generative effects — mesh gradients, dithering, voronoi, warp,
 waves, god rays, liquid metal, halftone, paper texture, and more. It is a Metal
 port of [Paper Shaders](https://github.com/paper-design/shaders) for iOS 15+ and
@@ -44,7 +44,7 @@ product to the app target. In a `Package.swift`:
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/reidbarber/foil-shaders.git", from: "0.5.0")
+  .package(url: "https://github.com/reidbarber/foil-shaders.git", from: "0.8.0")
 ],
 targets: [
   .target(name: "YourTarget", dependencies: [

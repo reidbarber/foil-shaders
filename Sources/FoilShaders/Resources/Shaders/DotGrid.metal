@@ -61,7 +61,7 @@ fragment float4 dot_grid_fragment(VertexOutput in [[stage_in]],
     float shapeInner = 1.0 - smoothstep(baseSize - edgeWidth, baseSize + edgeWidth, dist);
     float stroke = shapeOuter - shapeInner;
 
-    float dotOpacity = max(0.0, 1.0 - opacityRandomizer * uniforms.u_opacityRange);
+    float dotOpacity = clamp(1.0 - opacityRandomizer * uniforms.u_opacityRange, 0.0, 1.0);
     stroke *= dotOpacity;
     shapeInner *= dotOpacity;
 

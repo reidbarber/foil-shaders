@@ -24,18 +24,18 @@
 1. Open your app project in Xcode.
 2. Choose File > Add Package Dependencies.
 3. Enter `https://github.com/reidbarber/foil-shaders.git`.
-4. Select version `0.7.0`.
+4. Select version `0.8.0`.
 5. Add the `FoilShaders` product to your app target.
 
 For alpha releases, pinning to an exact version is the safest option. If you
 want automatic compatible updates, use the standard package rule starting at
-`0.7.0`.
+`0.8.0`.
 
 ## Install With Package.swift
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/reidbarber/foil-shaders.git", from: "0.7.0")
+  .package(url: "https://github.com/reidbarber/foil-shaders.git", from: "0.8.0")
 ],
 targets: [
   .target(
@@ -46,6 +46,8 @@ targets: [
   )
 ]
 ```
+
+See the [0.8.0 upgrade notes](CHANGELOG.md#upgrading-from-070) before migrating saved Paper Texture configurations or custom Spiral settings.
 
 ## Usage
 
@@ -107,7 +109,7 @@ npx skills add https://github.com/reidbarber/foil-shaders
 
 ## Visual Parity
 
-Foil Shaders ports the Paper Shaders APIs, preset metadata, and shader behavior
+Foil 0.8.0 ports all 30 shaders from [Paper Shaders 0.0.84](https://github.com/paper-design/shaders/tree/0b37965274993bdc37217cdb70bbbed6360a3b40)
 to Metal. The repository includes a visual parity suite that compares Foil
 Shaders output against golden images rendered from the original Paper Shaders
 WebGL implementation.
@@ -120,7 +122,7 @@ These examples use the same preset, frame, and 320x240 canvas on both sides.
 | Swirl / Candy             | <img src="Docs/Media/parity/paper-swirl-candy.png" alt="Paper Shaders Swirl Candy" width="220">                         | <img src="Docs/Media/parity/foil-swirl-candy.png" alt="Foil Shaders Swirl Candy" width="220">                         |
 | Dithering / Ripple        | <img src="Docs/Media/parity/paper-dithering-ripple.png" alt="Paper Shaders Dithering Ripple" width="220">               | <img src="Docs/Media/parity/foil-dithering-ripple.png" alt="Foil Shaders Dithering Ripple" width="220">               |
 | Voronoi / Default         | <img src="Docs/Media/parity/paper-voronoi-default.png" alt="Paper Shaders Voronoi Default" width="220">                 | <img src="Docs/Media/parity/foil-voronoi-default.png" alt="Foil Shaders Voronoi Default" width="220">                 |
-| Paper Texture / Cardboard | <img src="Docs/Media/parity/paper-paper-texture-cardboard.png" alt="Paper Shaders Paper Texture Cardboard" width="220"> | <img src="Docs/Media/parity/foil-paper-texture-cardboard.png" alt="Foil Shaders Paper Texture Cardboard" width="220"> |
+| Paper Texture / Creased | <img src="Docs/Media/parity/paper-paper-texture-creased.png" alt="Paper Shaders Paper Texture Creased" width="220"> | <img src="Docs/Media/parity/foil-paper-texture-creased.png" alt="Foil Shaders Paper Texture Creased" width="220"> |
 
 ## Status
 

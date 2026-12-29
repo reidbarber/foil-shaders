@@ -61,7 +61,9 @@ private struct StudioParameterRow: View {
     switch descriptor.value {
     case .number(let value):
       StudioParameterSlider(
+        title: descriptor.title,
         value: value,
+        inputRange: descriptor.inputRange,
         range: descriptor.range ?? 0...1,
         setValue: { setValue(.number($0)) }
       )
@@ -114,20 +116,41 @@ private struct StudioParameterRow: View {
 }
 
 private struct StudioParameterSlider: View {
+  let title: String
   let value: Float
+  let inputRange: ClosedRange<Float>?
   let range: ClosedRange<Float>
   let setValue: (Float) -> Void
 
   var body: some View {
     HStack {
       Slider(
-        value: Binding(get: { value }, set: { newValue in setValue(newValue) }),
+        value: Binding(
+          get: { min(range.upperBound, max(range.lowerBound, value)) },
+          set: { setValue($0) }
+        ),
         in: range
       )
-      Text(value.formatted(.number.precision(.fractionLength(2))))
+      .accessibilityLabel(title)
+      if let inputRange {
+        TextField(
+          title,
+          value: Binding(
+            get: { value },
+            set: { if inputRange.contains($0) { setValue($0) } }
+          ),
+          format: .number.precision(.fractionLength(0...4))
+        )
+        .labelsHidden()
+        .multilineTextAlignment(.trailing)
         .monospacedDigit()
-        .foregroundStyle(.secondary)
-        .frame(width: 48, alignment: .trailing)
+        .frame(width: 66)
+      } else {
+        Text(value.formatted(.number.precision(.fractionLength(2))))
+          .monospacedDigit()
+          .foregroundStyle(.secondary)
+          .frame(width: 48, alignment: .trailing)
+      }
     }
   }
 }

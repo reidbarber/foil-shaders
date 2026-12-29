@@ -11,6 +11,21 @@ constant float TWO_PI = 6.28318530718;
 constexpr sampler linearSampler(coord::normalized, address::clamp_to_edge, filter::linear);
 constexpr sampler linearMipSampler(coord::normalized, address::clamp_to_edge, filter::linear, mip_filter::linear);
 
+// Source textures are premultiplied before filtering and mipmap generation.
+// Only convert back for effects that compute luminance or tint in straight RGB.
+inline float4 straightColor(float4 sampleColor) {
+    sampleColor.rgb /= max(sampleColor.a, 1e-4);
+    return sampleColor;
+}
+
+inline float sizeScale(float size, float smallScale, float largeScale) {
+    return size <= 1.0 ? mix(smallScale, largeScale, size) : largeScale / size;
+}
+
+inline float overlayAmount(float amount) {
+    return amount <= 1.0 ? amount : sqrt(amount);
+}
+
 // MARK: - GLSL-like helpers
 
 inline float mod(float x, float y) { return x - y * floor(x / y); }

@@ -57,7 +57,7 @@ fragment float4 warp_fragment(VertexOutput in [[stage_in]],
         uv.y += swirl / iFloat * cos(t + iFloat * 1.0 * uv.x);
     }
 
-    float proportion = clamp(uniforms.u_proportion, 0.0, 1.0);
+    float proportion = uniforms.u_proportion;
     float shape = 0.0;
     if (uniforms.u_shape < 0.5) {
         float2 checksShape_uv = uv * (0.5 + 3.5 * uniforms.u_shapeScale);

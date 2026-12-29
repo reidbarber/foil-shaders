@@ -109,7 +109,7 @@ fragment float4 image_dithering_fragment(VertexOutput in [[stage_in]],
 
     float2 imageUV = getImageUV(normalizedUV, vertexUniforms);
     float2 ditheringNoiseUV = canvasPixelizedUV;
-    float4 image = imageTexture.sample(linearSampler, imageUV);
+    float4 image = straightColor(imageTexture.sample(linearSampler, imageUV));
     float frame = getUvFrame(imageUV, pxSize / vertexUniforms.u_resolution);
 
     int type = int(floor(uniforms.u_type));

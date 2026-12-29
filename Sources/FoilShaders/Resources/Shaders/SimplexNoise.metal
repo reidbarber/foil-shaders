@@ -24,7 +24,9 @@ static inline float steppedSmooth(float m, float steps, float softness) {
     float stepT = floor(m * steps) / steps;
     float f = m * steps - floor(m * steps);
     float fw = steps * fwidth(m);
-    float smoothed = smoothstep(0.5 - softness, min(1.0, 0.5 + softness + fw), f);
+    float s = clamp(softness, 0.0, 0.5);
+    float smoothed = smoothstep(0.5 - s, min(1.0, 0.5 + s + fw), f);
+    smoothed = mix(smoothed, f, clamp(2.0 * softness - 1.0, 0.0, 1.0));
     return stepT + smoothed / steps;
 }
 
@@ -44,7 +46,7 @@ fragment float4 simplex_noise_fragment(VertexOutput in [[stage_in]],
     for (int i = 1; i < kSimplexNoiseMaxColorCount; i++) {
         if (i >= int(uniforms.u_colorsCount)) { break; }
         float localM = clamp(mixer - float(i - 1), 0.0, 1.0);
-        localM = steppedSmooth(localM, steps, 0.5 * uniforms.u_softness);
+        localM = steppedSmooth(localM, steps, uniforms.u_softness);
         float4 c = uniforms.u_colors[i];
         c.rgb *= c.a;
         gradient = mix(gradient, c, localM);
@@ -55,7 +57,7 @@ fragment float4 simplex_noise_fragment(VertexOutput in [[stage_in]],
         if (mixer > (uniforms.u_colorsCount - 1.0)) {
             localM = mixer - (uniforms.u_colorsCount - 1.0);
         }
-        localM = steppedSmooth(localM, steps, 0.5 * uniforms.u_softness);
+        localM = steppedSmooth(localM, steps, uniforms.u_softness);
         float4 cFst = uniforms.u_colors[0];
         cFst.rgb *= cFst.a;
         float4 cLast = uniforms.u_colors[int(uniforms.u_colorsCount - 1.0)];

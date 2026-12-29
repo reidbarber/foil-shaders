@@ -20,11 +20,11 @@ Warp(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `3...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
-| `proportion` | `0.05...0.67` | Normalized threshold or color proportion. |
-| `softness` | `0...1.5` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
+| `proportion` | Any finite value (try `0...1`) | Normalized threshold or color proportion. |
+| `softness` | `0...1` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
 | `shape` | ``WarpPattern``: `.checks`, `.stripes`, `.edge`. | Shape selector. |
 | `shapeScale` | `0.1...1` | Pattern scale multiplier. |
 | `distortion` | `0...0.25` | Unitless distortion amount. |

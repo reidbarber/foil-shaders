@@ -20,7 +20,7 @@ PulsingBorder(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `1...5` colors | Array of ``ShaderColor`` values; this shader keeps at most 5 colors. |
@@ -35,7 +35,7 @@ PulsingBorder(.default)
 | `intensity` | `0...0.2` | Intensity multiplier. |
 | `bloom` | `0.15...0.45` | Bloom amount. |
 | `spots` | `3...5` | Number of animated border spots. |
-| `spotSize` | `0.25...1` | Normalized spot radius. |
+| `spotSize` | `-1...1` | Negative values shrink the spots until they disappear at −1. |
 | `pulse` | `0...0.5` | Normalized pulse amount. |
 | `smoke` | `0...1` | Normalized smoke amount. |
 | `smokeSize` | `0...0.6` | Normalized smoke scale. |

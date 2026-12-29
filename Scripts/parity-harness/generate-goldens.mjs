@@ -204,13 +204,93 @@ function sanitizeName(name) {
   return name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
+// Targeted parameter combinations that presets do not cover. Overrides are
+// recorded in Swift wire format so the native renderer tests identical inputs.
+const regressionCases = {
+  "halftone-dots": [
+    { name: "Translucent holes", preset: "Round and square", fixture: "translucent", params: {} },
+  ],
+  "spiral": [
+    { name: "Reverse taper", params: { strokeTaper: -0.65, strokeCap: 0.8, softness: 0.05 } },
+  ],
+  "swirl": [
+    { name: "Extended twist", params: { twist: 1.3, proportion: -0.25 } },
+  ],
+  "dot-orbit": [
+    { name: "Reverse spread", params: { spreading: -1.5, size: 1.3, sizeRange: 1.2 } },
+  ],
+  "pulsing-border": [
+    { name: "Small spots", params: { spotSize: -0.5 } },
+  ],
+  "static-radial-gradient": [
+    { name: "Wide blend", params: { mixing: 1.5 } },
+  ],
+  "static-mesh-gradient": [
+    { name: "Sharp", params: { mixing: 0.05 } },
+    { name: "Flat", params: { mixing: 0.95 } },
+  ],
+  "simplex-noise": [
+    { name: "Smooth", params: { softness: 1 } },
+  ],
+  "fluted-glass": [
+    { name: "Crossed margins", params: { marginLeft: 0.6, marginRight: 0.7, marginTop: 0.3, marginBottom: 0.1, size: 1.2 } },
+  ],
+  "water": [
+    { name: "Transparent highlights", params: { colorHighlight: "#ff000000" } },
+    { name: "Half-alpha highlights", params: { colorHighlight: "#ff000080", layering: 0 } },
+  ],
+  "paper-texture": [
+    { name: "Large folds", params: { folds: 1, foldSizeX: 1.3, foldSizeY: 1.8, fiberSize: 1.5, wrinkleSize: 2, roughnessSize: 1.2 } },
+    { name: "Procedural", usesImage: false, params: {} },
+    { name: "Clipped", params: { clip: true, colorBack: "#00000000", colorPaper: "#ffffff80", distortion: -1 } },
+    { name: "No surface detail", params: { roughness: 0, fiber: 0, folds: 0, wrinkles: 0, crumples: 0, drops: 0, blending: 0 } },
+    { name: "Crumples and rows", params: { crumples: 1, crumpleCount: 15, roughnessRows: 1, angle: 90, seed: 1000 } },
+  ],
+  "lens-distortion": [
+    { name: "Negative spread", params: { spread: -0.45, dispersionShift: 1.5 } },
+    { name: "Identity", params: { spread: 0, lensBulge: 0, lensCircle: 0, grainMixer: 0, grainOverlay: 0 } },
+    { name: "Noise zero", params: { noise: 1, noiseOffset: 0, noiseFrequency: 1, count: 50 } },
+    { name: "Noise one", params: { noise: 1, noiseOffset: 1, noiseFrequency: 1, count: 50, lensBulge: -1 } },
+  ],
+};
+
+const translucentShaders = [
+  "water", "lens-distortion", "paper-texture", "fluted-glass",
+  "halftone-dots", "halftone-cmyk", "image-dithering",
+];
+for (const key of translucentShaders) {
+  (regressionCases[key] ??= []).push({
+    name: "Translucent",
+    fixture: "translucent",
+    params: key === "halftone-dots" ? { originalColors: true } : {},
+  });
+}
+const translucentUrl = activeSpecs.some((spec) => translucentShaders.includes(spec.key))
+  ? "data:image/png;base64," + fs.readFileSync(path.join(repoRoot, "Tests/FoilShadersParityTests/Fixtures/translucent.png")).toString("base64")
+  : undefined;
+
 // 5. Render all cases.
 const cases = [];
 let rendered = 0;
 const casesPerPage = 24; // WebGL context churn: recycle the page periodically.
 
 for (const spec of activeSpecs) {
-  const presets = presetArray(spec);
+  const basePresets = presetArray(spec);
+  const presets = [
+    ...basePresets,
+    ...(regressionCases[spec.key] ?? []).map((test) => {
+      const base = test.preset ? basePresets.find((p) => p.name === test.preset) : basePresets[0];
+      if (!base) throw new Error("Missing regression preset " + test.preset);
+      return {
+        name: test.name,
+        basePresetName: base.name,
+        overrideKeys: Object.keys(test.params),
+        usesImage: test.usesImage,
+        fixture: test.fixture,
+        params: { ...base.params, ...test.params },
+      };
+    }),
+  ];
   const shaderDir = path.join(outDir, spec.key);
   fs.mkdirSync(shaderDir, { recursive: true });
   for (const [presetIndex, preset] of presets.entries()) {
@@ -226,7 +306,7 @@ for (const spec of activeSpecs) {
         frame,
         width: goldenCanvas.width,
         height: goldenCanvas.height,
-        imageDataUrl: spec.usesImage ? fixtureDataUrl : undefined,
+        imageDataUrl: preset.fixture === "translucent" ? translucentUrl : (preset.usesImage ?? spec.usesImage) ? fixtureDataUrl : undefined,
       });
 
       const png = new PNG({ width: result.width, height: result.height });
@@ -234,16 +314,21 @@ for (const spec of activeSpecs) {
       const goldenPath = `${spec.key}/${sanitizeName(preset.name)}-f${frame}.png`;
       fs.writeFileSync(path.join(outDir, goldenPath), PNG.sync.write(png));
 
+      const swiftParams = await swiftParamsFor(spec, preset.params);
+      const parameterOverrides = preset.overrideKeys === undefined ? undefined :
+        Object.fromEntries(preset.overrideKeys.map((key) => [key, swiftParams[key]]));
       cases.push({
         id,
         shader: spec.key,
         component: spec.componentName,
-        presetName: preset.name,
+        presetName: preset.basePresetName ?? preset.name,
+        parameterOverrides,
         presetIndex,
         frame,
-        usesImage: Boolean(spec.usesImage),
+        usesImage: Boolean(preset.usesImage ?? spec.usesImage),
+        fixture: preset.fixture,
         goldenPath,
-        swiftParams: await swiftParamsFor(spec, preset.params),
+        swiftParams,
         sizing: await sizingFor(preset.params),
       });
       rendered += 1;
