@@ -1,12 +1,10 @@
 # Paper Texture
 
-Image-based paper texture effect with fiber, folds, crumples, drops, and contrast.
+Procedural paper or an image filter with three-color shading, crumples, wrinkles, straight folds, fiber, roughness, and drops.
 
-![Paper Texture default preset preview](preview-paper-texture.png)
+Use ``PaperTexture``, ``PaperTextureParams``, and ``PaperTexturePreset``. Tracks Paper Shaders 0.0.84.
 
-Use ``PaperTexture`` as a SwiftUI view, ``PaperTextureParams`` for typed parameters, and ``PaperTexturePreset`` for Paper-derived presets. This implementation tracks the Paper Shaders behavior and preset metadata where the Metal port has a matching shader.
-
-[Paper Shaders reference](https://github.com/paper-design/shaders)
+![Default preset preview](preview-paper-texture.png)
 
 ## Example
 
@@ -15,28 +13,38 @@ import SwiftUI
 import FoilShaders
 
 PaperTexture(.default)
-  .frame(width: 240, height: 240)
+  .frame(width: 320, height: 240)
 ```
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
-| `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
-| `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
-| `contrast` | `0...0.85` | Contrast multiplier or amount. |
-| `roughness` | `0...1` | Normalized paper roughness. |
-| `fiber` | `0.1...0.35` | Normalized paper fiber amount. |
-| `fiberSize` | `0.14...0.22` | Normalized paper fiber scale. |
-| `crumples` | `0...1` | Normalized crumple amount. |
-| `foldCount` | `1...15` | Number of fold bands. |
-| `folds` | `0...1` | Normalized fold opacity. |
-| `fade` | `0` | Normalized texture fade amount. |
-| `crumpleSize` | `0.1...0.5` | Normalized crumple scale. |
-| `drops` | `0...0.2` | Normalized drop/stain amount. |
-| `seed` | `1.6...6` | Unitless deterministic random seed. |
+| `colorBack` | `0...1 RGBA` | Color behind the paper sheet in RGBA |
+| `colorPaper` | `0...1 RGBA` | Color of the paper sheet in RGBA |
+| `colorShadow` | `0...1 RGBA` | Color of the patterns over the paper sheet in RGBA |
+| `blending` | `0...1` | Amount of image-to-paper blending, needs image |
+| `distortion` | `-1...1` | How much the image bends with the paper surface, needs image |
+| `clip` | `Bool` | Cuts the paper sheet to the image frame, needs image |
+| `angle` | `0...360` | Direction the surface is lit from in degrees, also the roughness rows direction, needs crumples, wrinkles, folds, roughnessRows or drops > 0 |
+| `seed` | `0...1000` | Seed applied to every pattern |
+| `roughness` | `0...1` | Fine grain covering the surface evenly |
+| `roughnessSize` | ≥ 0 (try `0...1`) | Scale of the roughness grain, needs roughness > 0 |
+| `roughnessRows` | `0...1` | Lines the roughness up into stripes, 0 = even scatter, 1 = laid-paper rows, needs roughness > 0 |
+| `fiber` | `0...1` | Curly thread-like noise covering the surface evenly |
+| `fiberSize` | ≥ 0 (try `0...1`) | Scale of the fiber noise, needs fiber > 0 |
+| `folds` | `0...1` | Straight vertical and horizontal fold lines producing ridges and valleys |
+| `foldSizeX` | ≥ 0 (try `0...1`) | Size of the vertical folds, needs folds > 0 |
+| `foldSizeY` | ≥ 0 (try `0...1`) | Size of the horizontal folds, needs folds > 0 |
+| `foldOffsetX` | `0...1` | Shifts the vertical folds across the surface, needs folds > 0 |
+| `foldOffsetY` | `0...1` | Shifts the horizontal folds across the surface, needs folds > 0 |
+| `wrinkles` | `0...1` | Crumple-like facets repeating across the surface |
+| `wrinkleSize` | ≥ 0 (try `0...1`) | Scale of the wrinkle facets, needs wrinkles > 0 |
+| `crumples` | `0...1` | A set of irregular folding lines |
+| `crumpleCount` | `2...15` | Number of facets in the crumple field, needs crumples > 0 |
+| `drops` | `0...1` | Visibility of the speckle pattern, darkens the image instead of coloring it |
 
-See <doc:ParameterRanges#Paper-Texture> for the full shared context around sizing, motion, and render options.
+See <doc:ParameterRanges> for shared sizing, motion, and render options.
 
 ## Related Symbols
 

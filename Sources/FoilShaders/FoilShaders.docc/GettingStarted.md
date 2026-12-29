@@ -8,7 +8,7 @@ Add the package URL to your app in Xcode or your package manifest:
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/reidbarber/foil-shaders.git", from: "0.3.0")
+  .package(url: "https://github.com/reidbarber/foil-shaders.git", from: "0.8.0")
 ]
 ```
 

@@ -34,6 +34,7 @@ import MetalKit
     case heatmap
     case liquidMetal
     case paperTexture
+    case lensDistortion
     case water
     case flutedGlass
     case gemSmoke
@@ -102,6 +103,7 @@ import MetalKit
   private var heatmapParams: HeatmapParams = HeatmapPreset.default.params
   private var liquidMetalParams: LiquidMetalParams = LiquidMetalPreset.default.params
   private var paperTextureParams: PaperTextureParams = PaperTexturePreset.default.params
+  private var lensDistortionParams: LensDistortionParams = LensDistortionPreset.default.params
   private var waterParams: WaterParams = WaterPreset.default.params
   private var flutedGlassParams: FlutedGlassParams = FlutedGlassPreset.default.params
   private var gemSmokeParams: GemSmokeParams = GemSmokePreset.default.params
@@ -174,7 +176,7 @@ import MetalKit
     return texture
   }
 
-  private func makeTexture(rgba: [UInt8], width: Int, height: Int, mipmapped: Bool = false)
+  private func makeTexture(pixels: UnsafeRawPointer, width: Int, height: Int, mipmapped: Bool = false)
     -> MTLTexture?
   {
     let descriptor = MTLTextureDescriptor.texture2DDescriptor(
@@ -187,14 +189,10 @@ import MetalKit
     guard let texture = device.makeTexture(descriptor: descriptor) else {
       return nil
     }
-    rgba.withUnsafeBytes { buffer in
-      texture.replace(
-        region: MTLRegionMake2D(0, 0, width, height),
-        mipmapLevel: 0,
-        withBytes: buffer.baseAddress!,
-        bytesPerRow: width * 4
-      )
-    }
+    texture.replace(
+      region: MTLRegionMake2D(0, 0, width, height),
+      mipmapLevel: 0, withBytes: pixels, bytesPerRow: width * 4
+    )
     if mipmapped,
       let commandBuffer = commandQueue.makeCommandBuffer(),
       let blitEncoder = commandBuffer.makeBlitCommandEncoder()
@@ -270,7 +268,7 @@ import MetalKit
       processed[base + 3] = 255
     }
 
-    guard let texture = makeTexture(rgba: processed, width: width, height: height, mipmapped: true)
+    guard let texture = makeTexture(pixels: processed, width: width, height: height, mipmapped: true)
     else {
       return nil
     }
@@ -341,6 +339,31 @@ import MetalKit
     return imageTexture ?? fallbackImageTexture
   }
 
+  // Paper filters premultiplied texels. Multiplying after sampling causes color
+  // fringes at transparent edges, particularly in the smaller mip levels.
+  private func makeSourceTexture(from image: CGImage) -> MTLTexture? {
+    switch image.alphaInfo {
+    case .none, .noneSkipFirst, .noneSkipLast:
+      return try? textureLoader.newTexture(
+        cgImage: image, options: [.SRGB: false, .generateMipmaps: true])
+    default:
+      let width = image.width
+      let height = image.height
+      guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+        let context = CGContext(
+          data: nil, width: width, height: height, bitsPerComponent: 8,
+          bytesPerRow: width * 4, space: space,
+          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue
+        ), let pixels = context.data
+      else { return nil }
+      context.setBlendMode(.copy)
+      context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+      return withExtendedLifetime(context) {
+        makeTexture(pixels: pixels, width: width, height: height, mipmapped: true)
+      }
+    }
+  }
+
   private func installImage(_ image: CGImage?) {
     guard let image else {
       imageTexture = nil
@@ -349,13 +372,7 @@ import MetalKit
       heatmapImageAspectRatio = 1.0
       return
     }
-    imageTexture = try? textureLoader.newTexture(
-      cgImage: image,
-      options: [
-        MTKTextureLoader.Option.SRGB: false,
-        MTKTextureLoader.Option.generateMipmaps: true,
-      ]
-    )
+    imageTexture = makeSourceTexture(from: image)
     imageAspectRatio = Float(image.width) / max(1.0, Float(image.height))
     if let heatmapImage = makeHeatmapImageTexture(from: image) {
       heatmapImageTexture = heatmapImage.texture
@@ -720,6 +737,16 @@ import MetalKit
     }
   }
 
+  private func configureLensDistortion() throws {
+    try ensureLibrary()
+    if let library {
+      try setupPipeline(fragmentFunctionName: "lens_distortion_fragment", library: library)
+      activeShader = .lensDistortion
+    } else {
+      throw FoilShadersError.libraryError
+    }
+  }
+
   private func configureWater() throws {
     try ensureLibrary()
     if let library {
@@ -782,6 +809,7 @@ import MetalKit
     case .heatmap: try configureHeatmap()
     case .liquidMetal: try configureLiquidMetal()
     case .paperTexture: try configurePaperTexture()
+    case .lensDistortion: try configureLensDistortion()
     case .water: try configureWater()
     case .flutedGlass: try configureFlutedGlass()
     case .gemSmoke: try configureGemSmoke()
@@ -846,6 +874,7 @@ import MetalKit
     case .heatmap(let params): heatmapParams = params
     case .liquidMetal(let params): liquidMetalParams = params
     case .paperTexture(let params): paperTextureParams = params
+    case .lensDistortion(let params): lensDistortionParams = params
     case .water(let params): waterParams = params
     case .flutedGlass(let params): flutedGlassParams = params
     case .gemSmoke(let params): gemSmokeParams = params
@@ -1204,9 +1233,16 @@ import MetalKit
         index: 0)
     case .paperTexture:
       var paperTextureUniforms = PaperTextureUniformsRaw(params: paperTextureParams)
+      paperTextureUniforms.u_isImage = imageTexture == nil ? 0 : 1
       renderEncoder.setFragmentBytes(
         &paperTextureUniforms,
         length: MemoryLayout<PaperTextureUniformsRaw>.stride,
+        index: 0)
+    case .lensDistortion:
+      var lensDistortionUniforms = LensDistortionUniformsRaw(params: lensDistortionParams)
+      renderEncoder.setFragmentBytes(
+        &lensDistortionUniforms,
+        length: MemoryLayout<LensDistortionUniformsRaw>.stride,
         index: 0)
     case .water:
       var waterUniforms = WaterUniformsRaw(time: time, params: waterParams)
@@ -1470,8 +1506,13 @@ import MetalKit
         &liquidMetalUniforms, length: MemoryLayout<LiquidMetalUniformsRaw>.stride, index: 0)
     case .paperTexture:
       var paperTextureUniforms = PaperTextureUniformsRaw(params: paperTextureParams)
+      paperTextureUniforms.u_isImage = imageTexture == nil ? 0 : 1
       encoder.setFragmentBytes(
         &paperTextureUniforms, length: MemoryLayout<PaperTextureUniformsRaw>.stride, index: 0)
+    case .lensDistortion:
+      var lensDistortionUniforms = LensDistortionUniformsRaw(params: lensDistortionParams)
+      encoder.setFragmentBytes(
+        &lensDistortionUniforms, length: MemoryLayout<LensDistortionUniformsRaw>.stride, index: 0)
     case .water:
       var waterUniforms = WaterUniformsRaw(time: time, params: waterParams)
       encoder.setFragmentBytes(

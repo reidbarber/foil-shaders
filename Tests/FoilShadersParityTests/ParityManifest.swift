@@ -59,9 +59,11 @@ struct ParityCase: Decodable {
   var shader: String
   var component: String
   var presetName: String
+  var parameterOverrides: [String: ParityValue]?
   var presetIndex: Int
   var frame: Float
   var usesImage: Bool
+  var fixture: String?
   var goldenPath: String
   var swiftParams: [String: ParityValue]
   var sizing: ParitySizing

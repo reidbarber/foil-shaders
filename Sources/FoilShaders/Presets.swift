@@ -5,6 +5,7 @@ private func color(_ value: String) -> ShaderColor {
   ShaderColor(value) ?? .black
 }
 
+public typealias LensDistortionPreset = ShaderPreset<LensDistortionParams>
 public typealias AnimatedMeshGradientPreset = ShaderPreset<AnimatedMeshGradientParams>
 public typealias SmokeRingPreset = ShaderPreset<SmokeRingParams>
 public typealias NeuroNoisePreset = ShaderPreset<NeuroNoiseParams>
@@ -34,6 +35,136 @@ public typealias LiquidMetalPreset = ShaderPreset<LiquidMetalParams>
 public typealias HalftoneDotsPreset = ShaderPreset<HalftoneDotsParams>
 public typealias HalftoneCMYKPreset = ShaderPreset<HalftoneCMYKParams>
 public typealias GemSmokePreset = ShaderPreset<GemSmokeParams>
+
+extension LensDistortionPreset {
+  public static let `default`: LensDistortionPreset =
+    ShaderPreset(
+      name: "Default",
+      params: LensDistortionParams(
+        spread: 0.6,
+        bias: 1,
+        angle: 0,
+        perspective: 0.1,
+        count: 35,
+        dispersion: 1,
+        dispersionShift: 0,
+        dispersionColor: 0.6,
+        focusCenter: 0.8,
+        focusEdges: 1,
+        swirl: 0.35,
+        noise: 0,
+        noiseFrequency: 0.25,
+        noiseOffset: 0,
+        lensBulge: 0,
+        lensCircle: 0,
+        grainMixer: 0,
+        grainOverlay: 0,
+        imageX: 0,
+        imageY: 0
+      ),
+      sizing: ShaderSizingParams(
+        fit: .contain, scale: 1, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
+        worldWidth: 0, worldHeight: 0),
+      motion: ShaderMotionParams(speed: 0, frame: 0)
+    )
+
+  public static let fisheye: LensDistortionPreset =
+    ShaderPreset(
+      name: "Fisheye",
+      params: LensDistortionParams(
+        spread: 0.7,
+        bias: 1,
+        angle: 0,
+        perspective: 0.75,
+        count: 15,
+        dispersion: 1,
+        dispersionShift: 0,
+        dispersionColor: 0.7,
+        focusCenter: 0.9,
+        focusEdges: 1,
+        swirl: 1,
+        noise: 0,
+        noiseFrequency: 0.25,
+        noiseOffset: 0,
+        lensBulge: 0.95,
+        lensCircle: 1,
+        grainMixer: 0.5,
+        grainOverlay: 0,
+        imageX: 0,
+        imageY: 0
+      ),
+      sizing: ShaderSizingParams(
+        fit: .contain, scale: 1, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
+        worldWidth: 0, worldHeight: 0),
+      motion: ShaderMotionParams(speed: 0, frame: 0)
+    )
+
+  public static let duotone: LensDistortionPreset =
+    ShaderPreset(
+      name: "Duotone",
+      params: LensDistortionParams(
+        spread: 0.1,
+        bias: 0,
+        angle: 0,
+        perspective: 0,
+        count: 2,
+        dispersion: 1,
+        dispersionShift: 0,
+        dispersionColor: 0.1,
+        focusCenter: 0,
+        focusEdges: 0,
+        swirl: 0,
+        noise: 0,
+        noiseFrequency: 0.25,
+        noiseOffset: 0,
+        lensBulge: 0,
+        lensCircle: 0,
+        grainMixer: 0.1,
+        grainOverlay: 0.3,
+        imageX: 0,
+        imageY: 0
+      ),
+      sizing: ShaderSizingParams(
+        fit: .contain, scale: 1, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
+        worldWidth: 0, worldHeight: 0),
+      motion: ShaderMotionParams(speed: 0, frame: 0)
+    )
+
+  public static let smoke: LensDistortionPreset =
+    ShaderPreset(
+      name: "Smoke",
+      params: LensDistortionParams(
+        spread: 0.65,
+        bias: -1,
+        angle: 0,
+        perspective: 0.4,
+        count: 50,
+        dispersion: 0,
+        dispersionShift: 0,
+        dispersionColor: 0.31,
+        focusCenter: 0,
+        focusEdges: 0.6,
+        swirl: 0,
+        noise: 1,
+        noiseFrequency: 0.35,
+        noiseOffset: 0.3,
+        lensBulge: 0,
+        lensCircle: 0,
+        grainMixer: 0,
+        grainOverlay: 0,
+        imageX: 0,
+        imageY: 0
+      ),
+      sizing: ShaderSizingParams(
+        fit: .contain, scale: 1, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
+        worldWidth: 0, worldHeight: 0),
+      motion: ShaderMotionParams(speed: 0, frame: 0)
+    )
+}
+
+let lensDistortionPresets: [LensDistortionPreset] = [
+  .default, .fisheye, .duotone, .smoke,
+]
 
 extension AnimatedMeshGradientPreset {
   public static let `default`: AnimatedMeshGradientPreset =
@@ -151,7 +282,7 @@ extension SmokeRingPreset {
         noiseScale: 2,
         thickness: 0.8,
         radius: 0.4,
-        innerShape: 4,
+        innerShape: 2,
         noiseIterations: 3
       ),
       sizing: ShaderSizingParams(
@@ -170,7 +301,7 @@ extension SmokeRingPreset {
         thickness: 0.65,
         radius: 0.5,
         innerShape: 0.85,
-        noiseIterations: 10
+        noiseIterations: 8
       ),
       sizing: ShaderSizingParams(
         fit: .contain, scale: 2.5, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
@@ -476,7 +607,7 @@ extension SimplexNoisePreset {
       params: SimplexNoiseParams(
         colors: [color("#ffffff"), color("#ff9e9e"), color("#5f57ff"), color("#00f7ff")],
         stepsPerColor: 1,
-        softness: 1
+        softness: 0.5
       ),
       sizing: ShaderSizingParams(
         fit: .none, scale: 1.6, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
@@ -698,7 +829,8 @@ extension PerlinNoisePreset {
       ),
       sizing: ShaderSizingParams(
         fit: .none, scale: 6.666666666666667, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0,
-        offsetY: 0, worldWidth: 0, worldHeight: 0),
+        offsetY: 0,
+        worldWidth: 0, worldHeight: 0),
       motion: ShaderMotionParams(speed: 0.02, frame: 0)
     )
 
@@ -829,7 +961,7 @@ extension WarpPreset {
       params: WarpParams(
         colors: [color("#a7e58b"), color("#324472"), color("#0a180d")],
         proportion: 0.64,
-        softness: 1.5,
+        softness: 1,
         shape: .edge,
         shapeScale: 0.6,
         distortion: 0.2,
@@ -1024,7 +1156,7 @@ extension SpiralPreset {
         strokeTaper: 0,
         strokeCap: 0,
         noise: 0,
-        noiseFrequency: 0,
+        noiseFrequency: 0.3,
         softness: 0
       ),
       sizing: ShaderSizingParams(
@@ -1058,11 +1190,11 @@ extension SpiralPreset {
     ShaderPreset(
       name: "Droplet",
       params: SpiralParams(
-        colorBack: color("#effafe"),
-        colorFront: color("#bf40a0"),
+        colorBack: color("#bf40a0"),
+        colorFront: color("#effafe"),
         density: 0.9,
         distortion: 0,
-        strokeWidth: 0.75,
+        strokeWidth: 0.28,
         strokeTaper: 0.18,
         strokeCap: 1,
         noise: 0.74,
@@ -1414,7 +1546,7 @@ extension PulsingBorderPreset {
         softness: 0.75,
         intensity: 0.2,
         bloom: 0.25,
-        spots: 5,
+        spots: 4,
         spotSize: 0.5,
         pulse: 0.25,
         smoke: 0.3,
@@ -1586,7 +1718,8 @@ extension ColorPanelsPreset {
       ),
       sizing: ShaderSizingParams(
         fit: .contain, scale: 1.72, rotation: 270, originX: 0.5, originY: 0.5, offsetX: 0.18,
-        offsetY: 0, worldWidth: 0, worldHeight: 0),
+        offsetY: 0,
+        worldWidth: 0, worldHeight: 0),
       motion: ShaderMotionParams(speed: 0.5, frame: 0)
     )
 
@@ -1608,7 +1741,8 @@ extension ColorPanelsPreset {
       ),
       sizing: ShaderSizingParams(
         fit: .contain, scale: 2.32, rotation: 360, originX: 0.5, originY: 0.5, offsetX: -0.3,
-        offsetY: 0.6, worldWidth: 0, worldHeight: 0),
+        offsetY: 0.6,
+        worldWidth: 0, worldHeight: 0),
       motion: ShaderMotionParams(speed: 2, frame: 0)
     )
 }
@@ -1628,7 +1762,7 @@ extension StaticMeshGradientPreset {
         waveXShift: 0.6,
         waveY: 1,
         waveYShift: 0.21,
-        mixing: 0.93,
+        mixing: 0.69,
         grainMixer: 0,
         grainOverlay: 0
       ),
@@ -1648,7 +1782,7 @@ extension StaticMeshGradientPreset {
         waveXShift: 0,
         waveY: 1,
         waveYShift: 0,
-        mixing: 0,
+        mixing: 0.2,
         grainMixer: 0.37,
         grainOverlay: 0.78
       ),
@@ -1668,7 +1802,7 @@ extension StaticMeshGradientPreset {
         waveXShift: 0.7,
         waveY: 0.7,
         waveYShift: 0.7,
-        mixing: 0.5,
+        mixing: 0.37,
         grainMixer: 0,
         grainOverlay: 0
       ),
@@ -1688,7 +1822,7 @@ extension StaticMeshGradientPreset {
         waveXShift: 0,
         waveY: 0.95,
         waveYShift: 0.64,
-        mixing: 0.5,
+        mixing: 0.37,
         grainMixer: 0,
         grainOverlay: 0
       ),
@@ -1806,101 +1940,141 @@ extension PaperTexturePreset {
     ShaderPreset(
       name: "Default",
       params: PaperTextureParams(
-        colorFront: color("#9fadbc"),
-        colorBack: color("#ffffff"),
-        contrast: 0.3,
+        colorBack: color("#d3d2ab"),
+        colorPaper: color("#ffffff"),
+        colorShadow: color("#cccccc"),
+        blending: 1,
+        distortion: 0.75,
+        clip: false,
+        angle: 300,
+        seed: 4,
         roughness: 0.4,
-        fiber: 0.3,
-        fiberSize: 0.2,
-        crumples: 0.3,
-        foldCount: 5,
-        folds: 0.65,
-        fade: 0,
-        crumpleSize: 0.35,
-        drops: 0.2,
-        seed: 5.8
-      ),
-      sizing: ShaderSizingParams(
-        fit: .cover, scale: 0.6, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
-        worldWidth: 0, worldHeight: 0),
-      motion: ShaderMotionParams(speed: 0, frame: 0)
-    )
-
-  public static let cardboard: PaperTexturePreset =
-    ShaderPreset(
-      name: "Cardboard",
-      params: PaperTextureParams(
-        colorFront: color("#c7b89e"),
-        colorBack: color("#999180"),
-        contrast: 0.4,
-        roughness: 0,
-        fiber: 0.35,
-        fiberSize: 0.14,
-        crumples: 0.7,
-        foldCount: 1,
-        folds: 0,
-        fade: 0,
-        crumpleSize: 0.1,
-        drops: 0.1,
-        seed: 1.6
-      ),
-      sizing: ShaderSizingParams(
-        fit: .cover, scale: 0.6, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
-        worldWidth: 0, worldHeight: 0),
-      motion: ShaderMotionParams(speed: 0, frame: 0)
-    )
-
-  public static let abstract: PaperTexturePreset =
-    ShaderPreset(
-      name: "Abstract",
-      params: PaperTextureParams(
-        colorFront: color("#00eeff"),
-        colorBack: color("#ff0a81"),
-        contrast: 0.85,
-        roughness: 0,
-        fiber: 0.1,
-        fiberSize: 0.2,
+        roughnessSize: 0.5,
+        roughnessRows: 0,
+        fiber: 0.4,
+        fiberSize: 0.5,
+        folds: 0.5,
+        foldSizeX: 1,
+        foldSizeY: 1,
+        foldOffsetX: 0,
+        foldOffsetY: 0,
+        wrinkles: 1,
+        wrinkleSize: 0.65,
         crumples: 0,
-        foldCount: 3,
-        folds: 1,
-        fade: 0,
-        crumpleSize: 0.3,
-        drops: 0.2,
-        seed: 2.2
+        crumpleCount: 6,
+        drops: 0.4
       ),
       sizing: ShaderSizingParams(
-        fit: .cover, scale: 0.6, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
+        fit: .contain, scale: 0.9, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
         worldWidth: 0, worldHeight: 0),
       motion: ShaderMotionParams(speed: 0, frame: 0)
     )
 
-  public static let details: PaperTexturePreset =
+  public static let spread: PaperTexturePreset =
     ShaderPreset(
-      name: "Details",
+      name: "Spread",
       params: PaperTextureParams(
-        colorFront: color("#00000000"),
-        colorBack: color("#00000000"),
-        contrast: 0,
-        roughness: 1,
-        fiber: 0.27,
-        fiberSize: 0.22,
-        crumples: 1,
-        foldCount: 15,
+        colorBack: color("#ffffff00"),
+        colorPaper: color("#ffffffb5"),
+        colorShadow: color("#b3b3b3"),
+        blending: 1,
+        distortion: -0.3,
+        clip: true,
+        angle: 236,
+        seed: 613,
+        roughness: 0.15,
+        roughnessSize: 0.25,
+        roughnessRows: 0,
+        fiber: 0.5,
+        fiberSize: 0.5,
         folds: 1,
-        fade: 0,
-        crumpleSize: 0.5,
-        drops: 0,
-        seed: 6
+        foldSizeX: 0.4,
+        foldSizeY: 0.89,
+        foldOffsetX: 0,
+        foldOffsetY: 0,
+        wrinkles: 0,
+        wrinkleSize: 0.65,
+        crumples: 0,
+        crumpleCount: 9,
+        drops: 0
       ),
       sizing: ShaderSizingParams(
-        fit: .cover, scale: 3, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
+        fit: .contain, scale: 0.9, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
+        worldWidth: 0, worldHeight: 0),
+      motion: ShaderMotionParams(speed: 0, frame: 0)
+    )
+
+  public static let creased: PaperTexturePreset =
+    ShaderPreset(
+      name: "Creased",
+      params: PaperTextureParams(
+        colorBack: color("#d3d2ab"),
+        colorPaper: color("#ffffff"),
+        colorShadow: color("#b3b3b3"),
+        blending: 1,
+        distortion: -0.5,
+        clip: false,
+        angle: 60,
+        seed: 49,
+        roughness: 0.4,
+        roughnessSize: 0.25,
+        roughnessRows: 0,
+        fiber: 0.4,
+        fiberSize: 0.5,
+        folds: 0,
+        foldSizeX: 0.6,
+        foldSizeY: 0.89,
+        foldOffsetX: 0.59,
+        foldOffsetY: 1,
+        wrinkles: 0,
+        wrinkleSize: 0.65,
+        crumples: 1,
+        crumpleCount: 4,
+        drops: 0
+      ),
+      sizing: ShaderSizingParams(
+        fit: .contain, scale: 0.9, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
+        worldWidth: 0, worldHeight: 0),
+      motion: ShaderMotionParams(speed: 0, frame: 0)
+    )
+
+  public static let flat: PaperTexturePreset =
+    ShaderPreset(
+      name: "Flat",
+      params: PaperTextureParams(
+        colorBack: color("#d4cdab"),
+        colorPaper: color("#ffffffa8"),
+        colorShadow: color("#b3b3b3"),
+        blending: 1,
+        distortion: 0,
+        clip: false,
+        angle: 0,
+        seed: 455,
+        roughness: 1,
+        roughnessSize: 0.5,
+        roughnessRows: 0.6,
+        fiber: 0.7,
+        fiberSize: 1,
+        folds: 0,
+        foldSizeX: 0,
+        foldSizeY: 0.44,
+        foldOffsetX: 0,
+        foldOffsetY: 0,
+        wrinkles: 0,
+        wrinkleSize: 0,
+        crumples: 0,
+        crumpleCount: 6,
+        drops: 0.2
+      ),
+      sizing: ShaderSizingParams(
+        fit: .contain, scale: 0.9, rotation: 0, originX: 0.5, originY: 0.5, offsetX: 0, offsetY: 0,
         worldWidth: 0, worldHeight: 0),
       motion: ShaderMotionParams(speed: 0, frame: 0)
     )
 }
 
 let paperTexturePresets: [PaperTexturePreset] = [
-  .default, .cardboard, .abstract, .details,
+  .default, .spread, .creased, .flat,
 ]
 
 extension FlutedGlassPreset {

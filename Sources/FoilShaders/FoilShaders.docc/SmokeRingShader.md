@@ -20,15 +20,15 @@ SmokeRing(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `1...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `noiseScale` | `1.1...3` | Noise scale multiplier. |
 | `thickness` | `0.01...0.8` | Normalized ring or border thickness. |
 | `radius` | `0.25...0.5` | Normalized radius. |
-| `innerShape` | `0.7...4` | Inner ring shape exponent amount. |
-| `noiseIterations` | `2...10` | Noise iteration count. |
+| `innerShape` | `0...2` | Inner ring shape exponent amount. |
+| `noiseIterations` | `1...8` | Noise iteration count. |
 
 See <doc:ParameterRanges#Smoke-Ring> for the full shared context around sizing, motion, and render options.
 

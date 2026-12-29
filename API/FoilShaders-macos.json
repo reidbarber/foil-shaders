@@ -109,6 +109,122 @@
         "children": [
           {
             "kind": "Function",
+            "name": "standaloneSwiftUICode",
+            "printedName": "standaloneSwiftUICode(configuration:layoutSize:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderConfiguration",
+                "printedName": "FoilShaders.ShaderConfiguration",
+                "usr": "s:11FoilShaders19ShaderConfigurationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreFoundation.CGSize?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGSize",
+                    "printedName": "CoreFoundation.CGSize",
+                    "usr": "c:@S@CGSize"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:11FoilShaders0aB13CodeGeneratorO21standaloneSwiftUICode13configuration10layoutSizeSSAA19ShaderConfigurationV_So6CGSizeVSgtFZ",
+            "mangledName": "$s11FoilShaders0aB13CodeGeneratorO21standaloneSwiftUICode13configuration10layoutSizeSSAA19ShaderConfigurationV_So6CGSizeVSgtFZ",
+            "moduleName": "FoilShaders",
+            "static": true,
+            "declAttributes": [
+              "SPIAccessControl"
+            ],
+            "spi_group_names": [
+              "Studio"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "presetSwiftUIViewCode",
+            "printedName": "presetSwiftUIViewCode(componentName:presetReference:sizing:motion:renderOptions:layoutSize:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderSizingParams",
+                "printedName": "FoilShaders.ShaderSizingParams",
+                "usr": "s:11FoilShaders18ShaderSizingParamsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderMotionParams",
+                "printedName": "FoilShaders.ShaderMotionParams",
+                "usr": "s:11FoilShaders18ShaderMotionParamsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderRenderOptions",
+                "printedName": "FoilShaders.ShaderRenderOptions",
+                "usr": "s:11FoilShaders19ShaderRenderOptionsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreFoundation.CGSize?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGSize",
+                    "printedName": "CoreFoundation.CGSize",
+                    "usr": "c:@S@CGSize"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:11FoilShaders0aB13CodeGeneratorO017presetSwiftUIViewC013componentName0E9Reference6sizing6motion13renderOptions10layoutSizeS2S_SSAA18ShaderSizingParamsVAA0q6MotionS0VAA0q6RenderN0VSo6CGSizeVSgtFZ",
+            "mangledName": "$s11FoilShaders0aB13CodeGeneratorO017presetSwiftUIViewC013componentName0E9Reference6sizing6motion13renderOptions10layoutSizeS2S_SSAA18ShaderSizingParamsVAA0q6MotionS0VAA0q6RenderN0VSo6CGSizeVSgtFZ",
+            "moduleName": "FoilShaders",
+            "static": true,
+            "declAttributes": [
+              "SPIAccessControl"
+            ],
+            "spi_group_names": [
+              "Studio"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "swiftUICode",
             "printedName": "swiftUICode(componentName:presetReference:sizing:motion:renderOptions:layoutSize:)",
             "children": [
@@ -12877,7 +12993,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(colorFront:colorBack:contrast:roughness:fiber:fiberSize:crumples:foldCount:folds:fade:crumpleSize:drops:seed:fit:scale:rotation:originX:originY:offsetX:offsetY:worldWidth:worldHeight:speed:frame:minPixelRatio:maxPixelCount:image:)",
+            "printedName": "init(colorBack:colorPaper:colorShadow:blending:distortion:clip:angle:seed:roughness:roughnessSize:roughnessRows:fiber:fiberSize:folds:foldSizeX:foldSizeY:foldOffsetX:foldOffsetY:wrinkles:wrinkleSize:crumples:crumpleCount:drops:fit:scale:rotation:originX:originY:offsetX:offsetY:worldWidth:worldHeight:speed:frame:minPixelRatio:maxPixelCount:image:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -12898,6 +13014,76 @@
                 "printedName": "FoilShaders.ShaderColor",
                 "hasDefaultArg": true,
                 "usr": "s:11FoilShaders11ShaderColorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderColor",
+                "printedName": "FoilShaders.ShaderColor",
+                "hasDefaultArg": true,
+                "usr": "s:11FoilShaders11ShaderColorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
               },
               {
                 "kind": "TypeNominal",
@@ -13084,8 +13270,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:11FoilShaders12PaperTextureV10colorFront0E4Back8contrast9roughness5fiber0J4Size8crumples9foldCount5folds4fade07crumpleK05drops4seed3fit5scale8rotation7originX0W1Y7offsetX0X1Y10worldWidth0Y6Height5speed5frame13minPixelRatio08maxPixelN05imageAcA11ShaderColorV_A4_S11fAA9ShaderFitOS11fSiAA11ShaderImageVSgtcfc",
-            "mangledName": "$s11FoilShaders12PaperTextureV10colorFront0E4Back8contrast9roughness5fiber0J4Size8crumples9foldCount5folds4fade07crumpleK05drops4seed3fit5scale8rotation7originX0W1Y7offsetX0X1Y10worldWidth0Y6Height5speed5frame13minPixelRatio08maxPixelN05imageAcA11ShaderColorV_A4_S11fAA9ShaderFitOS11fSiAA11ShaderImageVSgtcfc",
+            "usr": "s:11FoilShaders12PaperTextureV9colorBack0eC00E6Shadow8blending10distortion4clip5angle4seed9roughness0M4Size0M4Rows5fiber0pN05folds04foldN1X0rN1Y0R7OffsetX0rS1Y8wrinkles07wrinkleN08crumples12crumpleCount5drops3fit5scale8rotation7originX7originY7offsetX7offsetY10worldWidth11worldHeight5speed5frame13minPixelRatio08maxPixelX05imageAcA11ShaderColorV_A14_A14_S2fSbS17fAA9ShaderFitOS11fSiAA11ShaderImageVSgtcfc",
+            "mangledName": "$s11FoilShaders12PaperTextureV9colorBack0eC00E6Shadow8blending10distortion4clip5angle4seed9roughness0M4Size0M4Rows5fiber0pN05folds04foldN1X0rN1Y0R7OffsetX0rS1Y8wrinkles07wrinkleN08crumples12crumpleCount5drops3fit5scale8rotation7originX7originY7offsetX7offsetY10worldWidth11worldHeight5speed5frame13minPixelRatio08maxPixelX05imageAcA11ShaderColorV_A14_A14_S2fSbS17fAA9ShaderFitOS11fSiAA11ShaderImageVSgtcfc",
             "moduleName": "FoilShaders",
             "declAttributes": [
               "Preconcurrency",
@@ -18285,6 +18471,700 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "LensDistortion",
+        "printedName": "LensDistortion",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "configuration",
+            "printedName": "configuration",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderConfiguration",
+                "printedName": "FoilShaders.ShaderConfiguration",
+                "usr": "s:11FoilShaders19ShaderConfigurationV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders14LensDistortionV13configurationAA19ShaderConfigurationVvp",
+            "mangledName": "$s11FoilShaders14LensDistortionV13configurationAA19ShaderConfigurationVvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "Preconcurrency",
+              "HasStorage",
+              "Custom"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderConfiguration",
+                    "printedName": "FoilShaders.ShaderConfiguration",
+                    "usr": "s:11FoilShaders19ShaderConfigurationV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders14LensDistortionV13configurationAA19ShaderConfigurationVvg",
+                "mangledName": "$s11FoilShaders14LensDistortionV13configurationAA19ShaderConfigurationVvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderConfiguration",
+                    "printedName": "FoilShaders.ShaderConfiguration",
+                    "usr": "s:11FoilShaders19ShaderConfigurationV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders14LensDistortionV13configurationAA19ShaderConfigurationVvs",
+                "mangledName": "$s11FoilShaders14LensDistortionV13configurationAA19ShaderConfigurationVvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "presets",
+            "printedName": "presets",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[FoilShaders.LensDistortionPreset]",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "LensDistortionPreset",
+                    "printedName": "FoilShaders.LensDistortionPreset",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ShaderPreset",
+                        "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "LensDistortionParams",
+                            "printedName": "FoilShaders.LensDistortionParams",
+                            "usr": "s:11FoilShaders20LensDistortionParamsV"
+                          }
+                        ],
+                        "usr": "s:11FoilShaders12ShaderPresetV"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders14LensDistortionV7presetsSayAA12ShaderPresetVyAA0cD6ParamsVGGvpZ",
+            "mangledName": "$s11FoilShaders14LensDistortionV7presetsSayAA12ShaderPresetVyAA0cD6ParamsVGGvpZ",
+            "moduleName": "FoilShaders",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Nonisolated",
+              "HasStorage"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[FoilShaders.LensDistortionPreset]",
+                    "children": [
+                      {
+                        "kind": "TypeNameAlias",
+                        "name": "LensDistortionPreset",
+                        "printedName": "FoilShaders.LensDistortionPreset",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "ShaderPreset",
+                            "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "LensDistortionParams",
+                                "printedName": "FoilShaders.LensDistortionParams",
+                                "usr": "s:11FoilShaders20LensDistortionParamsV"
+                              }
+                            ],
+                            "usr": "s:11FoilShaders12ShaderPresetV"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders14LensDistortionV7presetsSayAA12ShaderPresetVyAA0cD6ParamsVGGvgZ",
+                "mangledName": "$s11FoilShaders14LensDistortionV7presetsSayAA12ShaderPresetVyAA0cD6ParamsVGGvgZ",
+                "moduleName": "FoilShaders",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortion",
+                "printedName": "FoilShaders.LensDistortion",
+                "usr": "s:11FoilShaders14LensDistortionV"
+              },
+              {
+                "kind": "TypeNameAlias",
+                "name": "LensDistortionPreset",
+                "printedName": "FoilShaders.LensDistortionPreset",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderPreset",
+                    "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "LensDistortionParams",
+                        "printedName": "FoilShaders.LensDistortionParams",
+                        "usr": "s:11FoilShaders20LensDistortionParamsV"
+                      }
+                    ],
+                    "usr": "s:11FoilShaders12ShaderPresetV"
+                  }
+                ],
+                "hasDefaultArg": true
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:11FoilShaders14LensDistortionVyAcA12ShaderPresetVyAA0cD6ParamsVGcfc",
+            "mangledName": "$s11FoilShaders14LensDistortionVyAcA12ShaderPresetVyAA0cD6ParamsVGcfc",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "Preconcurrency",
+              "Custom"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(params:sizing:motion:renderOptions:image:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortion",
+                "printedName": "FoilShaders.LensDistortion",
+                "usr": "s:11FoilShaders14LensDistortionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortionParams",
+                "printedName": "FoilShaders.LensDistortionParams",
+                "usr": "s:11FoilShaders20LensDistortionParamsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderSizingParams",
+                "printedName": "FoilShaders.ShaderSizingParams",
+                "hasDefaultArg": true,
+                "usr": "s:11FoilShaders18ShaderSizingParamsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderMotionParams",
+                "printedName": "FoilShaders.ShaderMotionParams",
+                "hasDefaultArg": true,
+                "usr": "s:11FoilShaders18ShaderMotionParamsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderRenderOptions",
+                "printedName": "FoilShaders.ShaderRenderOptions",
+                "hasDefaultArg": true,
+                "usr": "s:11FoilShaders19ShaderRenderOptionsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FoilShaders.ShaderImage?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderImage",
+                    "printedName": "FoilShaders.ShaderImage",
+                    "usr": "s:11FoilShaders11ShaderImageV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:11FoilShaders14LensDistortionV6params6sizing6motion13renderOptions5imageAcA0cD6ParamsV_AA012ShaderSizingK0VAA0l6MotionK0VAA0l6RenderI0VAA0L5ImageVSgtcfc",
+            "mangledName": "$s11FoilShaders14LensDistortionV6params6sizing6motion13renderOptions5imageAcA0cD6ParamsV_AA012ShaderSizingK0VAA0l6MotionK0VAA0l6RenderI0VAA0L5ImageVSgtcfc",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "Preconcurrency",
+              "Custom"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OpaqueTypeArchetype",
+                "printedName": "some SwiftUI.View",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "View",
+                    "printedName": "SwiftUI.View",
+                    "usr": "s:7SwiftUI4ViewP"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders14LensDistortionV4bodyQrvp",
+            "mangledName": "$s11FoilShaders14LensDistortionV4bodyQrvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "Preconcurrency",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaqueTypeArchetype",
+                    "printedName": "some SwiftUI.View",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "View",
+                        "printedName": "SwiftUI.View",
+                        "usr": "s:7SwiftUI4ViewP"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders14LensDistortionV4bodyQrvg",
+                "mangledName": "$s11FoilShaders14LensDistortionV4bodyQrvg",
+                "moduleName": "FoilShaders",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "Body",
+            "printedName": "Body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OpaqueTypeArchetype",
+                "printedName": "some SwiftUI.View",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "View",
+                    "printedName": "SwiftUI.View",
+                    "usr": "s:7SwiftUI4ViewP"
+                  }
+                ]
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:11FoilShaders14LensDistortionV4Bodya",
+            "mangledName": "$s11FoilShaders14LensDistortionV4Bodya",
+            "moduleName": "FoilShaders",
+            "implicit": true
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(spread:bias:angle:perspective:count:dispersion:dispersionShift:dispersionColor:focusCenter:focusEdges:swirl:noise:noiseFrequency:noiseOffset:lensBulge:lensCircle:grainMixer:grainOverlay:imageX:imageY:fit:scale:rotation:originX:originY:offsetX:offsetY:worldWidth:worldHeight:speed:frame:minPixelRatio:maxPixelCount:image:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortion",
+                "printedName": "FoilShaders.LensDistortion",
+                "usr": "s:11FoilShaders14LensDistortionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderFit",
+                "printedName": "FoilShaders.ShaderFit",
+                "hasDefaultArg": true,
+                "usr": "s:11FoilShaders9ShaderFitO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "hasDefaultArg": true,
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FoilShaders.ShaderImage?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderImage",
+                    "printedName": "FoilShaders.ShaderImage",
+                    "usr": "s:11FoilShaders11ShaderImageV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:11FoilShaders14LensDistortionV6spread4bias5angle11perspective5count10dispersion0J5Shift0J5Color11focusCenter0M5Edges5swirl5noise0Q9Frequency0Q6Offset9lensBulge0T6Circle10grainMixer0W7Overlay6imageX0Z1Y3fit5scale8rotation7originX7originY7offsetX7offsetY10worldWidth11worldHeight5speed5frame13minPixelRatio13maxPixelCount0Z0ACSf_S19fAA9ShaderFitOS11fSiAA11ShaderImageVSgtcfc",
+            "mangledName": "$s11FoilShaders14LensDistortionV6spread4bias5angle11perspective5count10dispersion0J5Shift0J5Color11focusCenter0M5Edges5swirl5noise0Q9Frequency0Q6Offset9lensBulge0T6Circle10grainMixer0W7Overlay6imageX0Z1Y3fit5scale8rotation7originX7originY7offsetX7offsetY10worldWidth11worldHeight5speed5frame13minPixelRatio13maxPixelCount0Z0ACSf_S19fAA9ShaderFitOS11fSiAA11ShaderImageVSgtcfc",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "Preconcurrency",
+              "Custom"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:11FoilShaders14LensDistortionV",
+        "mangledName": "$s11FoilShaders14LensDistortionV",
+        "moduleName": "FoilShaders",
+        "declAttributes": [
+          "Preconcurrency",
+          "Custom"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "View",
+            "printedName": "View",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaqueTypeArchetype",
+                    "printedName": "some SwiftUI.View",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "View",
+                        "printedName": "SwiftUI.View",
+                        "usr": "s:7SwiftUI4ViewP"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7SwiftUI4ViewP",
+            "mangledName": "$s7SwiftUI4ViewP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "FoilShaderView",
         "printedName": "FoilShaderView",
         "children": [
@@ -19857,6 +20737,43 @@
               },
               {
                 "kind": "Var",
+                "name": "lensDistortion",
+                "printedName": "lensDistortion",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FoilShaders.FoilShadersRenderer.ShaderKind.Type) -> FoilShaders.FoilShadersRenderer.ShaderKind",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ShaderKind",
+                        "printedName": "FoilShaders.FoilShadersRenderer.ShaderKind",
+                        "usr": "s:11FoilShaders0aB8RendererC10ShaderKindO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "FoilShaders.FoilShadersRenderer.ShaderKind.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "ShaderKind",
+                            "printedName": "FoilShaders.FoilShadersRenderer.ShaderKind",
+                            "usr": "s:11FoilShaders0aB8RendererC10ShaderKindO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:11FoilShaders0aB8RendererC10ShaderKindO14lensDistortionyA2EmF",
+                "mangledName": "$s11FoilShaders0aB8RendererC10ShaderKindO14lensDistortionyA2EmF",
+                "moduleName": "FoilShaders"
+              },
+              {
+                "kind": "Var",
                 "name": "water",
                 "printedName": "water",
                 "children": [
@@ -21315,6 +22232,31 @@
             "mangledName": "$ss8SendableP"
           }
         ]
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "LensDistortionPreset",
+        "printedName": "LensDistortionPreset",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "ShaderPreset",
+            "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortionParams",
+                "printedName": "FoilShaders.LensDistortionParams",
+                "usr": "s:11FoilShaders20LensDistortionParamsV"
+              }
+            ],
+            "usr": "s:11FoilShaders12ShaderPresetV"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "s:11FoilShaders20LensDistortionPreseta",
+        "mangledName": "$s11FoilShaders20LensDistortionPreseta",
+        "moduleName": "FoilShaders"
       },
       {
         "kind": "TypeAlias",
@@ -24602,6 +25544,334 @@
               "Implements"
             ],
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "default",
+            "printedName": "default",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "LensDistortionPreset",
+                "printedName": "FoilShaders.LensDistortionPreset",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderPreset",
+                    "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "LensDistortionParams",
+                        "printedName": "FoilShaders.LensDistortionParams",
+                        "usr": "s:11FoilShaders20LensDistortionParamsV"
+                      }
+                    ],
+                    "usr": "s:11FoilShaders12ShaderPresetV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7defaultACyAEGvpZ",
+            "mangledName": "$s11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7defaultACyAEGvpZ",
+            "moduleName": "FoilShaders",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "isFromExtension": true,
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "LensDistortionPreset",
+                    "printedName": "FoilShaders.LensDistortionPreset",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ShaderPreset",
+                        "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "LensDistortionParams",
+                            "printedName": "FoilShaders.LensDistortionParams",
+                            "usr": "s:11FoilShaders20LensDistortionParamsV"
+                          }
+                        ],
+                        "usr": "s:11FoilShaders12ShaderPresetV"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7defaultACyAEGvgZ",
+                "mangledName": "$s11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7defaultACyAEGvgZ",
+                "moduleName": "FoilShaders",
+                "genericSig": "<Params where Params == FoilShaders.LensDistortionParams>",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "fisheye",
+            "printedName": "fisheye",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "LensDistortionPreset",
+                "printedName": "FoilShaders.LensDistortionPreset",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderPreset",
+                    "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "LensDistortionParams",
+                        "printedName": "FoilShaders.LensDistortionParams",
+                        "usr": "s:11FoilShaders20LensDistortionParamsV"
+                      }
+                    ],
+                    "usr": "s:11FoilShaders12ShaderPresetV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7fisheyeACyAEGvpZ",
+            "mangledName": "$s11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7fisheyeACyAEGvpZ",
+            "moduleName": "FoilShaders",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "isFromExtension": true,
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "LensDistortionPreset",
+                    "printedName": "FoilShaders.LensDistortionPreset",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ShaderPreset",
+                        "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "LensDistortionParams",
+                            "printedName": "FoilShaders.LensDistortionParams",
+                            "usr": "s:11FoilShaders20LensDistortionParamsV"
+                          }
+                        ],
+                        "usr": "s:11FoilShaders12ShaderPresetV"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7fisheyeACyAEGvgZ",
+                "mangledName": "$s11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7fisheyeACyAEGvgZ",
+                "moduleName": "FoilShaders",
+                "genericSig": "<Params where Params == FoilShaders.LensDistortionParams>",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "duotone",
+            "printedName": "duotone",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "LensDistortionPreset",
+                "printedName": "FoilShaders.LensDistortionPreset",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderPreset",
+                    "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "LensDistortionParams",
+                        "printedName": "FoilShaders.LensDistortionParams",
+                        "usr": "s:11FoilShaders20LensDistortionParamsV"
+                      }
+                    ],
+                    "usr": "s:11FoilShaders12ShaderPresetV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7duotoneACyAEGvpZ",
+            "mangledName": "$s11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7duotoneACyAEGvpZ",
+            "moduleName": "FoilShaders",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "isFromExtension": true,
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "LensDistortionPreset",
+                    "printedName": "FoilShaders.LensDistortionPreset",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ShaderPreset",
+                        "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "LensDistortionParams",
+                            "printedName": "FoilShaders.LensDistortionParams",
+                            "usr": "s:11FoilShaders20LensDistortionParamsV"
+                          }
+                        ],
+                        "usr": "s:11FoilShaders12ShaderPresetV"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7duotoneACyAEGvgZ",
+                "mangledName": "$s11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE7duotoneACyAEGvgZ",
+                "moduleName": "FoilShaders",
+                "genericSig": "<Params where Params == FoilShaders.LensDistortionParams>",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "smoke",
+            "printedName": "smoke",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "LensDistortionPreset",
+                "printedName": "FoilShaders.LensDistortionPreset",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderPreset",
+                    "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "LensDistortionParams",
+                        "printedName": "FoilShaders.LensDistortionParams",
+                        "usr": "s:11FoilShaders20LensDistortionParamsV"
+                      }
+                    ],
+                    "usr": "s:11FoilShaders12ShaderPresetV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE5smokeACyAEGvpZ",
+            "mangledName": "$s11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE5smokeACyAEGvpZ",
+            "moduleName": "FoilShaders",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "isFromExtension": true,
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "LensDistortionPreset",
+                    "printedName": "FoilShaders.LensDistortionPreset",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ShaderPreset",
+                        "printedName": "FoilShaders.ShaderPreset<FoilShaders.LensDistortionParams>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "LensDistortionParams",
+                            "printedName": "FoilShaders.LensDistortionParams",
+                            "usr": "s:11FoilShaders20LensDistortionParamsV"
+                          }
+                        ],
+                        "usr": "s:11FoilShaders12ShaderPresetV"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE5smokeACyAEGvgZ",
+                "mangledName": "$s11FoilShaders12ShaderPresetVA2A20LensDistortionParamsVRszrlE5smokeACyAEGvgZ",
+                "moduleName": "FoilShaders",
+                "genericSig": "<Params where Params == FoilShaders.LensDistortionParams>",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           },
           {
             "kind": "Var",
@@ -31739,8 +33009,8 @@
           },
           {
             "kind": "Var",
-            "name": "cardboard",
-            "printedName": "cardboard",
+            "name": "spread",
+            "printedName": "spread",
             "children": [
               {
                 "kind": "TypeNameAlias",
@@ -31765,8 +33035,8 @@
               }
             ],
             "declKind": "Var",
-            "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE9cardboardACyAEGvpZ",
-            "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE9cardboardACyAEGvpZ",
+            "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE6spreadACyAEGvpZ",
+            "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE6spreadACyAEGvpZ",
             "moduleName": "FoilShaders",
             "static": true,
             "declAttributes": [
@@ -31805,8 +33075,8 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE9cardboardACyAEGvgZ",
-                "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE9cardboardACyAEGvgZ",
+                "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE6spreadACyAEGvgZ",
+                "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE6spreadACyAEGvgZ",
                 "moduleName": "FoilShaders",
                 "genericSig": "<Params where Params == FoilShaders.PaperTextureParams>",
                 "static": true,
@@ -31821,8 +33091,8 @@
           },
           {
             "kind": "Var",
-            "name": "abstract",
-            "printedName": "abstract",
+            "name": "creased",
+            "printedName": "creased",
             "children": [
               {
                 "kind": "TypeNameAlias",
@@ -31847,8 +33117,8 @@
               }
             ],
             "declKind": "Var",
-            "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE8abstractACyAEGvpZ",
-            "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE8abstractACyAEGvpZ",
+            "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE7creasedACyAEGvpZ",
+            "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE7creasedACyAEGvpZ",
             "moduleName": "FoilShaders",
             "static": true,
             "declAttributes": [
@@ -31887,8 +33157,8 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE8abstractACyAEGvgZ",
-                "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE8abstractACyAEGvgZ",
+                "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE7creasedACyAEGvgZ",
+                "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE7creasedACyAEGvgZ",
                 "moduleName": "FoilShaders",
                 "genericSig": "<Params where Params == FoilShaders.PaperTextureParams>",
                 "static": true,
@@ -31903,8 +33173,8 @@
           },
           {
             "kind": "Var",
-            "name": "details",
-            "printedName": "details",
+            "name": "flat",
+            "printedName": "flat",
             "children": [
               {
                 "kind": "TypeNameAlias",
@@ -31929,8 +33199,8 @@
               }
             ],
             "declKind": "Var",
-            "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE7detailsACyAEGvpZ",
-            "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE7detailsACyAEGvpZ",
+            "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE4flatACyAEGvpZ",
+            "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE4flatACyAEGvpZ",
             "moduleName": "FoilShaders",
             "static": true,
             "declAttributes": [
@@ -31969,8 +33239,8 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE7detailsACyAEGvgZ",
-                "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE7detailsACyAEGvgZ",
+                "usr": "s:11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE4flatACyAEGvgZ",
+                "mangledName": "$s11FoilShaders12ShaderPresetVA2A18PaperTextureParamsVRszrlE4flatACyAEGvgZ",
                 "moduleName": "FoilShaders",
                 "genericSig": "<Params where Params == FoilShaders.PaperTextureParams>",
                 "static": true,
@@ -42566,6 +43836,56 @@
             "declKind": "EnumElement",
             "usr": "s:11FoilShaders16ShaderParametersO12paperTextureyAcA05PaperF6ParamsVcACmF",
             "mangledName": "$s11FoilShaders16ShaderParametersO12paperTextureyAcA05PaperF6ParamsVcACmF",
+            "moduleName": "FoilShaders"
+          },
+          {
+            "kind": "Var",
+            "name": "lensDistortion",
+            "printedName": "lensDistortion",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(FoilShaders.ShaderParameters.Type) -> (FoilShaders.LensDistortionParams) -> FoilShaders.ShaderParameters",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FoilShaders.LensDistortionParams) -> FoilShaders.ShaderParameters",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ShaderParameters",
+                        "printedName": "FoilShaders.ShaderParameters",
+                        "usr": "s:11FoilShaders16ShaderParametersO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "LensDistortionParams",
+                        "printedName": "FoilShaders.LensDistortionParams",
+                        "usr": "s:11FoilShaders20LensDistortionParamsV"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "FoilShaders.ShaderParameters.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ShaderParameters",
+                        "printedName": "FoilShaders.ShaderParameters",
+                        "usr": "s:11FoilShaders16ShaderParametersO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:11FoilShaders16ShaderParametersO14lensDistortionyAcA04LensF6ParamsVcACmF",
+            "mangledName": "$s11FoilShaders16ShaderParametersO14lensDistortionyAcA04LensF6ParamsVcACmF",
             "moduleName": "FoilShaders"
           },
           {
@@ -69455,78 +70775,6 @@
         "children": [
           {
             "kind": "Var",
-            "name": "colorFront",
-            "printedName": "colorFront",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "ShaderColor",
-                "printedName": "FoilShaders.ShaderColor",
-                "usr": "s:11FoilShaders11ShaderColorV"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:11FoilShaders18PaperTextureParamsV10colorFrontAA11ShaderColorVvp",
-            "mangledName": "$s11FoilShaders18PaperTextureParamsV10colorFrontAA11ShaderColorVvp",
-            "moduleName": "FoilShaders",
-            "declAttributes": [
-              "HasStorage"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ShaderColor",
-                    "printedName": "FoilShaders.ShaderColor",
-                    "usr": "s:11FoilShaders11ShaderColorV"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV10colorFrontAA11ShaderColorVvg",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV10colorFrontAA11ShaderColorVvg",
-                "moduleName": "FoilShaders",
-                "implicit": true,
-                "declAttributes": [
-                  "Transparent"
-                ],
-                "accessorKind": "get"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Set",
-                "printedName": "Set()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ShaderColor",
-                    "printedName": "FoilShaders.ShaderColor",
-                    "usr": "s:11FoilShaders11ShaderColorV"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV10colorFrontAA11ShaderColorVvs",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV10colorFrontAA11ShaderColorVvs",
-                "moduleName": "FoilShaders",
-                "implicit": true,
-                "declAttributes": [
-                  "Transparent"
-                ],
-                "accessorKind": "set"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
             "name": "colorBack",
             "printedName": "colorBack",
             "children": [
@@ -69599,8 +70847,152 @@
           },
           {
             "kind": "Var",
-            "name": "contrast",
-            "printedName": "contrast",
+            "name": "colorPaper",
+            "printedName": "colorPaper",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderColor",
+                "printedName": "FoilShaders.ShaderColor",
+                "usr": "s:11FoilShaders11ShaderColorV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV05colorC0AA11ShaderColorVvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV05colorC0AA11ShaderColorVvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderColor",
+                    "printedName": "FoilShaders.ShaderColor",
+                    "usr": "s:11FoilShaders11ShaderColorV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV05colorC0AA11ShaderColorVvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV05colorC0AA11ShaderColorVvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderColor",
+                    "printedName": "FoilShaders.ShaderColor",
+                    "usr": "s:11FoilShaders11ShaderColorV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV05colorC0AA11ShaderColorVvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV05colorC0AA11ShaderColorVvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "colorShadow",
+            "printedName": "colorShadow",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderColor",
+                "printedName": "FoilShaders.ShaderColor",
+                "usr": "s:11FoilShaders11ShaderColorV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV11colorShadowAA11ShaderColorVvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV11colorShadowAA11ShaderColorVvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderColor",
+                    "printedName": "FoilShaders.ShaderColor",
+                    "usr": "s:11FoilShaders11ShaderColorV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV11colorShadowAA11ShaderColorVvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV11colorShadowAA11ShaderColorVvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ShaderColor",
+                    "printedName": "FoilShaders.ShaderColor",
+                    "usr": "s:11FoilShaders11ShaderColorV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV11colorShadowAA11ShaderColorVvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV11colorShadowAA11ShaderColorVvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "blending",
+            "printedName": "blending",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -69610,8 +71002,8 @@
               }
             ],
             "declKind": "Var",
-            "usr": "s:11FoilShaders18PaperTextureParamsV8contrastSfvp",
-            "mangledName": "$s11FoilShaders18PaperTextureParamsV8contrastSfvp",
+            "usr": "s:11FoilShaders18PaperTextureParamsV8blendingSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV8blendingSfvp",
             "moduleName": "FoilShaders",
             "declAttributes": [
               "HasStorage"
@@ -69631,8 +71023,8 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV8contrastSfvg",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV8contrastSfvg",
+                "usr": "s:11FoilShaders18PaperTextureParamsV8blendingSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV8blendingSfvg",
                 "moduleName": "FoilShaders",
                 "implicit": true,
                 "declAttributes": [
@@ -69658,8 +71050,296 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV8contrastSfvs",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV8contrastSfvs",
+                "usr": "s:11FoilShaders18PaperTextureParamsV8blendingSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV8blendingSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "distortion",
+            "printedName": "distortion",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV10distortionSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV10distortionSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV10distortionSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV10distortionSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV10distortionSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV10distortionSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "clip",
+            "printedName": "clip",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV4clipSbvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV4clipSbvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV4clipSbvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV4clipSbvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV4clipSbvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV4clipSbvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "angle",
+            "printedName": "angle",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV5angleSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV5angleSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV5angleSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV5angleSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV5angleSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV5angleSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "seed",
+            "printedName": "seed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV4seedSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV4seedSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV4seedSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV4seedSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV4seedSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV4seedSfvs",
                 "moduleName": "FoilShaders",
                 "implicit": true,
                 "declAttributes": [
@@ -69732,6 +71412,150 @@
                 "declKind": "Accessor",
                 "usr": "s:11FoilShaders18PaperTextureParamsV9roughnessSfvs",
                 "mangledName": "$s11FoilShaders18PaperTextureParamsV9roughnessSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "roughnessSize",
+            "printedName": "roughnessSize",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV13roughnessSizeSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV13roughnessSizeSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV13roughnessSizeSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV13roughnessSizeSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV13roughnessSizeSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV13roughnessSizeSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "roughnessRows",
+            "printedName": "roughnessRows",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV13roughnessRowsSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV13roughnessRowsSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV13roughnessRowsSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV13roughnessRowsSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV13roughnessRowsSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV13roughnessRowsSfvs",
                 "moduleName": "FoilShaders",
                 "implicit": true,
                 "declAttributes": [
@@ -69887,150 +71711,6 @@
           },
           {
             "kind": "Var",
-            "name": "crumples",
-            "printedName": "crumples",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Float",
-                "printedName": "Swift.Float",
-                "usr": "s:Sf"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:11FoilShaders18PaperTextureParamsV8crumplesSfvp",
-            "mangledName": "$s11FoilShaders18PaperTextureParamsV8crumplesSfvp",
-            "moduleName": "FoilShaders",
-            "declAttributes": [
-              "HasStorage"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Float",
-                    "printedName": "Swift.Float",
-                    "usr": "s:Sf"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV8crumplesSfvg",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV8crumplesSfvg",
-                "moduleName": "FoilShaders",
-                "implicit": true,
-                "declAttributes": [
-                  "Transparent"
-                ],
-                "accessorKind": "get"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Set",
-                "printedName": "Set()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Float",
-                    "printedName": "Swift.Float",
-                    "usr": "s:Sf"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV8crumplesSfvs",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV8crumplesSfvs",
-                "moduleName": "FoilShaders",
-                "implicit": true,
-                "declAttributes": [
-                  "Transparent"
-                ],
-                "accessorKind": "set"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "foldCount",
-            "printedName": "foldCount",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Float",
-                "printedName": "Swift.Float",
-                "usr": "s:Sf"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:11FoilShaders18PaperTextureParamsV9foldCountSfvp",
-            "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldCountSfvp",
-            "moduleName": "FoilShaders",
-            "declAttributes": [
-              "HasStorage"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Float",
-                    "printedName": "Swift.Float",
-                    "usr": "s:Sf"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV9foldCountSfvg",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldCountSfvg",
-                "moduleName": "FoilShaders",
-                "implicit": true,
-                "declAttributes": [
-                  "Transparent"
-                ],
-                "accessorKind": "get"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Set",
-                "printedName": "Set()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Float",
-                    "printedName": "Swift.Float",
-                    "usr": "s:Sf"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV9foldCountSfvs",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldCountSfvs",
-                "moduleName": "FoilShaders",
-                "implicit": true,
-                "declAttributes": [
-                  "Transparent"
-                ],
-                "accessorKind": "set"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
             "name": "folds",
             "printedName": "folds",
             "children": [
@@ -70103,8 +71783,8 @@
           },
           {
             "kind": "Var",
-            "name": "fade",
-            "printedName": "fade",
+            "name": "foldSizeX",
+            "printedName": "foldSizeX",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -70114,8 +71794,8 @@
               }
             ],
             "declKind": "Var",
-            "usr": "s:11FoilShaders18PaperTextureParamsV4fadeSfvp",
-            "mangledName": "$s11FoilShaders18PaperTextureParamsV4fadeSfvp",
+            "usr": "s:11FoilShaders18PaperTextureParamsV9foldSizeXSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldSizeXSfvp",
             "moduleName": "FoilShaders",
             "declAttributes": [
               "HasStorage"
@@ -70135,8 +71815,8 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV4fadeSfvg",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV4fadeSfvg",
+                "usr": "s:11FoilShaders18PaperTextureParamsV9foldSizeXSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldSizeXSfvg",
                 "moduleName": "FoilShaders",
                 "implicit": true,
                 "declAttributes": [
@@ -70162,8 +71842,8 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV4fadeSfvs",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV4fadeSfvs",
+                "usr": "s:11FoilShaders18PaperTextureParamsV9foldSizeXSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldSizeXSfvs",
                 "moduleName": "FoilShaders",
                 "implicit": true,
                 "declAttributes": [
@@ -70175,8 +71855,8 @@
           },
           {
             "kind": "Var",
-            "name": "crumpleSize",
-            "printedName": "crumpleSize",
+            "name": "foldSizeY",
+            "printedName": "foldSizeY",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -70186,8 +71866,8 @@
               }
             ],
             "declKind": "Var",
-            "usr": "s:11FoilShaders18PaperTextureParamsV11crumpleSizeSfvp",
-            "mangledName": "$s11FoilShaders18PaperTextureParamsV11crumpleSizeSfvp",
+            "usr": "s:11FoilShaders18PaperTextureParamsV9foldSizeYSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldSizeYSfvp",
             "moduleName": "FoilShaders",
             "declAttributes": [
               "HasStorage"
@@ -70207,8 +71887,8 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV11crumpleSizeSfvg",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV11crumpleSizeSfvg",
+                "usr": "s:11FoilShaders18PaperTextureParamsV9foldSizeYSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldSizeYSfvg",
                 "moduleName": "FoilShaders",
                 "implicit": true,
                 "declAttributes": [
@@ -70234,8 +71914,440 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV11crumpleSizeSfvs",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV11crumpleSizeSfvs",
+                "usr": "s:11FoilShaders18PaperTextureParamsV9foldSizeYSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV9foldSizeYSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "foldOffsetX",
+            "printedName": "foldOffsetX",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV11foldOffsetXSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV11foldOffsetXSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV11foldOffsetXSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV11foldOffsetXSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV11foldOffsetXSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV11foldOffsetXSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "foldOffsetY",
+            "printedName": "foldOffsetY",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV11foldOffsetYSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV11foldOffsetYSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV11foldOffsetYSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV11foldOffsetYSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV11foldOffsetYSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV11foldOffsetYSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "wrinkles",
+            "printedName": "wrinkles",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV8wrinklesSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV8wrinklesSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV8wrinklesSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV8wrinklesSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV8wrinklesSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV8wrinklesSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "wrinkleSize",
+            "printedName": "wrinkleSize",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV11wrinkleSizeSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV11wrinkleSizeSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV11wrinkleSizeSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV11wrinkleSizeSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV11wrinkleSizeSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV11wrinkleSizeSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "crumples",
+            "printedName": "crumples",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV8crumplesSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV8crumplesSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV8crumplesSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV8crumplesSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV8crumplesSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV8crumplesSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "crumpleCount",
+            "printedName": "crumpleCount",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders18PaperTextureParamsV12crumpleCountSfvp",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV12crumpleCountSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV12crumpleCountSfvg",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV12crumpleCountSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders18PaperTextureParamsV12crumpleCountSfvs",
+                "mangledName": "$s11FoilShaders18PaperTextureParamsV12crumpleCountSfvs",
                 "moduleName": "FoilShaders",
                 "implicit": true,
                 "declAttributes": [
@@ -70318,81 +72430,9 @@
             ]
           },
           {
-            "kind": "Var",
-            "name": "seed",
-            "printedName": "seed",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Float",
-                "printedName": "Swift.Float",
-                "usr": "s:Sf"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:11FoilShaders18PaperTextureParamsV4seedSfvp",
-            "mangledName": "$s11FoilShaders18PaperTextureParamsV4seedSfvp",
-            "moduleName": "FoilShaders",
-            "declAttributes": [
-              "HasStorage"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Float",
-                    "printedName": "Swift.Float",
-                    "usr": "s:Sf"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV4seedSfvg",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV4seedSfvg",
-                "moduleName": "FoilShaders",
-                "implicit": true,
-                "declAttributes": [
-                  "Transparent"
-                ],
-                "accessorKind": "get"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Set",
-                "printedName": "Set()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Float",
-                    "printedName": "Swift.Float",
-                    "usr": "s:Sf"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:11FoilShaders18PaperTextureParamsV4seedSfvs",
-                "mangledName": "$s11FoilShaders18PaperTextureParamsV4seedSfvs",
-                "moduleName": "FoilShaders",
-                "implicit": true,
-                "declAttributes": [
-                  "Transparent"
-                ],
-                "accessorKind": "set"
-              }
-            ]
-          },
-          {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(colorFront:colorBack:contrast:roughness:fiber:fiberSize:crumples:foldCount:folds:fade:crumpleSize:drops:seed:)",
+            "printedName": "init(colorBack:colorPaper:colorShadow:blending:distortion:clip:angle:seed:roughness:roughnessSize:roughnessRows:fiber:fiberSize:folds:foldSizeX:foldSizeY:foldOffsetX:foldOffsetY:wrinkles:wrinkleSize:crumples:crumpleCount:drops:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -70413,6 +72453,76 @@
                 "printedName": "FoilShaders.ShaderColor",
                 "hasDefaultArg": true,
                 "usr": "s:11FoilShaders11ShaderColorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ShaderColor",
+                "printedName": "FoilShaders.ShaderColor",
+                "hasDefaultArg": true,
+                "usr": "s:11FoilShaders11ShaderColorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
               },
               {
                 "kind": "TypeNominal",
@@ -70493,8 +72603,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:11FoilShaders18PaperTextureParamsV10colorFront0F4Back8contrast9roughness5fiber0K4Size8crumples9foldCount5folds4fade07crumpleL05drops4seedAcA11ShaderColorV_ARS11ftcfc",
-            "mangledName": "$s11FoilShaders18PaperTextureParamsV10colorFront0F4Back8contrast9roughness5fiber0K4Size8crumples9foldCount5folds4fade07crumpleL05drops4seedAcA11ShaderColorV_ARS11ftcfc",
+            "usr": "s:11FoilShaders18PaperTextureParamsV9colorBack0fC00F6Shadow8blending10distortion4clip5angle4seed9roughness0N4Size0N4Rows5fiber0qO05folds04foldO1X0sO1Y0S7OffsetX0sT1Y8wrinkles07wrinkleO08crumples12crumpleCount5dropsAcA11ShaderColorV_A0_A0_S2fSbS17ftcfc",
+            "mangledName": "$s11FoilShaders18PaperTextureParamsV9colorBack0fC00F6Shadow8blending10distortion4clip5angle4seed9roughness0N4Size0N4Rows5fiber0qO05folds04foldO1X0sO1Y0S7OffsetX0sT1Y8wrinkles07wrinkleO08crumples12crumpleCount5dropsAcA11ShaderColorV_A0_A0_S2fSbS17ftcfc",
             "moduleName": "FoilShaders",
             "init_kind": "Designated"
           },
@@ -74552,6 +76662,1816 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "LensDistortionParams",
+        "printedName": "LensDistortionParams",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "spread",
+            "printedName": "spread",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV6spreadSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV6spreadSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV6spreadSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV6spreadSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV6spreadSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV6spreadSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "bias",
+            "printedName": "bias",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV4biasSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV4biasSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV4biasSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV4biasSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV4biasSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV4biasSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "angle",
+            "printedName": "angle",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV5angleSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV5angleSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV5angleSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV5angleSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV5angleSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV5angleSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "perspective",
+            "printedName": "perspective",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV11perspectiveSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV11perspectiveSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV11perspectiveSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV11perspectiveSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV11perspectiveSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV11perspectiveSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "count",
+            "printedName": "count",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV5countSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV5countSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV5countSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV5countSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV5countSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV5countSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "dispersion",
+            "printedName": "dispersion",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV10dispersionSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV10dispersionSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV10dispersionSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV10dispersionSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV10dispersionSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV10dispersionSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "dispersionShift",
+            "printedName": "dispersionShift",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV15dispersionShiftSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV15dispersionShiftSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV15dispersionShiftSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV15dispersionShiftSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV15dispersionShiftSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV15dispersionShiftSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "dispersionColor",
+            "printedName": "dispersionColor",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV15dispersionColorSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV15dispersionColorSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV15dispersionColorSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV15dispersionColorSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV15dispersionColorSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV15dispersionColorSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "focusCenter",
+            "printedName": "focusCenter",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV11focusCenterSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV11focusCenterSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV11focusCenterSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV11focusCenterSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV11focusCenterSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV11focusCenterSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "focusEdges",
+            "printedName": "focusEdges",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV10focusEdgesSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV10focusEdgesSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV10focusEdgesSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV10focusEdgesSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV10focusEdgesSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV10focusEdgesSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "swirl",
+            "printedName": "swirl",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV5swirlSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV5swirlSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV5swirlSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV5swirlSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV5swirlSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV5swirlSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "noise",
+            "printedName": "noise",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV5noiseSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV5noiseSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV5noiseSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV5noiseSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV5noiseSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV5noiseSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "noiseFrequency",
+            "printedName": "noiseFrequency",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV14noiseFrequencySfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV14noiseFrequencySfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV14noiseFrequencySfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV14noiseFrequencySfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV14noiseFrequencySfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV14noiseFrequencySfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "noiseOffset",
+            "printedName": "noiseOffset",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV11noiseOffsetSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV11noiseOffsetSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV11noiseOffsetSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV11noiseOffsetSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV11noiseOffsetSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV11noiseOffsetSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lensBulge",
+            "printedName": "lensBulge",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV9lensBulgeSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV9lensBulgeSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV9lensBulgeSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV9lensBulgeSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV9lensBulgeSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV9lensBulgeSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lensCircle",
+            "printedName": "lensCircle",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV10lensCircleSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV10lensCircleSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV10lensCircleSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV10lensCircleSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV10lensCircleSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV10lensCircleSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "grainMixer",
+            "printedName": "grainMixer",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV10grainMixerSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV10grainMixerSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV10grainMixerSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV10grainMixerSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV10grainMixerSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV10grainMixerSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "grainOverlay",
+            "printedName": "grainOverlay",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV12grainOverlaySfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV12grainOverlaySfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV12grainOverlaySfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV12grainOverlaySfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV12grainOverlaySfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV12grainOverlaySfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "imageX",
+            "printedName": "imageX",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV6imageXSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV6imageXSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV6imageXSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV6imageXSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV6imageXSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV6imageXSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "imageY",
+            "printedName": "imageY",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV6imageYSfvp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV6imageYSfvp",
+            "moduleName": "FoilShaders",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV6imageYSfvg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV6imageYSfvg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV6imageYSfvs",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV6imageYSfvs",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(spread:bias:angle:perspective:count:dispersion:dispersionShift:dispersionColor:focusCenter:focusEdges:swirl:noise:noiseFrequency:noiseOffset:lensBulge:lensCircle:grainMixer:grainOverlay:imageX:imageY:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortionParams",
+                "printedName": "FoilShaders.LensDistortionParams",
+                "usr": "s:11FoilShaders20LensDistortionParamsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "hasDefaultArg": true,
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:11FoilShaders20LensDistortionParamsV6spread4bias5angle11perspective5count10dispersion0K5Shift0K5Color11focusCenter0N5Edges5swirl5noise0R9Frequency0R6Offset9lensBulge0U6Circle10grainMixer0X7Overlay6imageX6imageYACSf_S19ftcfc",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV6spread4bias5angle11perspective5count10dispersion0K5Shift0K5Color11focusCenter0N5Edges5swirl5noise0R9Frequency0R6Offset9lensBulge0U6Circle10grainMixer0X7Overlay6imageX6imageYACSf_S19ftcfc",
+            "moduleName": "FoilShaders",
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "__derived_struct_equals",
+            "printedName": "__derived_struct_equals(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortionParams",
+                "printedName": "FoilShaders.LensDistortionParams",
+                "usr": "s:11FoilShaders20LensDistortionParamsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortionParams",
+                "printedName": "FoilShaders.LensDistortionParams",
+                "usr": "s:11FoilShaders20LensDistortionParamsV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:11FoilShaders20LensDistortionParamsV23__derived_struct_equalsySbAC_ACtFZ",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV23__derived_struct_equalsySbAC_ACtFZ",
+            "moduleName": "FoilShaders",
+            "static": true,
+            "implicit": true,
+            "declAttributes": [
+              "Implements"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:11FoilShaders20LensDistortionParamsV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV6encode2toys7Encoder_p_tKF",
+            "moduleName": "FoilShaders",
+            "implicit": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:11FoilShaders20LensDistortionParamsV4hash4intoys6HasherVz_tF",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV4hash4intoys6HasherVz_tF",
+            "moduleName": "FoilShaders",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:11FoilShaders20LensDistortionParamsV9hashValueSivp",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV9hashValueSivp",
+            "moduleName": "FoilShaders",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:11FoilShaders20LensDistortionParamsV9hashValueSivg",
+                "mangledName": "$s11FoilShaders20LensDistortionParamsV9hashValueSivg",
+                "moduleName": "FoilShaders",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LensDistortionParams",
+                "printedName": "FoilShaders.LensDistortionParams",
+                "usr": "s:11FoilShaders20LensDistortionParamsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decoder",
+                "printedName": "any Swift.Decoder",
+                "usr": "s:s7DecoderP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:11FoilShaders20LensDistortionParamsV4fromACs7Decoder_p_tKcfc",
+            "mangledName": "$s11FoilShaders20LensDistortionParamsV4fromACs7Decoder_p_tKcfc",
+            "moduleName": "FoilShaders",
+            "implicit": true,
+            "throwing": true,
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:11FoilShaders20LensDistortionParamsV",
+        "mangledName": "$s11FoilShaders20LensDistortionParamsV",
+        "moduleName": "FoilShaders",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "EnvironmentValues",
         "printedName": "EnvironmentValues",
         "children": [
@@ -74866,13 +78786,6 @@
             "printedName": "Escapable",
             "usr": "s:s9EscapableP",
             "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Sendable",
-            "printedName": "Sendable",
-            "usr": "s:s8SendableP",
-            "mangledName": "$ss8SendableP"
           }
         ]
       },

@@ -251,7 +251,7 @@ public struct StaticMeshGradientParams: Equatable, Hashable, Sendable, Codable {
     waveXShift: Float = 0.6,
     waveY: Float = 1.0,
     waveYShift: Float = 0.21,
-    mixing: Float = 0.93,
+    mixing: Float = 0.69,
     grainMixer: Float = 0,
     grainOverlay: Float = 0
   ) {
@@ -412,7 +412,7 @@ public struct SpiralParams: Equatable, Hashable, Sendable, Codable {
     strokeTaper: Float = 0,
     strokeCap: Float = 0,
     noise: Float = 0,
-    noiseFrequency: Float = 0,
+    noiseFrequency: Float = 0.3,
     softness: Float = 0
   ) {
     self.colorBack = colorBack
@@ -1382,52 +1382,78 @@ public struct LiquidMetalParams: Equatable, Hashable, Sendable, Codable {
 ///
 /// See <doc:ParameterRanges#Paper-Texture> for value ranges and units.
 public struct PaperTextureParams: Equatable, Hashable, Sendable, Codable {
-  public var colorFront: ShaderColor
   public var colorBack: ShaderColor
-  public var contrast: Float
+  public var colorPaper: ShaderColor
+  public var colorShadow: ShaderColor
+  public var blending: Float
+  public var distortion: Float
+  public var clip: Bool
+  public var angle: Float
+  public var seed: Float
   public var roughness: Float
+  public var roughnessSize: Float
+  public var roughnessRows: Float
   public var fiber: Float
   public var fiberSize: Float
-  public var crumples: Float
-  public var foldCount: Float
   public var folds: Float
-  public var fade: Float
-  public var crumpleSize: Float
+  public var foldSizeX: Float
+  public var foldSizeY: Float
+  public var foldOffsetX: Float
+  public var foldOffsetY: Float
+  public var wrinkles: Float
+  public var wrinkleSize: Float
+  public var crumples: Float
+  public var crumpleCount: Float
   public var drops: Float
-  public var seed: Float
 
-  /// Creates paper texture shader parameters.
-  ///
-  /// See <doc:ParameterRanges#Paper-Texture> for each parameter's value range and unit.
   public init(
-    colorFront: ShaderColor = ShaderColor(
-      red: 0.62352943, green: 0.6784314, blue: 0.7372549, alpha: 1),
-    colorBack: ShaderColor = ShaderColor(red: 1, green: 1, blue: 1, alpha: 1),
-    contrast: Float = 0.3,
+    colorBack: ShaderColor = "#d3d2ab",
+    colorPaper: ShaderColor = "#ffffff",
+    colorShadow: ShaderColor = "#cccccc",
+    blending: Float = 1,
+    distortion: Float = 0.75,
+    clip: Bool = false,
+    angle: Float = 300,
+    seed: Float = 4,
     roughness: Float = 0.4,
-    fiber: Float = 0.3,
-    fiberSize: Float = 0.2,
-    crumples: Float = 0.3,
-    foldCount: Float = 5.0,
-    folds: Float = 0.65,
-    fade: Float = 0,
-    crumpleSize: Float = 0.35,
-    drops: Float = 0.2,
-    seed: Float = 5.8
+    roughnessSize: Float = 0.5,
+    roughnessRows: Float = 0,
+    fiber: Float = 0.4,
+    fiberSize: Float = 0.5,
+    folds: Float = 0.5,
+    foldSizeX: Float = 1,
+    foldSizeY: Float = 1,
+    foldOffsetX: Float = 0,
+    foldOffsetY: Float = 0,
+    wrinkles: Float = 1,
+    wrinkleSize: Float = 0.65,
+    crumples: Float = 0,
+    crumpleCount: Float = 6,
+    drops: Float = 0.4
   ) {
-    self.colorFront = colorFront
     self.colorBack = colorBack
-    self.contrast = contrast
+    self.colorPaper = colorPaper
+    self.colorShadow = colorShadow
+    self.blending = blending
+    self.distortion = distortion
+    self.clip = clip
+    self.angle = angle
+    self.seed = seed
     self.roughness = roughness
+    self.roughnessSize = roughnessSize
+    self.roughnessRows = roughnessRows
     self.fiber = fiber
     self.fiberSize = fiberSize
-    self.crumples = crumples
-    self.foldCount = foldCount
     self.folds = folds
-    self.fade = fade
-    self.crumpleSize = crumpleSize
+    self.foldSizeX = foldSizeX
+    self.foldSizeY = foldSizeY
+    self.foldOffsetX = foldOffsetX
+    self.foldOffsetY = foldOffsetY
+    self.wrinkles = wrinkles
+    self.wrinkleSize = wrinkleSize
+    self.crumples = crumples
+    self.crumpleCount = crumpleCount
     self.drops = drops
-    self.seed = seed
   }
 }
 
@@ -2632,34 +2658,56 @@ struct LiquidMetalUniformsRaw {
 }
 
 struct PaperTextureUniformsRaw {
-  var u_colorFront: SIMD4<Float>
+  var u_isImage: UInt32
   var u_colorBack: SIMD4<Float>
-  var u_contrast: Float
+  var u_colorPaper: SIMD4<Float>
+  var u_colorShadow: SIMD4<Float>
+  var u_blending: Float
+  var u_distortion: Float
+  var u_clip: UInt32
+  var u_angle: Float
+  var u_seed: Float
   var u_roughness: Float
+  var u_roughnessSize: Float
+  var u_roughnessRows: Float
   var u_fiber: Float
   var u_fiberSize: Float
-  var u_crumples: Float
-  var u_crumpleSize: Float
   var u_folds: Float
-  var u_foldCount: Float
+  var u_foldSizeX: Float
+  var u_foldSizeY: Float
+  var u_foldOffsetX: Float
+  var u_foldOffsetY: Float
+  var u_wrinkles: Float
+  var u_wrinkleSize: Float
+  var u_crumples: Float
+  var u_crumpleCount: Float
   var u_drops: Float
-  var u_seed: Float
-  var u_fade: Float
 
   init(params: PaperTextureParams) {
-    self.u_colorFront = params.colorFront.rgba
+    self.u_isImage = 0
     self.u_colorBack = params.colorBack.rgba
-    self.u_contrast = params.contrast
+    self.u_colorPaper = params.colorPaper.rgba
+    self.u_colorShadow = params.colorShadow.rgba
+    self.u_blending = params.blending
+    self.u_distortion = params.distortion
+    self.u_clip = params.clip ? 1 : 0
+    self.u_angle = params.angle
+    self.u_seed = params.seed
     self.u_roughness = params.roughness
+    self.u_roughnessSize = params.roughnessSize
+    self.u_roughnessRows = params.roughnessRows
     self.u_fiber = params.fiber
     self.u_fiberSize = params.fiberSize
-    self.u_crumples = params.crumples
-    self.u_crumpleSize = params.crumpleSize
     self.u_folds = params.folds
-    self.u_foldCount = params.foldCount
+    self.u_foldSizeX = params.foldSizeX
+    self.u_foldSizeY = params.foldSizeY
+    self.u_foldOffsetX = params.foldOffsetX
+    self.u_foldOffsetY = params.foldOffsetY
+    self.u_wrinkles = params.wrinkles
+    self.u_wrinkleSize = params.wrinkleSize
+    self.u_crumples = params.crumples
+    self.u_crumpleCount = params.crumpleCount
     self.u_drops = params.drops
-    self.u_seed = params.seed
-    self.u_fade = params.fade
   }
 }
 
@@ -2789,5 +2837,119 @@ struct GemSmokeUniformsRaw {
     self.u_shape = params.shape.rawValue
     // Set by the renderer from whether an image texture is bound.
     self.u_isImage = 0
+  }
+}
+
+/// Parameters for the Lens Distortion image filter.
+public struct LensDistortionParams: Equatable, Hashable, Sendable, Codable {
+  public var spread: Float
+  public var bias: Float
+  public var angle: Float
+  public var perspective: Float
+  public var count: Float
+  public var dispersion: Float
+  public var dispersionShift: Float
+  public var dispersionColor: Float
+  public var focusCenter: Float
+  public var focusEdges: Float
+  public var swirl: Float
+  public var noise: Float
+  public var noiseFrequency: Float
+  public var noiseOffset: Float
+  public var lensBulge: Float
+  public var lensCircle: Float
+  public var grainMixer: Float
+  public var grainOverlay: Float
+  public var imageX: Float
+  public var imageY: Float
+
+  public init(
+    spread: Float = 0.6,
+    bias: Float = 1,
+    angle: Float = 0,
+    perspective: Float = 0.1,
+    count: Float = 35,
+    dispersion: Float = 1,
+    dispersionShift: Float = 0,
+    dispersionColor: Float = 0.6,
+    focusCenter: Float = 0.8,
+    focusEdges: Float = 1,
+    swirl: Float = 0.35,
+    noise: Float = 0,
+    noiseFrequency: Float = 0.25,
+    noiseOffset: Float = 0,
+    lensBulge: Float = 0,
+    lensCircle: Float = 0,
+    grainMixer: Float = 0,
+    grainOverlay: Float = 0,
+    imageX: Float = 0,
+    imageY: Float = 0
+  ) {
+    self.spread = spread
+    self.bias = bias
+    self.angle = angle
+    self.perspective = perspective
+    self.count = count
+    self.dispersion = dispersion
+    self.dispersionShift = dispersionShift
+    self.dispersionColor = dispersionColor
+    self.focusCenter = focusCenter
+    self.focusEdges = focusEdges
+    self.swirl = swirl
+    self.noise = noise
+    self.noiseFrequency = noiseFrequency
+    self.noiseOffset = noiseOffset
+    self.lensBulge = lensBulge
+    self.lensCircle = lensCircle
+    self.grainMixer = grainMixer
+    self.grainOverlay = grainOverlay
+    self.imageX = imageX
+    self.imageY = imageY
+  }
+}
+
+struct LensDistortionUniformsRaw {
+  var u_spread: Float
+  var u_bias: Float
+  var u_angle: Float
+  var u_perspective: Float
+  var u_count: Float
+  var u_dispersion: Float
+  var u_dispersionShift: Float
+  var u_dispersionColor: Float
+  var u_focusCenter: Float
+  var u_focusEdges: Float
+  var u_swirl: Float
+  var u_noise: Float
+  var u_noiseFrequency: Float
+  var u_noiseOffset: Float
+  var u_lensBulge: Float
+  var u_lensCircle: Float
+  var u_grainMixer: Float
+  var u_grainOverlay: Float
+  var u_imageX: Float
+  var u_imageY: Float
+
+  init(params: LensDistortionParams) {
+    self.u_spread = params.spread
+    self.u_bias = params.bias
+    self.u_angle = params.angle
+    self.u_perspective = params.perspective
+    self.u_count = params.count
+    self.u_dispersion = params.dispersion
+    self.u_dispersionShift = params.dispersionShift
+    self.u_dispersionColor = params.dispersionColor
+    self.u_focusCenter = params.focusCenter
+    self.u_focusEdges = params.focusEdges
+    self.u_swirl = params.swirl
+    self.u_noise = params.noise
+    self.u_noiseFrequency = params.noiseFrequency
+    self.u_noiseOffset = params.noiseOffset
+    self.u_lensBulge = params.lensBulge
+    self.u_lensCircle = params.lensCircle
+    self.u_grainMixer = params.grainMixer
+    self.u_grainOverlay = params.grainOverlay
+    self.u_imageX = params.imageX
+    self.u_imageY = params.imageY
   }
 }

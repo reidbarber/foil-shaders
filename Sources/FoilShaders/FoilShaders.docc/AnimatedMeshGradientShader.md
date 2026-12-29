@@ -20,13 +20,13 @@ AnimatedMeshGradient(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `2...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `distortion` | `0.8...1` | Unitless distortion amount. |
 | `swirl` | `0.1...1` | Unitless swirl amount. |
 | `grainMixer` | `0` | Normalized grain mix amount. |
-| `grainOverlay` | `0` | Normalized grain overlay opacity. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
 
 See <doc:ParameterRanges#Mesh-Gradient> for the full shared context around sizing, motion, and render options.
 

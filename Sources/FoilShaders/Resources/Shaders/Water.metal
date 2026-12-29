@@ -76,7 +76,9 @@ fragment float4 water_fragment(VertexOutput in [[stage_in]],
     float t = uniforms.u_time;
     float wavesNoise = snoise((0.3 + 0.1 * sin(t)) * 0.1 * patternUV + float2(0.0, 0.4 * t));
     float causticNoise = getCausticNoise(patternUV + uniforms.u_waves * float2(1.0, -1.0) * wavesNoise, 2.0 * t, 1.5);
-    causticNoise += uniforms.u_layering * getCausticNoise(patternUV + 2.0 * uniforms.u_waves * float2(1.0, -1.0) * wavesNoise, 1.5 * t, 2.0);
+    if (uniforms.u_layering > 0.0) {
+        causticNoise += uniforms.u_layering * getCausticNoise(patternUV + 2.0 * uniforms.u_waves * float2(1.0, -1.0) * wavesNoise, 1.5 * t, 2.0);
+    }
     causticNoise = causticNoise * causticNoise;
 
     float edgesDistortion = smoothstep(0.0, 0.1, imageUV.x);
@@ -95,13 +97,12 @@ fragment float4 water_fragment(VertexOutput in [[stage_in]],
     float4 backColor = uniforms.u_colorBack;
     backColor.rgb *= backColor.a;
 
-    float3 color = mix(backColor.rgb, image.rgb, image.a * frame);
+    float3 color = backColor.rgb * (1.0 - image.a * frame) + image.rgb * frame;
     float opacity = backColor.a + image.a * frame;
 
-    causticNoise = max(-0.2, causticNoise);
     float highlight = 0.025 * uniforms.u_highlights * causticNoise;
     highlight *= uniforms.u_colorHighlight.a;
-    color = mix(color, uniforms.u_colorHighlight.rgb, 0.05 * uniforms.u_highlights * causticNoise);
+    color = mix(color, uniforms.u_colorHighlight.rgb, 0.05 * uniforms.u_highlights * causticNoise * uniforms.u_colorHighlight.a);
     opacity += highlight;
     color += highlight * (0.5 + 0.5 * wavesNoise);
     opacity += highlight * (0.5 + 0.5 * wavesNoise);

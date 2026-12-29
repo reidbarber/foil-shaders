@@ -20,7 +20,7 @@ GodRays(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorBloom` | `0...1` RGBA | Bloom ``ShaderColor``; RGBA components use `0...1`. |
@@ -29,7 +29,7 @@ GodRays(.default)
 | `spotty` | `0.15...0.77` | Normalized ray spot variation. |
 | `midSize` | `0.1...0.33` | Normalized middle glow size. |
 | `midIntensity` | `0.4...0.75` | Normalized middle glow intensity. |
-| `intensity` | `0.6...0.8` | Intensity multiplier. |
+| `intensity` | ≥ 0 (try `0...1`) | Intensity multiplier. |
 | `bloom` | `0.4...1` | Bloom amount. |
 
 See <doc:ParameterRanges#God-Rays> for the full shared context around sizing, motion, and render options.

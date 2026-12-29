@@ -139,7 +139,7 @@ fragment float4 gem_smoke_fragment(VertexOutput in [[stage_in]],
     }
 
     float2 smokeUV = rotate(in.objectUV, uniforms.u_angle * PI / 180.0);
-    smokeUV *= mix(4.0, 1.0, uniforms.u_size);
+    smokeUV *= sizeScale(uniforms.u_size, 4.0, 1.0);
 
     float2 innerUV = smokeUV;
     float2 outerUV = smokeUV;

@@ -61,7 +61,7 @@ func usage() -> String {
          swift run FoilShadersExport --shader <shader> --preset <preset> --frame <frame> --width <px> --height <px> --output <output.png>
 
   Options:
-    --shader <slug>       Shader slug, for example mesh-gradient, swirl, dithering, voronoi, paper-texture, or liquid-metal.
+    --shader <slug>       Shader slug, for example mesh-gradient, swirl, dithering, voronoi, paper-texture, lens-distortion, or liquid-metal.
     --preset <name>       Preset display name. Defaults to Default.
     --frame <number>      Animation frame in milliseconds. Defaults to 0.
     --width <px>          Output width. Defaults to 1280.
@@ -174,6 +174,8 @@ func configuration(for shader: String, presetName: String, image: ShaderImage?) 
     }
   case "voronoi":
     configuration = try makeConfiguration(presets: Voronoi.presets) { .voronoi($0) }
+  case "lens-distortion":
+    configuration = try makeConfiguration(presets: LensDistortion.presets) { .lensDistortion($0) }
   case "paper-texture":
     configuration = try makeConfiguration(presets: PaperTexture.presets) {
       .paperTexture($0)

@@ -20,7 +20,7 @@ StaticMeshGradient(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `positions` | `0...42` | Unitless mesh point distribution amount. |
@@ -28,9 +28,9 @@ StaticMeshGradient(.default)
 | `waveXShift` | `0...0.7` | Horizontal wave phase shift as a fraction of a cycle. |
 | `waveY` | `0.7...1` | Vertical wave amplitude multiplier. |
 | `waveYShift` | `0...0.7` | Vertical wave phase shift as a fraction of a cycle. |
-| `mixing` | `0...0.93` | Normalized color mixing curve amount. |
+| `mixing` | `0...1` | Use values below 0.2 for sharp boundaries and above 0.75 for flatter blends. |
 | `grainMixer` | `0...0.37` | Normalized grain mix amount. |
-| `grainOverlay` | `0...0.78` | Normalized grain overlay opacity. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
 
 See <doc:ParameterRanges#Static-Mesh-Gradient> for the full shared context around sizing, motion, and render options.
 

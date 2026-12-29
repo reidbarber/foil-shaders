@@ -66,7 +66,16 @@ final class FoilShadersMetalContext {
     guard let vertexFunction = library.makeFunction(name: "vertex_main") else {
       throw FoilShadersError.shaderError("vertex_main")
     }
-    guard let fragmentFunction = library.makeFunction(name: fragmentFunctionName) else {
+    let fragmentFunction: MTLFunction
+    if fragmentFunctionName == "halftone_dots_fragment" {
+      // Older iOS GPUs need a variant that uses only per-fragment derivatives.
+      var useQuadDerivatives = device.supportsFamily(.apple4) || device.supportsFamily(.mac2)
+      let constants = MTLFunctionConstantValues()
+      constants.setConstantValue(&useQuadDerivatives, type: .bool, index: 0)
+      fragmentFunction = try library.makeFunction(name: fragmentFunctionName, constantValues: constants)
+    } else if let function = library.makeFunction(name: fragmentFunctionName) {
+      fragmentFunction = function
+    } else {
       throw FoilShadersError.shaderError(fragmentFunctionName)
     }
 

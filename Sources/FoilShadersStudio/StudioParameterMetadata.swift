@@ -3,6 +3,7 @@ import Foundation
 struct StudioParameterMetadata {
   let range: ClosedRange<Float>?
   let options: [String]
+  var inputRange: ClosedRange<Float>? = nil
 
   static func metadata(
     shader: StudioShader,
@@ -13,8 +14,8 @@ struct StudioParameterMetadata {
     if let options = enumOptions[key] {
       return StudioParameterMetadata(range: nil, options: options)
     }
-    if let range = documentedRanges[key] {
-      return StudioParameterMetadata(range: range, options: [])
+    if let metadata = documentedRanges[key] {
+      return metadata
     }
     let value = currentValue ?? 0
     return StudioParameterMetadata(
@@ -40,36 +41,46 @@ struct StudioParameterMetadata {
     "gemSmoke.shape": ["none", "circle", "daisy", "diamond", "metaballs"],
   ]
 
-  private static let documentedRanges: [String: ClosedRange<Float>] = {
-    var result: [String: ClosedRange<Float>] = [:]
+  private static let documentedRanges: [String: StudioParameterMetadata] = {
+    var result: [String: StudioParameterMetadata] = [:]
     let rows = documentedRangeRows.split(separator: "\n")
     for row in rows {
       let parts = row.split(separator: "|", omittingEmptySubsequences: false)
-      guard parts.count == 3, let lower = Float(parts[1]), let upper = Float(parts[2]) else {
+      guard parts.count >= 3, let lower = Float(parts[1]), let upper = Float(parts[2]) else {
         continue
       }
       let padding = lower == upper ? max(1, abs(lower) * 0.5) : 0
-      result[String(parts[0])] = (lower - padding)...(upper + padding)
+      let range = (lower - padding)...(upper + padding)
+      let inputRange: ClosedRange<Float>?
+      switch parts.last {
+      case "nonnegative": inputRange = 0...Float.greatestFiniteMagnitude
+      case "unbounded": inputRange = -Float.greatestFiniteMagnitude...Float.greatestFiniteMagnitude
+      default: inputRange = nil
+      }
+      result[String(parts[0])] = StudioParameterMetadata(
+        range: range, options: [], inputRange: inputRange)
     }
     return result
   }()
 
+  // The first two numbers are the slider bounds. An optional fourth column
+  // enables numeric input outside this range for Paper's uncapped controls.
   private static let documentedRangeRows = """
     animatedMeshGradient.distortion|0.8|1
     animatedMeshGradient.swirl|0.1|1
     animatedMeshGradient.grainMixer|0|1
-    animatedMeshGradient.grainOverlay|0|1
+    animatedMeshGradient.grainOverlay|0|1|nonnegative
     smokeRing.noiseScale|1.1|3
     smokeRing.thickness|0.01|0.8
     smokeRing.radius|0.25|0.5
-    smokeRing.innerShape|0.7|4
-    smokeRing.noiseIterations|2|10
+    smokeRing.innerShape|0|2
+    smokeRing.noiseIterations|1|8
     neuroNoise.brightness|0|0.24
     neuroNoise.contrast|0.12|1
     dotOrbit.stepsPerColor|2|4
-    dotOrbit.size|0.3|1
-    dotOrbit.sizeRange|0|0.7
-    dotOrbit.spreading|0.3|1
+    dotOrbit.size|0|1|nonnegative
+    dotOrbit.sizeRange|0|1|nonnegative
+    dotOrbit.spreading|-2|2
     dotGrid.dotSize|2|9
     dotGrid.gapX|20|32
     dotGrid.gapY|32|90
@@ -88,7 +99,7 @@ struct StudioParameterMetadata {
     waves.proportion|0.1|1
     waves.softness|0|1
     perlinNoise.proportion|0.35|0.65
-    perlinNoise.softness|0|0.35
+    perlinNoise.softness|0|1|nonnegative
     perlinNoise.octaveCount|1|8
     perlinNoise.persistence|0.55|1
     perlinNoise.lacunarity|1.5|2.55
@@ -96,8 +107,8 @@ struct StudioParameterMetadata {
     voronoi.distortion|0.38|0.5
     voronoi.gap|0|0.04
     voronoi.glow|0|1
-    warp.proportion|0.05|0.67
-    warp.softness|0|1.5
+    warp.proportion|0|1|unbounded
+    warp.softness|0|1
     warp.shapeScale|0.1|1
     warp.distortion|0|0.25
     warp.swirl|0.2|0.9
@@ -106,20 +117,20 @@ struct StudioParameterMetadata {
     godRays.spotty|0.15|0.77
     godRays.midSize|0.1|0.33
     godRays.midIntensity|0.4|0.75
-    godRays.intensity|0.6|0.8
+    godRays.intensity|0|1|nonnegative
     godRays.bloom|0.4|1
     spiral.density|0.2|1
     spiral.distortion|0|1
-    spiral.strokeWidth|0.5|0.75
-    spiral.strokeTaper|0|0.18
+    spiral.strokeWidth|0|1
+    spiral.strokeTaper|-1|1
     spiral.strokeCap|0|1
     spiral.noise|0|1
-    spiral.noiseFrequency|0|0.33
+    spiral.noiseFrequency|0|2
     spiral.softness|0|0.5
     swirl.bandCount|2|5
-    swirl.twist|0.1|0.3
+    swirl.twist|0|1|nonnegative
     swirl.center|0|0.2
-    swirl.proportion|0|0.5
+    swirl.proportion|-1|2
     swirl.softness|0|1
     swirl.noise|0|0.2
     swirl.noiseFrequency|0|0.5
@@ -137,7 +148,7 @@ struct StudioParameterMetadata {
     pulsingBorder.intensity|0|0.2
     pulsingBorder.bloom|0.15|0.45
     pulsingBorder.spots|3|5
-    pulsingBorder.spotSize|0.25|1
+    pulsingBorder.spotSize|-1|1
     pulsingBorder.pulse|0|0.5
     pulsingBorder.smoke|0|1
     pulsingBorder.smokeSize|0|0.6
@@ -155,45 +166,34 @@ struct StudioParameterMetadata {
     staticMeshGradient.waveXShift|0|0.7
     staticMeshGradient.waveY|0.7|1
     staticMeshGradient.waveYShift|0|0.7
-    staticMeshGradient.mixing|0|0.93
+    staticMeshGradient.mixing|0|1
     staticMeshGradient.grainMixer|0|0.37
-    staticMeshGradient.grainOverlay|0|0.78
+    staticMeshGradient.grainOverlay|0|1|nonnegative
     staticRadialGradient.radius|0.8|1
     staticRadialGradient.focalDistance|0|0.99
     staticRadialGradient.focalAngle|-180|180
     staticRadialGradient.falloff|0|0.9
-    staticRadialGradient.mixing|0|1
+    staticRadialGradient.mixing|0|1|nonnegative
     staticRadialGradient.distortion|0|1
     staticRadialGradient.distortionShift|-1|1
     staticRadialGradient.distortionFreq|1|24
     staticRadialGradient.grainMixer|0|1
-    staticRadialGradient.grainOverlay|0|0.5
-    paperTexture.contrast|0|0.85
-    paperTexture.roughness|0|1
-    paperTexture.fiber|0.1|0.35
-    paperTexture.fiberSize|0.14|0.22
-    paperTexture.crumples|0|1
-    paperTexture.foldCount|1|15
-    paperTexture.folds|0|1
-    paperTexture.fade|0|1
-    paperTexture.crumpleSize|0.1|0.5
-    paperTexture.drops|0|0.2
-    paperTexture.seed|1.6|6
+    staticRadialGradient.grainOverlay|0|1|nonnegative
     flutedGlass.shadows|0|0.4
-    flutedGlass.size|0.4|0.9
+    flutedGlass.size|0|1|nonnegative
     flutedGlass.angle|0|30
     flutedGlass.distortion|0.5|1
     flutedGlass.shift|-1|1
     flutedGlass.blur|0|1
     flutedGlass.edges|0.25|0.5
-    flutedGlass.marginLeft|0|0.1
-    flutedGlass.marginRight|0|0.1
-    flutedGlass.marginTop|0|0.1
-    flutedGlass.marginBottom|0|0.1
+    flutedGlass.marginLeft|0|1
+    flutedGlass.marginRight|0|1
+    flutedGlass.marginTop|0|1
+    flutedGlass.marginBottom|0|1
     flutedGlass.stretch|0|1
     flutedGlass.highlights|0|0.1
     flutedGlass.grainMixer|0|0.1
-    flutedGlass.grainOverlay|0|0.1
+    flutedGlass.grainOverlay|0|1|nonnegative
     water.highlights|0|0.4
     water.layering|0|0.5
     water.edges|0|1
@@ -214,34 +214,73 @@ struct StudioParameterMetadata {
     liquidMetal.distortion|0|0.4
     liquidMetal.contour|0|0.4
     liquidMetal.angle|0|90
-    halftoneDots.size|0.5|0.8
+    halftoneDots.size|0|1|nonnegative
     halftoneDots.radius|1|2
     halftoneDots.contrast|0.01|1
-    halftoneDots.grainMixer|0|0.2
-    halftoneDots.grainOverlay|0|0.3
-    halftoneDots.grainSize|0|1
-    halftoneCMYK.size|0.01|0.88
+    halftoneDots.grainMixer|0|1|nonnegative
+    halftoneDots.grainOverlay|0|1|nonnegative
+    halftoneDots.grainSize|0|1|nonnegative
+    halftoneCMYK.size|0|1|nonnegative
     halftoneCMYK.contrast|1|2
     halftoneCMYK.softness|0|1
-    halftoneCMYK.grainSize|0|0.5
+    halftoneCMYK.grainSize|0|1|nonnegative
     halftoneCMYK.grainMixer|0|0.15
-    halftoneCMYK.grainOverlay|0|0.25
+    halftoneCMYK.grainOverlay|0|1|nonnegative
     halftoneCMYK.gridNoise|0.2|0.6
-    halftoneCMYK.floodC|0|0.15
-    halftoneCMYK.floodM|-1|1
-    halftoneCMYK.floodY|-1|1
-    halftoneCMYK.floodK|0|0.1
+    halftoneCMYK.floodC|-1|1|unbounded
+    halftoneCMYK.floodM|-1|1|unbounded
+    halftoneCMYK.floodY|-1|1|unbounded
+    halftoneCMYK.floodK|-1|1|unbounded
     halftoneCMYK.gainC|-0.17|1
     halftoneCMYK.gainM|-0.45|0.44
     halftoneCMYK.gainY|-1|0.2
     halftoneCMYK.gainK|-1|1
+    paperTexture.blending|0|1
+    paperTexture.distortion|-1|1
+    paperTexture.angle|0|360
+    paperTexture.seed|0|1000
+    paperTexture.roughness|0|1
+    paperTexture.roughnessSize|0|1|nonnegative
+    paperTexture.roughnessRows|0|1
+    paperTexture.fiber|0|1
+    paperTexture.fiberSize|0|1|nonnegative
+    paperTexture.folds|0|1
+    paperTexture.foldSizeX|0|1|nonnegative
+    paperTexture.foldSizeY|0|1|nonnegative
+    paperTexture.foldOffsetX|0|1
+    paperTexture.foldOffsetY|0|1
+    paperTexture.wrinkles|0|1
+    paperTexture.wrinkleSize|0|1|nonnegative
+    paperTexture.crumples|0|1
+    paperTexture.crumpleCount|2|15
+    paperTexture.drops|0|1
+    lensDistortion.spread|-1|1|unbounded
+    lensDistortion.bias|-1|1
+    lensDistortion.angle|0|360
+    lensDistortion.perspective|0|1
+    lensDistortion.count|2|50
+    lensDistortion.dispersion|0|1
+    lensDistortion.dispersionShift|-1|1|unbounded
+    lensDistortion.dispersionColor|0|1
+    lensDistortion.focusCenter|0|1
+    lensDistortion.focusEdges|0|1
+    lensDistortion.swirl|-1|1
+    lensDistortion.noise|0|1
+    lensDistortion.noiseFrequency|0|1
+    lensDistortion.noiseOffset|0|1
+    lensDistortion.lensBulge|-1|1
+    lensDistortion.lensCircle|0|1
+    lensDistortion.grainMixer|0|1
+    lensDistortion.grainOverlay|0|1|nonnegative
+    lensDistortion.imageX|-1|1
+    lensDistortion.imageY|-1|1
     gemSmoke.innerDistortion|0.6|1
     gemSmoke.outerDistortion|0.6|1
     gemSmoke.outerGlow|0|1
     gemSmoke.innerGlow|0.65|1
     gemSmoke.offset|0|0.2
     gemSmoke.angle|-180|180
-    gemSmoke.size|0.8|1
+    gemSmoke.size|0|1|nonnegative
     """
 
   private static func fallbackRange(parameter: String, value: Float) -> ClosedRange<Float> {

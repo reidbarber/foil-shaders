@@ -68,3 +68,11 @@ for (let y = 0; y < height; y++) {
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, PNG.sync.write(png));
 console.log(`Wrote ${width}x${height} fixture to ${outPath}`);
+
+// Keep saturated RGB under transparent pixels to expose straight-alpha filtering.
+for (let y = 0; y < height; y++) {
+  for (let x = 0; x < width; x++) {
+    png.data[(y * width + x) * 4 + 3] = clamp(255 * (x / width - 0.125) / 0.75);
+  }
+}
+fs.writeFileSync(path.join(path.dirname(outPath), "translucent.png"), PNG.sync.write(png));

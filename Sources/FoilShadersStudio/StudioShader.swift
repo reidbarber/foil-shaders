@@ -32,6 +32,7 @@ enum StudioShader: String, CaseIterable, Identifiable {
   case staticMeshGradient
   case staticRadialGradient
   case paperTexture
+  case lensDistortion
   case flutedGlass
   case water
   case imageDithering
@@ -66,6 +67,7 @@ enum StudioShader: String, CaseIterable, Identifiable {
     case .staticMeshGradient: "Static Mesh Gradient"
     case .staticRadialGradient: "Static Radial Gradient"
     case .paperTexture: "Paper Texture"
+    case .lensDistortion: "Lens Distortion"
     case .flutedGlass: "Fluted Glass"
     case .water: "Water"
     case .imageDithering: "Image Dithering"
@@ -94,7 +96,7 @@ enum StudioShader: String, CaseIterable, Identifiable {
     case .smokeRing, .dotOrbit, .dotGrid, .metaballs, .waves, .godRays, .spiral,
       .swirl, .dithering, .pulsingBorder, .colorPanels:
       .patterns
-    case .imageDithering, .heatmap, .halftoneDots, .halftoneCMYK:
+    case .imageDithering, .heatmap, .halftoneDots, .halftoneCMYK, .lensDistortion:
       .imageEffects
     case .paperTexture, .flutedGlass, .water, .liquidMetal, .gemSmoke:
       .materials
@@ -124,6 +126,7 @@ enum StudioShader: String, CaseIterable, Identifiable {
     case .staticMeshGradient: StaticMeshGradient.presets.count
     case .staticRadialGradient: StaticRadialGradient.presets.count
     case .paperTexture: PaperTexture.presets.count
+    case .lensDistortion: LensDistortion.presets.count
     case .flutedGlass: FlutedGlass.presets.count
     case .water: Water.presets.count
     case .imageDithering: ImageDithering.presets.count
@@ -137,7 +140,8 @@ enum StudioShader: String, CaseIterable, Identifiable {
 
   var usesImage: Bool {
     switch self {
-    case .flutedGlass, .water, .imageDithering, .heatmap, .liquidMetal, .halftoneDots,
+    case .paperTexture, .lensDistortion, .flutedGlass, .water, .imageDithering, .heatmap,
+      .liquidMetal, .halftoneDots,
       .halftoneCMYK, .gemSmoke:
       true
     default:
@@ -168,6 +172,7 @@ enum StudioShader: String, CaseIterable, Identifiable {
     case .staticMeshGradient: StaticMeshGradient.presets[index].name
     case .staticRadialGradient: StaticRadialGradient.presets[index].name
     case .paperTexture: PaperTexture.presets[index].name
+    case .lensDistortion: LensDistortion.presets[index].name
     case .flutedGlass: FlutedGlass.presets[index].name
     case .water: Water.presets[index].name
     case .imageDithering: ImageDithering.presets[index].name
@@ -209,6 +214,7 @@ enum StudioShader: String, CaseIterable, Identifiable {
     case .staticRadialGradient:
       StaticRadialGradient(StaticRadialGradient.presets[index]).configuration
     case .paperTexture: PaperTexture(PaperTexture.presets[index]).configuration
+    case .lensDistortion: LensDistortion(LensDistortion.presets[index]).configuration
     case .flutedGlass: FlutedGlass(FlutedGlass.presets[index]).configuration
     case .water: Water(Water.presets[index]).configuration
     case .imageDithering: ImageDithering(ImageDithering.presets[index]).configuration

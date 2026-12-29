@@ -24,6 +24,29 @@ final class GoldenParityTests: XCTestCase {
   /// Matched by prefix against the case id (`shader` or `shader/Preset`).
   static let knownParityGaps: [String] = []
 
+  @MainActor
+  func testTransparentWaterHighlightsDoNotTintOrChangeOpacity() throws {
+    guard let device = MTLCreateSystemDefaultDevice() else {
+      throw XCTSkip("Metal is not available on this machine")
+    }
+    let renderer = try FoilShadersRenderer(device: device)
+    var configuration = Water().configuration
+    guard case .water(var params) = configuration.parameters else {
+      return XCTFail("Expected Water parameters")
+    }
+    params.colorBack = ShaderColor(red: 0.2, green: 0.4, blue: 0.6, alpha: 0.5)
+    params.colorHighlight = ShaderColor(red: 1, green: 0, blue: 0, alpha: 0)
+    params.highlights = 1
+    configuration.parameters = .water(params)
+    try renderer.render(configuration)
+    let transparentHighlights = try renderer.capturePixels(width: 64, height: 64, pixelRatio: 1)
+    params.highlights = 0
+    configuration.parameters = .water(params)
+    try renderer.render(configuration)
+    let disabledHighlights = try renderer.capturePixels(width: 64, height: 64, pixelRatio: 1)
+    XCTAssertEqual(transparentHighlights.rgba, disabledHighlights.rgba)
+  }
+
   private static func isKnownGap(_ id: String) -> Bool {
     knownParityGaps.contains { gap in
       id == gap || id.hasPrefix("\(gap)/") || id.hasPrefix("\(gap)@")
@@ -37,7 +60,8 @@ final class GoldenParityTests: XCTestCase {
     }
 
     let manifest = try ParityManifest.load()
-    let fixture = try Self.loadFixture(manifest: manifest)
+    let fixtureNames = Set(manifest.cases.filter(\.usesImage).map { $0.fixture ?? "fixture" })
+    let fixtures = try Dictionary(uniqueKeysWithValues: fixtureNames.map { ($0, try Self.loadFixture($0)) })
     let renderer = try FoilShadersRenderer(device: device)
 
     let filter = ProcessInfo.processInfo.environment["PARITY_FILTER"]
@@ -55,7 +79,7 @@ final class GoldenParityTests: XCTestCase {
     for parityCase in cases {
       try XCTContext.runActivity(named: parityCase.id) { _ in
         var configuration = try ParityConfigurationFactory.configuration(
-          for: parityCase, fixture: fixture)
+          for: parityCase, fixture: fixtures[parityCase.fixture ?? "fixture"])
         configuration.motion.speed = 0
         configuration.motion.frame = parityCase.frame
         try renderer.render(configuration)
@@ -180,14 +204,13 @@ final class GoldenParityTests: XCTestCase {
     }
   }
 
-  private static func loadFixture(manifest: ParityManifest) throws -> ShaderImage? {
-    guard manifest.cases.contains(where: { $0.usesImage }) else { return nil }
+  private static func loadFixture(_ name: String) throws -> ShaderImage {
     guard
-      let url = Bundle.module.url(forResource: "Fixtures/fixture", withExtension: "png"),
+      let url = Bundle.module.url(forResource: "Fixtures/\(name)", withExtension: "png"),
       let source = CGImageSourceCreateWithURL(url as CFURL, nil),
       let image = CGImageSourceCreateImageAtIndex(source, 0, nil)
     else {
-      throw ParityError.missingResource("Fixtures/fixture.png")
+      throw ParityError.missingResource("Fixtures/\(name).png")
     }
     return .cgImage(image)
   }

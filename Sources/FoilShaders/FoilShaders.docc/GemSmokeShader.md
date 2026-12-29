@@ -20,7 +20,7 @@ GemSmoke(.default)
 
 ## Parameters
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `2...5` colors | Array of ``ShaderColor`` values; this shader keeps at most 6 colors. |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
@@ -31,7 +31,7 @@ GemSmoke(.default)
 | `innerGlow` | `0.65...1` | Normalized inner glow amount. |
 | `offset` | `0...0.2` | Normalized vertical smoke offset. |
 | `angle` | `0` | Angle in degrees. |
-| `size` | `0.8...1` | Shader-specific size control; see the range for practical values. |
+| `size` | ≥ 0 (try `0...1`) | Shader-specific size control; see the range for practical values. |
 | `shape` | ``GemSmokeShape``: `.none`, `.circle`, `.daisy`, `.diamond`, `.metaballs`. | Shape selector. |
 
 See <doc:ParameterRanges#Gem-Smoke> for the full shared context around sizing, motion, and render options.

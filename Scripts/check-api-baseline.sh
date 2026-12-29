@@ -74,18 +74,6 @@ platform_config() {
   esac
 }
 
-module_dir_for_target() {
-  local target_triple="$1"
-  local build_triple_dir
-  build_triple_dir="$(printf '%s' "$target_triple" | sed -E 's/[0-9.]+$//')"
-  printf '.build/%s/%s/Modules' "$build_triple_dir" "$configuration"
-}
-
-fallback_module_dir() {
-  find .build -path "*/$configuration/Modules/$TARGET_NAME.swiftmodule" -print -quit |
-    xargs -I {} dirname "{}"
-}
-
 normalize_api_dump() {
   local path="$1"
   local normalized_path
@@ -132,15 +120,15 @@ check_platform() {
   sdk_path="$(xcrun --sdk "$sdk_name" --show-sdk-path)"
 
   echo "Building $TARGET_NAME for $platform ($target_triple)..."
-  swift build -c "$configuration" --target "$TARGET_NAME" --triple "$target_triple" --sdk "$sdk_path"
-
-  module_dir="$(module_dir_for_target "$target_triple")"
-  module_path="$module_dir/$TARGET_NAME.swiftmodule"
-  if [[ ! -f "$module_path" ]]; then
-    module_dir="$(fallback_module_dir)"
-    module_path="$module_dir/$TARGET_NAME.swiftmodule"
+  local build_args=(-c "$configuration" --target "$TARGET_NAME" --triple "$target_triple" --sdk "$sdk_path")
+  swift build "${build_args[@]}"
+  module_dir="$(swift build "${build_args[@]}" --show-bin-path)"
+  # SwiftPM's native builder places modules in Modules, Swift Build next to the products.
+  if [[ -f "$module_dir/Modules/$TARGET_NAME.swiftmodule" ]]; then
+    module_dir="$module_dir/Modules"
   fi
-  if [[ ! -f "$module_path" ]]; then
+  module_path="$module_dir/$TARGET_NAME.swiftmodule"
+  if [[ ! -e "$module_path" ]]; then
     echo "error: expected compiled module at $module_path" >&2
     exit 1
   fi

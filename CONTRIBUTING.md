@@ -109,7 +109,12 @@ Build a DMG:
 Scripts/package-macos-app.sh --dmg
 ```
 
-The script writes release artifacts under `dist/`, which is intentionally
+Set `FOIL_SHADERS_DIST_DIR` to an absolute path to keep separate builds, for example
+`FOIL_SHADERS_DIST_DIR="$PWD/dist/0.8.0" Scripts/package-macos-app.sh --dmg`.
+The default ad-hoc signature is for local testing. Use the script’s `--sign`
+and `--notarize` options for public distribution.
+
+The script writes release artifacts under `dist/` by default, which is intentionally
 ignored by Git. Public downloads should be uploaded to GitHub Releases instead
 of being committed to the repository.
 
@@ -120,7 +125,7 @@ after updating the Paper Shaders checkout or changing `Scripts/preset-specs.mjs`
 
 ```sh
 node Scripts/extract-paper-presets.mjs <path-to-paper-shaders> > paper-presets.json
-node Scripts/generate-swift-presets.mjs paper-presets.json > Sources/FoilShaders/Presets.swift
+node Scripts/generate-swift-presets.mjs paper-presets.json | swift format format - > Sources/FoilShaders/Presets.swift
 ```
 
 `paper-presets.json` is a scratch artifact and should not be committed.

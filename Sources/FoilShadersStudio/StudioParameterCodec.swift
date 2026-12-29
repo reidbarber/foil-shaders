@@ -14,6 +14,7 @@ struct StudioParameterDescriptor: Identifiable, Equatable {
   let name: String
   let value: StudioParameterValue
   let range: ClosedRange<Float>?
+  var inputRange: ClosedRange<Float>? = nil
 
   var id: String { name }
 
@@ -95,7 +96,8 @@ enum StudioParameterCodec {
         parameter: name,
         currentValue: float
       )
-      return StudioParameterDescriptor(name: name, value: .number(float), range: metadata.range)
+      return StudioParameterDescriptor(
+        name: name, value: .number(float), range: metadata.range, inputRange: metadata.inputRange)
     }
     return nil
   }

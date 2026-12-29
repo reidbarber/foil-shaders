@@ -25,42 +25,63 @@ struct ColorPanelsUniforms {
 
 constant float kZLimit = 0.5;
 
-static inline float2 getPanel(float angle, float2 uv, float invLength, float aa,
-                       constant ColorPanelsUniforms &uniforms) {
+static inline float3 getPanel(float angle, float2 uv, float2 uvPx, float invLength, float aa,
+                              constant ColorPanelsUniforms &uniforms) {
     float sinA = sin(angle);
     float cosA = cos(angle);
+
     float denom = sinA - uv.y * cosA;
-    if (abs(denom) < 0.01) { return float2(0.0); }
+    if (abs(denom) < 1e-4) return float3(0.0);
+
     float z = uv.y / denom;
-    if (z <= 0.0 || z > kZLimit) { return float2(0.0); }
+
+    if (z <= 0.0 || z > kZLimit) return float3(0.0);
+
     float zRatio = z / kZLimit;
     float panelMap = 1.0 - zRatio;
     float x = uv.x * (cosA * z + 1.0) * invLength;
+
     float zOffset = zRatio - 0.5;
     float left = -0.5 + zOffset * uniforms.u_angle1;
     float right = 0.5 - zOffset * uniforms.u_angle2;
-    float blurX = aa + 2.0 * panelMap * uniforms.u_blur;
-    float leftEdge1 = left - blurX;
-    float leftEdge2 = left + 0.25 * blurX;
-    float rightEdge1 = right - 0.25 * blurX;
-    float rightEdge2 = right + blurX;
+    float invDenom = 1.0 / denom;
+    float dzRatio = sinA * invDenom * invDenom / kZLimit;
+    float dxdx = (cosA * z + 1.0) * invLength;
+    float dxdy = uv.x * cosA * dzRatio * kZLimit * invLength;
+    float aaLeft = max(aa, dot(abs(float2(dxdx, dxdy - uniforms.u_angle1 * dzRatio)), uvPx));
+    float aaRight = max(aa, dot(abs(float2(dxdx, dxdy + uniforms.u_angle2 * dzRatio)), uvPx));
+    float blur = 2.0 * panelMap * uniforms.u_blur;
+    float blurLeft = aaLeft + blur;
+    float blurRight = aaRight + blur;
+
+    float leftEdge1 = left - blurLeft;
+    float leftEdge2 = left + 0.25 * blurLeft;
+    float rightEdge1 = right - 0.25 * blurRight;
+    float rightEdge2 = right + blurRight;
+
     float panel = smoothstep(leftEdge1, leftEdge2, x) * (1.0 - smoothstep(rightEdge1, rightEdge2, x));
-    panel *= mix(0.0, panel, smoothstep(0.0, 0.01 / max(uniforms.u_scale, 1e-6), panelMap));
+    float mapPx = abs(dzRatio) * uvPx.y;
+    panel *= mix(0.0, panel, smoothstep(0.0, max(0.01 / max(uniforms.u_scale, 1e-6), mapPx), panelMap));
+
     float midScreen = abs(sinA);
     if (uniforms.u_edges > 0.5) {
-        panelMap = mix(0.99, panelMap, panel * clamp(panelMap / (0.15 * (1.0 - pow(midScreen, 0.1))), 0.0, 1.0));
+        panelMap = mix(0.99, panelMap, panel * clamp(panelMap / max(0.15 * (1.0 - pow(midScreen, 0.1)), 1e-4), 0.0, 1.0));
     } else if (midScreen < 0.07) {
-        panel *= (midScreen * 15.0);
+        panel *= midScreen / 0.07;
     }
-    return float2(panel, panelMap);
+
+    return float3(panel, panelMap, mapPx);
 }
 
-static inline float4 blendColor(float4 colorA, float panelMask, float panelMap,
-                         constant ColorPanelsUniforms &uniforms) {
-    float fade = 1.0 - smoothstep(0.97 - 0.97 * uniforms.u_fadeIn, 1.0, panelMap);
+static inline float4 blendColor(float4 colorA, float panelMask, float panelMap, float mapPx,
+                              constant ColorPanelsUniforms &uniforms) {
+    float fade = 1.0 - smoothstep(min(0.97 - 0.97 * uniforms.u_fadeIn, 1.0 - mapPx), 1.0, panelMap);
+
     fade *= smoothstep(-0.2 * (1.0 - uniforms.u_fadeOut), uniforms.u_fadeOut, panelMap);
+
     float3 blendedRGB = mix(float3(0.0), colorA.rgb, fade);
     float blendedAlpha = mix(0.0, colorA.a, fade);
+
     return float4(blendedRGB, blendedAlpha) * panelMask;
 }
 
@@ -68,6 +89,7 @@ fragment float4 color_panels_fragment(VertexOutput in [[stage_in]],
                                      constant ColorPanelsUniforms &uniforms [[buffer(0)]]) {
     float2 uv = in.objectUV;
     uv *= 1.25;
+    float2 uvPx = fwidth(uv);
     float t = 0.02 * uniforms.u_time;
     t = fract(t);
     bool reverseTime = (t < 0.5);
@@ -116,8 +138,7 @@ fragment float4 color_panels_fragment(VertexOutput in [[stage_in]],
             float smoothDensity = clamp((0.5 - densityFract) / 0.1, 0.0, 1.0) * clamp(densityFract / 0.01, 0.0, 1.0);
             float smoothAngle = clamp((0.3 - angleNorm) / 0.05, 0.0, 1.0);
             if (smoothDensity * smoothAngle < 0.001) { continue; }
-            if (angleNorm > 0.5) { angleNorm = 0.5; }
-            float2 panel = getPanel(angleNorm * TWO_PI + PI, uv, invLength, aa, uniforms);
+            float3 panel = getPanel(angleNorm * TWO_PI + PI, uv, uvPx, invLength, aa, uniforms);
             if (panel.x <= 0.001) { continue; }
             float panelMask = panel.x * smoothDensity * smoothAngle;
             float panelMap = panel.y;
@@ -126,7 +147,7 @@ fragment float4 color_panels_fragment(VertexOutput in [[stage_in]],
             float4 colorA = premultipliedColors[colorIdx];
             float4 colorB = premultipliedColors[nextColorIdx];
             colorA = mix(colorA, colorB, max(0.0, smoothstep(0.0, 0.45, panelMap) - panelGrad));
-            float4 blended = blendColor(colorA, panelMask, panelMap, uniforms);
+            float4 blended = blendColor(colorA, panelMask, panelMap, panel.z, uniforms);
             color = blended.rgb + color * (1.0 - blended.a);
             opacity = blended.a + opacity * (1.0 - blended.a);
         }
@@ -142,7 +163,7 @@ fragment float4 color_panels_fragment(VertexOutput in [[stage_in]],
             float smoothDensity = clamp((0.5 - densityFract) / 0.1, 0.0, 1.0) * clamp(densityFract / 0.01, 0.0, 1.0);
             float smoothAngle = clamp((angleNorm + 0.3) / 0.05, 0.0, 1.0);
             if (smoothDensity * smoothAngle < 0.001) { continue; }
-            float2 panel = getPanel(angleNorm * TWO_PI + PI, uv, invLength, aa, uniforms);
+            float3 panel = getPanel(angleNorm * TWO_PI + PI, uv, uvPx, invLength, aa, uniforms);
             float panelMask = panel.x * smoothDensity * smoothAngle;
             if (panelMask <= 0.001) { continue; }
             float panelMap = panel.y;
@@ -151,7 +172,7 @@ fragment float4 color_panels_fragment(VertexOutput in [[stage_in]],
             float4 colorA = premultipliedColors[colorIdx];
             float4 colorB = premultipliedColors[nextColorIdx];
             colorA = mix(colorA, colorB, max(0.0, smoothstep(0.0, 0.45, panelMap) - panelGrad));
-            float4 blended = blendColor(colorA, panelMask, panelMap, uniforms);
+            float4 blended = blendColor(colorA, panelMask, panelMap, panel.z, uniforms);
             color = blended.rgb + color * (1.0 - blended.a);
             opacity = blended.a + opacity * (1.0 - blended.a);
         }

@@ -25,13 +25,34 @@ enum ParityConfigurationFactory {
     let motion: ShaderMotionParams
     let renderOptions: ShaderRenderOptions
 
-    func unpack<Params>(
+    func unpack<Params: Codable>(
       _ presets: [ShaderPreset<Params>], _ wrap: (Params) -> ShaderParameters
     ) throws -> (ShaderParameters, ShaderSizingParams, ShaderMotionParams, ShaderRenderOptions) {
       let preset = try preset(presets)
-      try crossCheckParams(parityCase, against: preset.params)
+      var params = preset.params
+      if let overrides = parityCase.parameterOverrides {
+        let data = try JSONEncoder().encode(params)
+        var object = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        for (key, value) in overrides {
+          switch value {
+          case .bool(let flag): object[key] = flag
+          case .number(let number): object[key] = number
+          case .array(let channels):
+            // Regression color overrides use the same RGBA representation as cross-checks.
+            let rgba = channels.compactMap(\.doubleValue)
+            guard rgba.count == 4 else {
+              throw ParityError.paramsMismatch("Invalid color override: \(key)")
+            }
+            object[key] = Dictionary(
+              uniqueKeysWithValues: zip(["red", "green", "blue", "alpha"], rgba))
+          }
+        }
+        params = try JSONDecoder().decode(
+          Params.self, from: JSONSerialization.data(withJSONObject: object))
+      }
+      try crossCheckParams(parityCase, against: params)
       try crossCheckSizing(parityCase, against: preset.sizing)
-      return (wrap(preset.params), preset.sizing, preset.motion, preset.renderOptions)
+      return (wrap(params), preset.sizing, preset.motion, preset.renderOptions)
     }
 
     switch parityCase.shader {
@@ -92,6 +113,10 @@ enum ParityConfigurationFactory {
     case "static-radial-gradient":
       (parameters, sizing, motion, renderOptions) = try unpack(StaticRadialGradient.presets) {
         .staticRadialGradient($0)
+      }
+    case "lens-distortion":
+      (parameters, sizing, motion, renderOptions) = try unpack(LensDistortion.presets) {
+        .lensDistortion($0)
       }
     case "paper-texture":
       (parameters, sizing, motion, renderOptions) = try unpack(PaperTexture.presets) {

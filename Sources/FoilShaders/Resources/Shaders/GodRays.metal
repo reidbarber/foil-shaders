@@ -55,7 +55,7 @@ fragment float4 god_rays_fragment(VertexOutput in [[stage_in]],
     float t = 0.2 * uniforms.u_time;
     float radius = length(shape_uv);
     float spots = 6.5 * abs(uniforms.u_spotty);
-    float intensity = 4.0 - 3.0 * clamp(uniforms.u_intensity, 0.0, 1.0);
+    float intensity = uniforms.u_intensity <= 1.0 ? 4.0 - 3.0 * uniforms.u_intensity : 1.0 / uniforms.u_intensity;
     float midSize = 10.0 * abs(uniforms.u_midSize);
     float ms_lo = 0.02 * midSize;
     float ms_hi = max(midSize, 1e-6);

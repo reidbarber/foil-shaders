@@ -1,9 +1,8 @@
 import CoreGraphics
+@_spi(Studio) @testable import FoilShaders
 import Foundation
 import Metal
 import XCTest
-
-@_spi(Studio) @testable import FoilShaders
 
 final class FoilShadersTests: XCTestCase {
   func testShaderColorParsesHexRGBAndHSL() {
@@ -38,6 +37,7 @@ final class FoilShadersTests: XCTestCase {
     counts.append(StaticMeshGradient.presets.count)
     counts.append(StaticRadialGradient.presets.count)
     counts.append(PaperTexture.presets.count)
+    counts.append(LensDistortion.presets.count)
     counts.append(FlutedGlass.presets.count)
     counts.append(Water.presets.count)
     counts.append(ImageDithering.presets.count)
@@ -51,7 +51,7 @@ final class FoilShadersTests: XCTestCase {
       [
         4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
         6, 4, 4, 4, 6, 6, 4, 4, 4, 4,
-        4, 4, 4, 4, 2, 4, 4, 4, 4,
+        4, 4, 4, 4, 4, 2, 4, 4, 4, 4,
       ])
   }
 
@@ -246,6 +246,7 @@ final class FoilShadersTests: XCTestCase {
     assertHashableSendableCodable(HeatmapParams.self)
     assertHashableSendableCodable(LiquidMetalParams.self)
     assertHashableSendableCodable(PaperTextureParams.self)
+    assertHashableSendableCodable(LensDistortionParams.self)
     assertHashableSendableCodable(WaterParams.self)
     assertHashableSendableCodable(FlutedGlassParams.self)
     assertHashableSendableCodable(GemSmokeParams.self)
@@ -482,6 +483,20 @@ final class FoilShadersTests: XCTestCase {
     XCTAssertEqual(GemSmokePreset.default.params.shape, .diamond)
   }
 
+  func testPaper084PresetAndInitializerDefaults() {
+    let spiral = SpiralParams(colorFront: "#ffffff")
+    XCTAssertEqual(spiral.noiseFrequency, SpiralPreset.default.params.noiseFrequency)
+    XCTAssertEqual(spiral.noiseFrequency, 0.3)
+    XCTAssertEqual(SpiralPreset.droplet.params.strokeWidth, 0.28)
+    let mesh = StaticMeshGradientParams(colors: ["#ffffff", "#000000"])
+    XCTAssertEqual(mesh.mixing, StaticMeshGradientPreset.default.params.mixing)
+    XCTAssertEqual(mesh.mixing, 0.69)
+    XCTAssertEqual(SimplexNoisePreset.bubblegum.params.softness, 0.5)
+    XCTAssertEqual(SmokeRingPreset.solar.params.innerShape, 2)
+    XCTAssertEqual(SmokeRingPreset.cloud.params.noiseIterations, 8)
+    XCTAssertEqual(WarpPreset.cauldronPot.params.softness, 1)
+  }
+
   func testImageBooleanParamsEncodeAsBooleans() throws {
     let color = ShaderColor(red: 1, green: 1, blue: 1)
     let imageParams = ImageDitheringParams(
@@ -629,6 +644,11 @@ final class FoilShadersTests: XCTestCase {
         PaperTexture(PaperTexturePreset.default).configuration
       ),
       (
+        "LensDistortion",
+        LensDistortion(params: LensDistortionPreset.default.params).configuration,
+        LensDistortion(LensDistortionPreset.default).configuration
+      ),
+      (
         "FlutedGlass",
         FlutedGlass(params: FlutedGlassPreset.default.params).configuration,
         FlutedGlass(FlutedGlassPreset.default).configuration
@@ -670,7 +690,7 @@ final class FoilShadersTests: XCTestCase {
       ),
     ]
 
-    XCTAssertEqual(configurations.count, 29)
+    XCTAssertEqual(configurations.count, 30)
     for (name, paramsConfiguration, presetConfiguration) in configurations {
       XCTAssertEqual(paramsConfiguration, presetConfiguration, name)
     }
@@ -788,6 +808,11 @@ final class FoilShadersTests: XCTestCase {
         PaperTexture(PaperTexturePreset.default).configuration
       ),
       (
+        "LensDistortion",
+        ShaderConfiguration(parameters: .lensDistortion(LensDistortionPreset.default.params)),
+        LensDistortion(LensDistortionPreset.default).configuration
+      ),
+      (
         "FlutedGlass",
         ShaderConfiguration(parameters: .flutedGlass(FlutedGlassPreset.default.params)),
         FlutedGlass(FlutedGlassPreset.default).configuration
@@ -829,7 +854,7 @@ final class FoilShadersTests: XCTestCase {
       ),
     ]
 
-    XCTAssertEqual(configurations.count, 29)
+    XCTAssertEqual(configurations.count, 30)
     for (name, configuration, presetConfiguration) in configurations {
       XCTAssertEqual(configuration, presetConfiguration, name)
     }
@@ -911,7 +936,8 @@ final class FoilShadersTests: XCTestCase {
       ColorPanels(colors: ["#ff9d00", "#fd4f30"], colorBack: "#000000").configuration,
       StaticMeshGradient(colors: ["#ffad0a", "#6200ff"]).configuration,
       StaticRadialGradient(colorBack: "#000000", colors: ["#00bbff", "#00ffe1"]).configuration,
-      PaperTexture(colorFront: "#9fadbc", colorBack: "#ffffff").configuration,
+      PaperTexture(colorShadow: "#9fadbc").configuration,
+      LensDistortion(spread: 0.6, noiseOffset: 1).configuration,
       FlutedGlass(
         colorBack: "#00000000", colorShadow: "#000000", colorHighlight: "#ffffff",
         distortionShape: .prism, shape: .lines
@@ -933,7 +959,7 @@ final class FoilShadersTests: XCTestCase {
         .configuration,
     ]
 
-    XCTAssertEqual(configurations.count, 29)
+    XCTAssertEqual(configurations.count, 30)
   }
 
   func testCodeGeneratorUsesFlatInitializerArguments() {

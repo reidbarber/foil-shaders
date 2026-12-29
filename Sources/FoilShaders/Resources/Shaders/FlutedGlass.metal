@@ -68,10 +68,10 @@ static inline float getUvFrame(float2 uv, float softness) {
     return left * right * bottom * top;
 }
 
-static inline float4 samplePremultiplied(texture2d<float> tex, float2 uv) {
-    float4 c = tex.sample(linearSampler, uv);
-    c.rgb *= c.a;
-    return c;
+static inline float marginMask(float t, float start, float end, float edgeFrom, float edgeTo, float shift) {
+    float a = smoothstep(start + edgeFrom, start + edgeTo, t + shift);
+    float b = smoothstep(end + edgeFrom, end + edgeTo, 1.0 - t + shift);
+    return start + end > 1.0 ? a + b - a * b : a * b;
 }
 
 static inline float4 getBlur(texture2d<float> tex, float2 uv, float2 texelSize, float2 dir, float sigma) {
@@ -80,21 +80,19 @@ static inline float4 getBlur(texture2d<float> tex, float2 uv, float2 texelSize, 
     int radius = int(min(float(MAX_RADIUS), ceil(3.0 * sigma)));
     float twoSigma2 = 2.0 * sigma * sigma;
     float gaussianNorm = 1.0 / sqrt(TWO_PI * sigma * sigma);
-    float4 sum = samplePremultiplied(tex, uv) * gaussianNorm;
+    float4 sum = tex.sample(linearSampler, uv) * gaussianNorm;
     float weightSum = gaussianNorm;
     for (int i = 1; i <= MAX_RADIUS; i++) {
         if (i > radius) { break; }
         float x = float(i);
         float w = exp(-(x * x) / twoSigma2) * gaussianNorm;
         float2 offset = dir * texelSize * x;
-        float4 s1 = samplePremultiplied(tex, uv + offset);
-        float4 s2 = samplePremultiplied(tex, uv - offset);
+        float4 s1 = tex.sample(linearSampler, uv + offset);
+        float4 s2 = tex.sample(linearSampler, uv - offset);
         sum += (s1 + s2) * w;
         weightSum += 2.0 * w;
     }
-    float4 result = sum / weightSum;
-    if (result.a > 0.0) { result.rgb /= result.a; }
-    return result;
+    return sum / weightSum;
 }
 
 static inline float2 rotateAspect(float2 p, float a, float aspect) {
@@ -117,25 +115,20 @@ fragment float4 fluted_glass_fragment(VertexOutput in [[stage_in]],
                                      constant FragmentVertexUniforms &vertexUniforms [[buffer(1)]],
                                      texture2d<float> imageTexture [[texture(0)]]) {
     float patternRotation = -uniforms.u_angle * PI / 180.0;
-    float patternSize = mix(200.0, 5.0, uniforms.u_size);
+    float patternSize = sizeScale(uniforms.u_size, 200.0, 5.0);
     float2 uv = in.imageUV;
 
     float2 uvMask = in.position.xy / uniforms.u_resolution;
-    float2 sw = float2(0.005);
-    float4 margins = float4(uniforms.u_marginLeft, uniforms.u_marginTop, uniforms.u_marginRight, uniforms.u_marginBottom);
-    float mask = smoothstep(margins.x, margins.x + sw.x, uvMask.x + sw.x) *
-                 smoothstep(margins.z, margins.z + sw.x, 1.0 - uvMask.x + sw.x) *
-                 smoothstep(margins.y, margins.y + sw.y, uvMask.y + sw.y) *
-                 smoothstep(margins.w, margins.w + sw.y, 1.0 - uvMask.y + sw.y);
-    float maskOuter = smoothstep(margins.x - sw.x, margins.x, uvMask.x + sw.x) *
-                      smoothstep(margins.z - sw.x, margins.z, 1.0 - uvMask.x + sw.x) *
-                      smoothstep(margins.y - sw.y, margins.y, uvMask.y + sw.y) *
-                      smoothstep(margins.w - sw.y, margins.w, 1.0 - uvMask.y + sw.y);
+    float aaSize = min(uniforms.u_size, 1.0);
+    float sw = 0.005;
+    // Metal screen coordinates start at the top, WebGL at the bottom.
+    float mask = marginMask(uvMask.x, uniforms.u_marginLeft, uniforms.u_marginRight, 0.0, sw, sw) *
+                 marginMask(uvMask.y, uniforms.u_marginTop, uniforms.u_marginBottom, 0.0, sw, sw);
+    float maskOuter = marginMask(uvMask.x, uniforms.u_marginLeft, uniforms.u_marginRight, -sw, 0.0, sw) *
+                      marginMask(uvMask.y, uniforms.u_marginTop, uniforms.u_marginBottom, -sw, 0.0, sw);
     float maskStroke = maskOuter - mask;
-    float maskInner = smoothstep(margins.x - 2.0 * sw.x, margins.x, uvMask.x) *
-                      smoothstep(margins.z - 2.0 * sw.x, margins.z, 1.0 - uvMask.x) *
-                      smoothstep(margins.y - 2.0 * sw.y, margins.y, uvMask.y) *
-                      smoothstep(margins.w - 2.0 * sw.y, margins.w, 1.0 - uvMask.y);
+    float maskInner = marginMask(uvMask.x, uniforms.u_marginLeft, uniforms.u_marginRight, -2.0 * sw, 0.0, 0.0) *
+                      marginMask(uvMask.y, uniforms.u_marginTop, uniforms.u_marginBottom, -2.0 * sw, 0.0, 0.0);
     float maskStrokeInner = maskInner - mask;
 
     uv -= 0.5;
@@ -182,7 +175,7 @@ fragment float4 fluted_glass_fragment(VertexOutput in [[stage_in]],
         distortion += (0.5 - uniforms.u_shift);
         frameFade = pow(1.5 * x, 3.0);
         aa = max(0.2, aa);
-        aa += mix(0.2, 0.0, uniforms.u_size);
+        aa += mix(0.2, 0.0, aaSize);
         fadeX = smoothstep(0.0, aa, xNonSmooth) * smoothstep(1.0, 1.0 - aa, xNonSmooth);
         distortion = mix(0.5, distortion, fadeX);
     } else if (uniforms.u_distortionShape < 2.5) {
@@ -190,7 +183,7 @@ fragment float4 fluted_glass_fragment(VertexOutput in [[stage_in]],
         distortion -= (0.5 + uniforms.u_shift);
         frameFade = pow(abs(x - 0.5), 4.0);
         aa = max(0.2, aa);
-        aa += mix(0.2, 0.0, uniforms.u_size);
+        aa += mix(0.2, 0.0, aaSize);
         fadeX = smoothstep(0.0, aa, xNonSmooth) * smoothstep(1.0, 1.0 - aa, xNonSmooth);
         distortion = mix(0.5, distortion, fadeX);
         frameFade = mix(1.0, frameFade, 0.5 * fadeX);
@@ -200,7 +193,7 @@ fragment float4 fluted_glass_fragment(VertexOutput in [[stage_in]],
         distortion -= uniforms.u_shift;
         frameFade = 1.0 - 2.0 * pow(abs(x - 0.4), 2.0);
         aa = 0.15;
-        aa += mix(0.1, 0.0, uniforms.u_size);
+        aa += mix(0.1, 0.0, aaSize);
         fadeX = smoothstep(0.0, aa, xNonSmooth) * smoothstep(1.0, 1.0 - aa, xNonSmooth);
         frameFade = mix(1.0, frameFade, fadeX);
     } else if (uniforms.u_distortionShape < 4.5) {
@@ -218,7 +211,7 @@ fragment float4 fluted_glass_fragment(VertexOutput in [[stage_in]],
         frameFade = 0.3 * smoothstep(0.0, 1.0, x);
         shadows = pow(x, 2.5);
         aa = max(0.1, aa);
-        aa += mix(0.1, 0.0, uniforms.u_size);
+        aa += mix(0.1, 0.0, aaSize);
         fadeX = smoothstep(0.0, aa, xNonSmooth) * smoothstep(1.0, 1.0 - aa, xNonSmooth);
         distortion *= fadeX;
     }
@@ -228,10 +221,12 @@ fragment float4 fluted_glass_fragment(VertexOutput in [[stage_in]],
     float2 grainUV = in.imageUV - 0.5;
     grainUV *= (0.8 / float2(length(dudx), length(dudy)));
     grainUV += 0.5;
-    float grain = valueNoise(grainUV);
-    grain = smoothstep(0.4, 0.7, grain);
-    grain *= uniforms.u_grainMixer;
-    distortion = mix(distortion, 0.0, grain);
+    if (uniforms.u_grainMixer > 0.0) {
+        float grain = valueNoise(grainUV);
+        grain = smoothstep(0.4, 0.7, grain);
+        grain *= uniforms.u_grainMixer;
+        distortion = mix(distortion, 0.0, grain);
+    }
 
     shadows = min(shadows, 1.0);
     shadows += maskStrokeInner;
@@ -265,7 +260,6 @@ fragment float4 fluted_glass_fragment(VertexOutput in [[stage_in]],
     uv.y = mix(uv.y, 0.5, uniforms.u_stretch * stretch);
 
     float4 image = getBlur(imageTexture, uv, 1.0 / uniforms.u_resolution / uniforms.u_pixelRatio, float2(0.0, 1.0), blur);
-    image.rgb *= image.a;
     float4 backColor = uniforms.u_colorBack;
     backColor.rgb *= backColor.a;
     float4 highlightColor = uniforms.u_colorHighlight;
@@ -286,17 +280,19 @@ fragment float4 fluted_glass_fragment(VertexOutput in [[stage_in]],
     color += backColor.rgb * (1.0 - opacity);
     opacity += backColor.a * (1.0 - opacity);
 
-    float grainOverlay = valueNoise(rotate(grainUV, 1.0) + float2(3.0));
-    grainOverlay = mix(grainOverlay, valueNoise(rotate(grainUV, 2.0) + float2(-1.0)), 0.5);
-    grainOverlay = pow(grainOverlay, 1.3);
-    float grainOverlayV = grainOverlay * 2.0 - 1.0;
-    float3 grainOverlayColor = float3(step(0.0, grainOverlayV));
-    float grainOverlayStrength = uniforms.u_grainOverlay * abs(grainOverlayV);
-    grainOverlayStrength = pow(grainOverlayStrength, 0.8);
-    grainOverlayStrength *= mask;
-    color = mix(color, grainOverlayColor, 0.35 * grainOverlayStrength);
+    if (uniforms.u_grainOverlay > 0.0) {
+        float grainOverlay = valueNoise(rotate(grainUV, 1.0) + float2(3.0));
+        grainOverlay = mix(grainOverlay, valueNoise(rotate(grainUV, 2.0) + float2(-1.0)), 0.5);
+        grainOverlay = pow(grainOverlay, 1.3);
+        float grainOverlayV = grainOverlay * 2.0 - 1.0;
+        float3 grainOverlayColor = float3(step(0.0, grainOverlayV));
+        float grainOverlayStrength = overlayAmount(uniforms.u_grainOverlay) * abs(grainOverlayV);
+        grainOverlayStrength = pow(grainOverlayStrength, 0.8);
+        grainOverlayStrength *= mask;
+        color = mix(color, grainOverlayColor, min(1.0, 0.35 * grainOverlayStrength));
 
-    opacity += 0.5 * grainOverlayStrength;
+        opacity += 0.5 * grainOverlayStrength;
+    }
     opacity = clamp(opacity, 0.0, 1.0);
     return float4(color, opacity);
 }

@@ -11,11 +11,11 @@ import XCTest
 #endif
 
 final class PublicAPITests: XCTestCase {
-  func testShaderColorStringLiteralFallsBackToBlackForInvalidInput() {
+  func testShaderColorStringLiteralFallsBackToGrayForInvalidInput() {
     let input = "definitely-not-a-color"
     let color: ShaderColor = "definitely-not-a-color"
 
-    XCTAssertEqual(color, .black)
+    XCTAssertEqual(color, ShaderColor(red: 0.5, green: 0.5, blue: 0.5))
     XCTAssertNil(ShaderColor(input))
   }
 

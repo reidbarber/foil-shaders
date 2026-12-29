@@ -48,10 +48,19 @@ static inline float valueNoise(float2 st) {
     return mix(x1, x2, u.y);
 }
 
+constant bool useQuadDerivatives [[function_constant(0)]];
+
+// The WebGL reference uses one derivative estimate per 2x2 fragment quad. The
+// bottom-left sample in Metal corresponds to the first WebGL lane.
+static inline float dotFilterWidth(float distance) {
+    float width = fwidth(distance);
+    return useQuadDerivatives ? quad_broadcast(width, 2) : width;
+}
+
 static inline float getCircle(float2 uv, float r, float baseR) {
     r = mix(0.25 * baseR, 0.0, r);
     float d = length(uv - 0.5);
-    float aa = fwidth(d);
+    float aa = dotFilterWidth(d);
     return 1.0 - smoothstep(r - aa, r + aa, d);
 }
 
@@ -66,7 +75,7 @@ static inline float getCircleWithHole(float2 uv, float r, float baseR) {
     r = mix(0.75 * baseR, 0.0, r);
     float rMod = fmod(r, 0.5);
     float d = length(uv - 0.5);
-    float aa = fwidth(d);
+    float aa = dotFilterWidth(d);
     float circle = 1.0 - smoothstep(rMod - aa, rMod + aa, d);
     if (r < 0.5) {
         return circle;
@@ -110,7 +119,7 @@ static inline float sigmoid(float x, float k) {
 }
 
 static inline float getLumAtPx(texture2d<float> imageTexture, float2 uv, float contrast, bool inverted) {
-    float4 tex = imageTexture.sample(linearSampler, uv);
+    float4 tex = straightColor(imageTexture.sample(linearSampler, uv));
     float3 color = float3(
         sigmoid(tex.r, contrast),
         sigmoid(tex.g, contrast),
@@ -140,7 +149,6 @@ static inline float getLumBall(texture2d<float> imageTexture,
     float outOfFrame = getUvFrame(samplingUV, pad * stepSize);
     float lum = getLumAtPx(imageTexture, samplingUV, contrast, inverted);
     ballColor = imageTexture.sample(linearSampler, samplingUV);
-    ballColor.rgb *= ballColor.a;
     ballColor *= outOfFrame;
 
     float ball = 0.0;
@@ -167,7 +175,7 @@ fragment float4 halftone_dots_fragment(VertexOutput in [[stage_in]],
         stepMultiplier = 6.0;
     }
 
-    float cellsPerSide = mix(300.0, 7.0, pow(uniforms.u_size, 0.7));
+    float cellsPerSide = uniforms.u_size > 1.0 ? 7.0 / uniforms.u_size : mix(300.0, 7.0, pow(uniforms.u_size, 0.7));
     cellsPerSide /= stepMultiplier;
     float cellSizeY = 1.0 / cellsPerSide;
     float2 pad = cellSizeY * float2(1.0 / vertexUniforms.u_imageAspectRatio, 1.0);
@@ -231,7 +239,7 @@ fragment float4 halftone_dots_fragment(VertexOutput in [[stage_in]],
     if (uniforms.u_type < 0.5) {
         finalShape = min(1.0, totalShape);
     } else if (uniforms.u_type < 1.5) {
-        float aa = fwidth(totalShape);
+        float aa = dotFilterWidth(totalShape);
         float th = 0.5;
         finalShape = smoothstep(th - aa, th + aa, totalShape);
     } else if (uniforms.u_type < 2.5) {
@@ -240,14 +248,20 @@ fragment float4 halftone_dots_fragment(VertexOutput in [[stage_in]],
         finalShape = totalShape;
     }
 
-    float2 grainSize = mix(2000.0, 200.0, uniforms.u_grainSize) * float2(1.0, 1.0 / vertexUniforms.u_imageAspectRatio);
+    float grainDensity = uniforms.u_grainSize <= 1.0 ? mix(2000.0, 200.0, uniforms.u_grainSize)
+        : 200.0 / (uniforms.u_grainSize * uniforms.u_grainSize);
+    float2 grainSize = grainDensity * float2(1.0, 1.0 / vertexUniforms.u_imageAspectRatio);
     float2 grainUV = in.imageUV - 0.5;
     grainUV *= grainSize;
     grainUV += 0.5;
-    float grain = valueNoise(grainUV);
-    grain = smoothstep(0.55, 0.7 + 0.2 * uniforms.u_grainMixer, grain);
-    grain *= uniforms.u_grainMixer;
-    finalShape = mix(finalShape, 0.0, grain);
+    if (uniforms.u_grainMixer > 0.0) {
+        float grain = valueNoise(grainUV);
+        float grainMixer = min(uniforms.u_grainMixer, 1.0);
+        float grainReach = 0.3 * max(uniforms.u_grainMixer - 1.0, 0.0);
+        grain = smoothstep(0.55 - grainReach, 0.7 + 0.2 * grainMixer - grainReach, grain);
+        grain *= grainMixer;
+        finalShape = mix(finalShape, 0.0, grain);
+    }
 
     float3 color = float3(0.0);
     float opacity = 0.0;
@@ -268,15 +282,17 @@ fragment float4 halftone_dots_fragment(VertexOutput in [[stage_in]],
         opacity += bgOpacity * (1.0 - opacity);
     }
 
-    float grainOverlay = valueNoise(rotate(grainUV, 1.0) + float2(3.0));
-    grainOverlay = mix(grainOverlay, valueNoise(rotate(grainUV, 2.0) + float2(-1.0)), 0.5);
-    grainOverlay = pow(grainOverlay, 1.3);
-    float grainOverlayV = grainOverlay * 2.0 - 1.0;
-    float3 grainOverlayColor = float3(step(0.0, grainOverlayV));
-    float grainOverlayStrength = uniforms.u_grainOverlay * abs(grainOverlayV);
-    grainOverlayStrength = pow(grainOverlayStrength, 0.8);
-    color = mix(color, grainOverlayColor, 0.5 * grainOverlayStrength);
-    opacity += 0.5 * grainOverlayStrength;
+    if (uniforms.u_grainOverlay > 0.0) {
+        float grainOverlay = valueNoise(rotate(grainUV, 1.0) + float2(3.0));
+        grainOverlay = mix(grainOverlay, valueNoise(rotate(grainUV, 2.0) + float2(-1.0)), 0.5);
+        grainOverlay = pow(grainOverlay, 1.3);
+        float grainOverlayV = grainOverlay * 2.0 - 1.0;
+        float3 grainOverlayColor = float3(step(0.0, grainOverlayV));
+        float grainOverlayStrength = overlayAmount(uniforms.u_grainOverlay) * abs(grainOverlayV);
+        grainOverlayStrength = pow(grainOverlayStrength, 0.8);
+        color = mix(color, grainOverlayColor, min(1.0, 0.5 * grainOverlayStrength));
+        opacity += 0.5 * grainOverlayStrength;
+    }
     opacity = clamp(opacity, 0.0, 1.0);
     return float4(color, opacity);
 }

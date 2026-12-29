@@ -2,7 +2,7 @@
 
 Practical value ranges and units for all shader-specific parameters.
 
-The ranges below are mined from the Paper-derived preset metadata used by the parity suite. They are not always hard validation limits: most numeric values are passed directly to Metal, and several shaders intentionally allow values outside the preset range for stronger effects. Color channels use normalized RGBA components in `0...1`. Angle parameters are degrees where noted.
+These ranges combine Paper 0.0.84 parameter definitions and values used by the presets. For uncapped controls, the suggested range matches the Studio slider. Type a value in the numeric field to go beyond it. Most numeric values pass directly to Metal. Color channels use normalized RGBA components in `0...1`. Angle parameters are degrees where noted.
 
 ## Shared Controls
 
@@ -22,33 +22,33 @@ The ranges below are mined from the Paper-derived preset metadata used by the pa
 
 Animated mesh gradient with flowing color fields and optional grain.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `2...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `distortion` | `0.8...1` | Unitless distortion amount. |
 | `swirl` | `0.1...1` | Unitless swirl amount. |
 | `grainMixer` | `0` | Normalized grain mix amount. |
-| `grainOverlay` | `0` | Normalized grain overlay opacity. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
 
 ## Smoke Ring
 
 Animated smoke ring with layered noise and radial color bands.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `1...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `noiseScale` | `1.1...3` | Noise scale multiplier. |
 | `thickness` | `0.01...0.8` | Normalized ring or border thickness. |
 | `radius` | `0.25...0.5` | Normalized radius. |
-| `innerShape` | `0.7...4` | Inner ring shape exponent amount. |
-| `noiseIterations` | `2...10` | Noise iteration count. |
+| `innerShape` | `0...2` | Inner ring shape exponent amount. |
+| `noiseIterations` | `1...8` | Noise iteration count. |
 
 ## Neuro Noise
 
 Animated organic noise field with front, mid, and background color blending.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
 | `colorMid` | `0...1` RGBA | Middle ``ShaderColor``; RGBA components use `0...1`. |
@@ -60,20 +60,20 @@ Animated organic noise field with front, mid, and background color blending.
 
 Animated orbital dot pattern driven by Voronoi-style cells.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `1...5` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `stepsPerColor` | `2...4` | Number of quantization steps per color stop. |
-| `size` | `0.3...1` | Shader-specific size control; see the range for practical values. |
-| `sizeRange` | `0...0.7` | Normalized random size variation. |
-| `spreading` | `0.3...1` | Normalized dot spread; the shader clamps this to `0...1`. |
+| `size` | ≥ 0 (try `0...1`) | Shader-specific size control; see the range for practical values. |
+| `sizeRange` | ≥ 0 (try `0...1`) | Random variation in dot size. |
+| `spreading` | `-2...2` | Negative values reverse the displacement of the dots. |
 
 ## Dot Grid
 
 Static procedural dot grid with variable shape, spacing, stroke, size, and opacity.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorFill` | `0...1` RGBA | Fill ``ShaderColor``; RGBA components use `0...1`. |
@@ -90,17 +90,17 @@ Static procedural dot grid with variable shape, spacing, stroke, size, and opaci
 
 Animated stepped simplex-noise color bands.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `3...5` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `stepsPerColor` | `1...2` | Number of quantization steps per color stop. |
-| `softness` | `0...1` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
+| `softness` | `0...1` | The old maximum smoothing now occurs at 0.5. Use 1 for continuous interpolation. |
 
 ## Metaballs
 
 Animated metaball blobs with color gradients.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `1...5` colors | Array of ``ShaderColor`` values; this shader keeps at most 8 colors. |
@@ -112,7 +112,7 @@ Animated metaball blobs with color gradients.
 
 Static wave-line pattern with shape, spacing, amplitude, and softness controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
@@ -127,12 +127,12 @@ Static wave-line pattern with shape, spacing, amplitude, and softness controls.
 
 Animated Perlin-noise threshold pattern with octave controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `proportion` | `0.35...0.65` | Normalized threshold or color proportion. |
-| `softness` | `0...0.35` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
+| `softness` | ≥ 0 (try `0...1`) | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
 | `octaveCount` | `1...6` | Noise octave count; the shader clamps to `1...8`. |
 | `persistence` | `0.55...1` | Perlin octave persistence multiplier; values are clamped below `1` in the shader. |
 | `lacunarity` | `1.5...2.55` | Perlin octave frequency multiplier. |
@@ -141,7 +141,7 @@ Animated Perlin-noise threshold pattern with octave controls.
 
 Animated Voronoi cells with gap, glow, and distortion controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `1...3` colors | Array of ``ShaderColor`` values; this shader keeps at most 5 colors. |
 | `stepsPerColor` | `1...3` | Number of quantization steps per color stop. |
@@ -155,11 +155,11 @@ Animated Voronoi cells with gap, glow, and distortion controls.
 
 Animated warped color bands based on checks, stripes, or edge patterns.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `3...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
-| `proportion` | `0.05...0.67` | Normalized threshold or color proportion. |
-| `softness` | `0...1.5` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
+| `proportion` | Any finite value (try `0...1`) | Normalized threshold or color proportion. |
+| `softness` | `0...1` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
 | `shape` | ``WarpPattern``: `.checks`, `.stripes`, `.edge`. | Shape selector. |
 | `shapeScale` | `0.1...1` | Pattern scale multiplier. |
 | `distortion` | `0...0.25` | Unitless distortion amount. |
@@ -170,7 +170,7 @@ Animated warped color bands based on checks, stripes, or edge patterns.
 
 Animated radial light rays with bloom and spot controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorBloom` | `0...1` RGBA | Bloom ``ShaderColor``; RGBA components use `0...1`. |
@@ -179,38 +179,38 @@ Animated radial light rays with bloom and spot controls.
 | `spotty` | `0.15...0.77` | Normalized ray spot variation. |
 | `midSize` | `0.1...0.33` | Normalized middle glow size. |
 | `midIntensity` | `0.4...0.75` | Normalized middle glow intensity. |
-| `intensity` | `0.6...0.8` | Intensity multiplier. |
+| `intensity` | ≥ 0 (try `0...1`) | Intensity multiplier. |
 | `bloom` | `0.4...1` | Bloom amount. |
 
 ## Spiral
 
 Animated spiral stroke with density, cap, taper, noise, and softness controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
 | `density` | `0.2...1` | Unitless density amount. |
 | `distortion` | `0` | Unitless distortion amount. |
-| `strokeWidth` | `0.5...0.75` | Stroke width. Dot Grid uses pixels; Spiral uses a normalized width. |
-| `strokeTaper` | `0...0.18` | Normalized stroke taper. |
-| `strokeCap` | `0...1` | Normalized stroke cap amount; `0` is flat and `1` is rounded/tapered. |
+| `strokeWidth` | `0...1` | Normalized stroke width. |
+| `strokeTaper` | `-1...1` | Positive values thin the stroke toward the outside. Negative values thin it toward the center. |
+| `strokeCap` | `0...1` | A value of 0 gives a pointed start and 1 gives a round start. |
 | `noise` | `0...1` | Normalized noise amount. |
-| `noiseFrequency` | `0...0.33` | Noise frequency multiplier. |
+| `noiseFrequency` | `0...2` | Noise frequency multiplier. |
 | `softness` | `0...0.5` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
 
 ## Swirl
 
 Animated radial swirl bands with twist, center, softness, and noise controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `1...3` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `bandCount` | `2...5` | Band count; fractional values are accepted but the shader rounds visible bands. |
-| `twist` | `0.1...0.3` | Unitless twist amount. |
+| `twist` | ≥ 0 (try `0...1`) | Unitless twist amount. |
 | `center` | `0...0.2` | Normalized center offset. |
-| `proportion` | `0...0.5` | Normalized threshold or color proportion. |
+| `proportion` | `-1...2` | Values below 0 lift the low end of the pattern. Values above 1 reduce its peaks. |
 | `softness` | `0...1` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
 | `noise` | `0...0.2` | Normalized noise amount. |
 | `noiseFrequency` | `0...0.5` | Noise frequency multiplier. |
@@ -219,7 +219,7 @@ Animated radial swirl bands with twist, center, softness, and noise controls.
 
 Procedural dither pattern over generated shapes.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
@@ -231,7 +231,7 @@ Procedural dither pattern over generated shapes.
 
 Grainy static gradient pattern with selectable shape masks.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `3...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 7 colors. |
@@ -244,7 +244,7 @@ Grainy static gradient pattern with selectable shape masks.
 
 Animated glowing border with rounded corners, pulse, smoke, spots, and bloom.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `1...5` colors | Array of ``ShaderColor`` values; this shader keeps at most 5 colors. |
@@ -259,7 +259,7 @@ Animated glowing border with rounded corners, pulse, smoke, spots, and bloom.
 | `intensity` | `0...0.2` | Intensity multiplier. |
 | `bloom` | `0.15...0.45` | Bloom amount. |
 | `spots` | `3...5` | Number of animated border spots. |
-| `spotSize` | `0.25...1` | Normalized spot radius. |
+| `spotSize` | `-1...1` | Negative values shrink the spots until they disappear at −1. |
 | `pulse` | `0...0.5` | Normalized pulse amount. |
 | `smoke` | `0...1` | Normalized smoke amount. |
 | `smokeSize` | `0...0.6` | Normalized smoke scale. |
@@ -268,7 +268,7 @@ Animated glowing border with rounded corners, pulse, smoke, spots, and bloom.
 
 Layered color panels with density, taper, fade, blur, and gradient controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `1...7` colors | Array of ``ShaderColor`` values; this shader keeps at most 7 colors. |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
@@ -286,7 +286,7 @@ Layered color panels with density, taper, fade, blur, and gradient controls.
 
 Static mesh gradient variant with wave and grain controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
 | `positions` | `0...42` | Unitless mesh point distribution amount. |
@@ -294,15 +294,15 @@ Static mesh gradient variant with wave and grain controls.
 | `waveXShift` | `0...0.7` | Horizontal wave phase shift as a fraction of a cycle. |
 | `waveY` | `0.7...1` | Vertical wave amplitude multiplier. |
 | `waveYShift` | `0...0.7` | Vertical wave phase shift as a fraction of a cycle. |
-| `mixing` | `0...0.93` | Normalized color mixing curve amount. |
+| `mixing` | `0...1` | Use values below 0.2 for sharp boundaries and above 0.75 for flatter blends. |
 | `grainMixer` | `0...0.37` | Normalized grain mix amount. |
-| `grainOverlay` | `0...0.78` | Normalized grain overlay opacity. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
 
 ## Static Radial Gradient
 
 Static radial gradient with focal point, falloff, distortion, and grain controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `3...4` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
@@ -310,65 +310,74 @@ Static radial gradient with focal point, falloff, distortion, and grain controls
 | `focalDistance` | `0...0.99` | Normalized distance from the center. |
 | `focalAngle` | `0` | Angle in degrees. |
 | `falloff` | `0...0.9` | Normalized falloff width. |
-| `mixing` | `0...1` | Normalized color mixing curve amount. |
+| `mixing` | ≥ 0 (try `0...1`) | Values above 1 widen color transitions while preserving the outer edge. |
 | `distortion` | `0...1` | Unitless distortion amount. |
 | `distortionShift` | `0` | Normalized distortion phase shift. |
 | `distortionFreq` | `12` | Distortion frequency multiplier. |
 | `grainMixer` | `0...1` | Normalized grain mix amount. |
-| `grainOverlay` | `0...0.5` | Normalized grain overlay opacity. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
 
 ## Paper Texture
 
-Image-based paper texture effect with fiber, folds, crumples, drops, and contrast.
+Procedural paper or an image filter with three-color shading, crumples, wrinkles, straight folds, fiber, roughness, and drops.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
-| `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
-| `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
-| `contrast` | `0...0.85` | Contrast multiplier or amount. |
-| `roughness` | `0...1` | Normalized paper roughness. |
-| `fiber` | `0.1...0.35` | Normalized paper fiber amount. |
-| `fiberSize` | `0.14...0.22` | Normalized paper fiber scale. |
-| `crumples` | `0...1` | Normalized crumple amount. |
-| `foldCount` | `1...15` | Number of fold bands. |
-| `folds` | `0...1` | Normalized fold opacity. |
-| `fade` | `0` | Normalized texture fade amount. |
-| `crumpleSize` | `0.1...0.5` | Normalized crumple scale. |
-| `drops` | `0...0.2` | Normalized drop/stain amount. |
-| `seed` | `1.6...6` | Unitless deterministic random seed. |
-
+| `colorBack` | `0...1 RGBA` | Color behind the paper sheet in RGBA |
+| `colorPaper` | `0...1 RGBA` | Color of the paper sheet in RGBA |
+| `colorShadow` | `0...1 RGBA` | Color of the patterns over the paper sheet in RGBA |
+| `blending` | `0...1` | Amount of image-to-paper blending, needs image |
+| `distortion` | `-1...1` | How much the image bends with the paper surface, needs image |
+| `clip` | `Bool` | Cuts the paper sheet to the image frame, needs image |
+| `angle` | `0...360` | Direction the surface is lit from in degrees, also the roughness rows direction, needs crumples, wrinkles, folds, roughnessRows or drops > 0 |
+| `seed` | `0...1000` | Seed applied to every pattern |
+| `roughness` | `0...1` | Fine grain covering the surface evenly |
+| `roughnessSize` | ≥ 0 (try `0...1`) | Scale of the roughness grain, needs roughness > 0 |
+| `roughnessRows` | `0...1` | Lines the roughness up into stripes, 0 = even scatter, 1 = laid-paper rows, needs roughness > 0 |
+| `fiber` | `0...1` | Curly thread-like noise covering the surface evenly |
+| `fiberSize` | ≥ 0 (try `0...1`) | Scale of the fiber noise, needs fiber > 0 |
+| `folds` | `0...1` | Straight vertical and horizontal fold lines producing ridges and valleys |
+| `foldSizeX` | ≥ 0 (try `0...1`) | Size of the vertical folds, needs folds > 0 |
+| `foldSizeY` | ≥ 0 (try `0...1`) | Size of the horizontal folds, needs folds > 0 |
+| `foldOffsetX` | `0...1` | Shifts the vertical folds across the surface, needs folds > 0 |
+| `foldOffsetY` | `0...1` | Shifts the horizontal folds across the surface, needs folds > 0 |
+| `wrinkles` | `0...1` | Crumple-like facets repeating across the surface |
+| `wrinkleSize` | ≥ 0 (try `0...1`) | Scale of the wrinkle facets, needs wrinkles > 0 |
+| `crumples` | `0...1` | A set of irregular folding lines |
+| `crumpleCount` | `2...15` | Number of facets in the crumple field, needs crumples > 0 |
+| `drops` | `0...1` | Visibility of the speckle pattern, darkens the image instead of coloring it |
 ## Fluted Glass
 
 Image-based fluted glass distortion with grids, blur, margins, highlights, and grain.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorShadow` | `0...1` RGBA | Shadow ``ShaderColor``; RGBA components use `0...1`. |
 | `colorHighlight` | `0...1` RGBA | Highlight ``ShaderColor``; RGBA components use `0...1`. |
 | `shadows` | `0...0.4` | Normalized shadow strength. |
-| `size` | `0.4...0.9` | Shader-specific size control; see the range for practical values. |
+| `size` | ≥ 0 (try `0...1`) | Shader-specific size control; see the range for practical values. |
 | `angle` | `0...30` | Angle in degrees. |
 | `distortion` | `0.5...1` | Unitless distortion amount. |
 | `shift` | `0` | Normalized pattern phase shift. |
 | `blur` | `0...1` | Normalized blur amount. |
 | `edges` | `0.25...0.5` | Normalized edge fade or edge distortion amount. |
-| `marginLeft` | `0...0.1` | Normalized left inset. |
-| `marginRight` | `0...0.1` | Normalized right inset. |
-| `marginTop` | `0...0.1` | Normalized top inset. |
-| `marginBottom` | `0...0.1` | Normalized bottom inset. |
+| `marginLeft` | `0...1` | Normalized inset. The mask inverts along this axis when opposite insets total more than 1. |
+| `marginRight` | `0...1` | Normalized inset. The mask inverts along this axis when opposite insets total more than 1. |
+| `marginTop` | `0...1` | Normalized inset. The mask inverts along this axis when opposite insets total more than 1. |
+| `marginBottom` | `0...1` | Normalized inset. The mask inverts along this axis when opposite insets total more than 1. |
 | `stretch` | `0...1` | Normalized stretch amount. |
 | `distortionShape` | ``GlassDistortionShape``: `.prism`, `.lens`, `.contour`, `.cascade`, `.flat`. | Glass distortion shape selector. |
 | `highlights` | `0...0.1` | Normalized highlight amount. |
 | `shape` | ``GlassGridShape``: `.lines`, `.linesIrregular`, `.wave`, `.zigzag`, `.pattern`. | Shape selector. |
 | `grainMixer` | `0...0.1` | Normalized grain mix amount. |
-| `grainOverlay` | `0...0.1` | Normalized grain overlay opacity. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
 
 ## Water
 
 Image-based water caustic distortion with highlights, waves, edges, and layering.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorHighlight` | `0...1` RGBA | Highlight ``ShaderColor``; RGBA components use `0...1`. |
@@ -383,7 +392,7 @@ Image-based water caustic distortion with highlights, waves, edges, and layering
 
 Image-based dithering with color quantization, ordered dither type, and optional original colors.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
@@ -398,7 +407,7 @@ Image-based dithering with color quantization, ordered dither type, and optional
 
 Image-based heatmap coloring with contour, angle, noise, and glow controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colors` | `2...7` colors | Array of ``ShaderColor`` values; this shader keeps at most 10 colors. |
@@ -412,7 +421,7 @@ Image-based heatmap coloring with contour, angle, noise, and glow controls.
 
 Animated liquid metal pattern with tint, contour, chromatic shifts, and shape masks.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorTint` | `0...1` RGBA | Tint ``ShaderColor``; RGBA components use `0...1`. |
@@ -429,43 +438,43 @@ Animated liquid metal pattern with tint, contour, chromatic shifts, and shape ma
 
 Image-based halftone dots with grid, radius, contrast, grain, and style controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorFront` | `0...1` RGBA | Foreground ``ShaderColor``; RGBA components use `0...1`. |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
-| `size` | `0.5...0.8` | Shader-specific size control; see the range for practical values. |
+| `size` | ≥ 0 (try `0...1`) | Shader-specific size control; see the range for practical values. |
 | `grid` | ``HalftoneDotsGrid``: `.square`, `.hex`. | Halftone dot grid selector. |
 | `radius` | `1...2` | Normalized radius. |
 | `contrast` | `0.01...1` | Contrast multiplier or amount. |
 | `originalColors` | `Bool` | `true` keeps source image colors. |
 | `inverted` | `Bool` | `true` inverts the source image luminance. |
-| `grainMixer` | `0...0.2` | Normalized grain mix amount. |
-| `grainOverlay` | `0...0.3` | Normalized grain overlay opacity. |
-| `grainSize` | `0.5` | Normalized grain scale. |
+| `grainMixer` | ≥ 0 (try `0...1`) | Values above 1 increase the area covered by grain. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
+| `grainSize` | ≥ 0 (try `0...1`) | Normalized grain scale. |
 | `type` | ``HalftoneDotsType``: `.classic`, `.gooey`, `.holes`, `.soft`. | Style or matrix selector. |
 
 ## Halftone CMYK
 
 Image-based CMYK halftone separation with flood, gain, grain, and style controls.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
 | `colorC` | `0...1` RGBA | Cyan ink ``ShaderColor``; RGBA components use `0...1`. |
 | `colorM` | `0...1` RGBA | Magenta ink ``ShaderColor``; RGBA components use `0...1`. |
 | `colorY` | `0...1` RGBA | Yellow ink ``ShaderColor``; RGBA components use `0...1`. |
 | `colorK` | `0...1` RGBA | Black ink ``ShaderColor``; RGBA components use `0...1`. |
-| `size` | `0.01...0.88` | Shader-specific size control; see the range for practical values. |
+| `size` | ≥ 0 (try `0...1`) | Shader-specific size control; see the range for practical values. |
 | `contrast` | `1...2` | Contrast multiplier or amount. |
 | `softness` | `0...1` | Soft-edge amount; most shaders use `0` as hard and `1` as soft. |
-| `grainSize` | `0...0.5` | Normalized grain scale. |
+| `grainSize` | ≥ 0 (try `0...1`) | Normalized grain scale. |
 | `grainMixer` | `0...0.15` | Normalized grain mix amount. |
-| `grainOverlay` | `0...0.25` | Normalized grain overlay opacity. |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
 | `gridNoise` | `0.2...0.6` | Normalized random grid displacement. |
-| `floodC` | `0...0.15` | Cyan channel flood amount. |
-| `floodM` | `0` | Magenta channel flood amount. |
-| `floodY` | `0` | Yellow channel flood amount. |
-| `floodK` | `0...0.1` | Black channel flood amount. |
+| `floodC` | Any finite value (try `-1...1`) | Cyan channel flood amount. |
+| `floodM` | Any finite value (try `-1...1`) | Magenta channel flood amount. |
+| `floodY` | Any finite value (try `-1...1`) | Yellow channel flood amount. |
+| `floodK` | Any finite value (try `-1...1`) | Black channel flood amount. |
 | `gainC` | `-0.17...1` | Cyan channel gain adjustment. |
 | `gainM` | `-0.45...0.44` | Magenta channel gain adjustment. |
 | `gainY` | `-1...0.2` | Yellow channel gain adjustment. |
@@ -476,7 +485,7 @@ Image-based CMYK halftone separation with flood, gain, grain, and style controls
 
 Animated gem smoke shape with inner and outer distortion, glow, offset, and color bands.
 
-| Parameter | Preset-tested range / unit | Notes |
+| Parameter | Range / unit | Notes |
 | --- | --- | --- |
 | `colors` | `2...5` colors | Array of ``ShaderColor`` values; this shader keeps at most 6 colors. |
 | `colorBack` | `0...1` RGBA | Background ``ShaderColor``; RGBA components use `0...1`. |
@@ -487,5 +496,32 @@ Animated gem smoke shape with inner and outer distortion, glow, offset, and colo
 | `innerGlow` | `0.65...1` | Normalized inner glow amount. |
 | `offset` | `0...0.2` | Normalized vertical smoke offset. |
 | `angle` | `0` | Angle in degrees. |
-| `size` | `0.8...1` | Shader-specific size control; see the range for practical values. |
+| `size` | ≥ 0 (try `0...1`) | Shader-specific size control; see the range for practical values. |
 | `shape` | ``GemSmokeShape``: `.none`, `.circle`, `.daisy`, `.diamond`, `.metaballs`. | Shape selector. |
+
+## Lens Distortion
+
+Image filter with chromatic dispersion, barrel/pincushion warping, focus, swirl, noise, and grain.
+
+| Parameter | Range / unit | Notes |
+| --- | --- | --- |
+| `spread` | Any finite value (try `-1...1`) | Negative values reverse the direction of the color split. |
+| `bias` | `-1...1` | Shifts the colors toward one end of the spread; 0 spaces them evenly, needs nonzero spread, count > 2 |
+| `angle` | `0...360` | Direction of the spread in degrees, needs nonzero spread, perspective < 1 |
+| `perspective` | `0...1` | Shapes the spread direction from a straight line (0) to a radial burst out from the centre (1), needs nonzero spread |
+| `count` | `2...50` | Number of sampled color layers along the spread; higher is smoother and costlier, needs nonzero spread |
+| `dispersion` | `0...1` | Overall amount of color dispersion; 1 gives each layer its own color from the spectrum, 0 keeps the original image color, needs nonzero spread |
+| `dispersionShift` | Any finite value (try `-1...1`) | Moves the dispersion toward the center or edges. Magnitudes above 1 also change the transition radius. |
+| `dispersionColor` | `0...1` | Rotates the colors around the hue wheel, 0 to 1 for a full turn, needs nonzero spread, dispersion > 0 |
+| `focusCenter` | `0...1` | Reduces the spread in a circular zone at the centre; 0 keeps it full to the centre, needs nonzero spread |
+| `focusEdges` | `0...1` | Reduces the spread toward the edges; 0 keeps it full to the edges, 1 restores the original image there, needs nonzero spread |
+| `swirl` | `-1...1` | Rotates the color layers around the centre by an angle growing along the spread; 0 is off, needs nonzero spread |
+| `noise` | `0...1` | Scatters the spread direction with noise; 0 is off, needs nonzero spread |
+| `noiseFrequency` | `0...1` | Frequency of the noise, 0 to 1 mapped internally to 0 to 18; higher is finer, needs nonzero spread, noise > 0 |
+| `noiseOffset` | `0...1` | Offsets the noise pattern for a different seed, 0 to 1 mapped internally to 0 to 30, needs nonzero spread, noise > 0 |
+| `lensBulge` | `-1...1` | Radial lens warp of the image geometry; positive bulges out like a fisheye/barrel, negative pinches in like a pincushion; strong positive values fade out the corners |
+| `lensCircle` | `0...1` | Squeezes pixels outside the inscribed circle inward so the outline becomes a circle; also turns the spread radial and damps it near the rim; 0 is off, 1 is full |
+| `grainMixer` | `0...1` | Scatters the spread with grain noise, breaking up the edges of the color layers, needs nonzero spread |
+| `grainOverlay` | ≥ 0 (try `0...1`) | Grain strength. Values above 1 increase the effect more gradually. |
+| `imageX` | `-1...1` | Pans the image horizontally behind the effect; 0 is centred |
+| `imageY` | `-1...1` | Pans the image vertically behind the effect; 0 is centred |

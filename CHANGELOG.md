@@ -2,6 +2,26 @@
 
 All notable changes to Foil Shaders will be documented in this file.
 
+## 0.8.0 - 2026-12-29
+
+- Track Paper Shaders 0.0.84 (upstream commit `0b37965274993bdc37217cdb70bbbed6360a3b40`).
+- Add Lens Distortion with presets, SwiftUI initializers, Studio controls, and image export.
+- **Breaking:** Replace Paper Texture with the new three-color model, image blending/distortion/clipping, wrinkles, crumples, grid folds, and rebuilt surface detail. Replace the previous parameters and presets without a legacy migration.
+- Fix Water highlight alpha and skip disabled grain/noise calculations.
+- Change invalid color literal fallback from black to neutral gray.
+- Add Paper Texture image controls and numeric entry for uncapped parameters in Studio.
+- Improve antialiasing in Spiral, Swirl, and Color Panels. Spiral now draws rounded caps and accepts signed taper.
+- Update Simplex Noise softness, Static Mesh Gradient mixing, and ten presets across five shaders.
+- Invert the Fluted Glass mask when opposite margins cross. Support larger patterns, stronger grain, and signed controls across the shader collection.
+- Filter images with premultiplied alpha to preserve translucent edges.
+
+### Upgrading from 0.7.0
+
+- Recreate saved Paper Texture configurations before decoding them with 0.8.0. Use `colorPaper` and `colorShadow` for the sheet and its shading. The background is now `colorBack`. Move old `folds` and `foldCount` to `crumples` and `crumpleCount`. Move old `crumples` and `crumpleSize` to `wrinkles` and `wrinkleSize`, then retune the size. The new `folds` draws straight creases. See the [Paper Texture migration guide](https://shaders.paper.design/paper-texture-migration).
+- Review custom Spiral settings. Positive `strokeTaper` now thins the stroke outward. Negative values thin it toward the center.
+- For a closer match to the previous Simplex Noise, halve `softness`. Review custom Static Mesh Gradient values at both ends of the `mixing` range.
+- Add Lens Distortion to exhaustive switches over shader kinds or parameters.
+
 ## 0.7.0 - 2026-07-12
 
 - Redesign Foil Shader Studio with shader-specific controls and configuration state.
